@@ -1,12 +1,12 @@
 {
   "lockVersion": 1,
-  "generatorVersion": "0.6.0",
+  "generatorVersion": "0.6.1",
   "registryVersion": "2026.12.5",
   "recommenderVersion": "0.1.0",
   "manifestHash": "f3335b818737636fcbe3842146138540a93da98d61fd3b9deb767ced22a47b1e",
   "adapter": {
     "id": "shopify",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "platform": "shopify",
   "template": {

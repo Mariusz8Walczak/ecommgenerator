@@ -7,7 +7,9 @@
 .heroText { display: grid; align-content: center; gap: var(--space-4); padding: var(--space-7) var(--gutter); }
 .heroText > * { max-width: 34rem; }
 @media (min-width: 900px) { .hero-split .heroText { padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); } }
-.heroTitle { font-size: var(--text-hero); margin: 0; }
+.heroTitle { font-size: var(--text-hero); margin: 0; overflow-wrap: break-word; }
+/* Reflow 320 px (FR-015-13): hero columns may shrink below a long word in the title. */
+.hero > * { min-width: 0; }
 .heroLead { font-size: var(--text-lg); color: var(--color-text-muted); margin: 0; }
 .ctaRow { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
 .hero-full { position: relative; }

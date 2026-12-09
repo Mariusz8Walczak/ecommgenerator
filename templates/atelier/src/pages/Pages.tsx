@@ -23,6 +23,9 @@ export function Layout({ header, children }: { header?: HeaderProps; children: R
   return (
     <>
       <a href="#main" className={styles.skip}>{t("common.skipToContent")}</a>
+      {/* Early in the document (position: fixed, so no visual change): parsed and painted with the first frame instead of
+          after the whole page, and reached right after the skip link by keyboard users on a first visit. */}
+      <ConsentBanner />
       <Header {...header} />
       <main id="main" tabIndex={-1} className={styles.main}>
         {children}
@@ -31,7 +34,6 @@ export function Layout({ header, children }: { header?: HeaderProps; children: R
       <Footer />
       <MobileBottomNav />
       <CartDrawer />
-      <ConsentBanner />
     </>
   );
 }

@@ -25,13 +25,16 @@ test.describe("reflow 320 px @a11y", () => {
       const culprits = () =>
         page.evaluate(() =>
           Array.from(document.querySelectorAll("body *"))
-            .filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && !el.closest("[class*=carousel], [class*=categoryBar], [class*=thumbs]"))
+            .filter((el) => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1 && !el.closest("[class*=carousel], [class*=categoryBar], [class*=thumbs], [class*=track]"))
             .slice(0, 5)
             .map((el) => `${el.tagName.toLowerCase()}.${el.className}`),
         );
       expect(await overflow(), `page wider than 320 px: ${(await culprits()).join(", ")}`).toBeLessThanOrEqual(0);
       await page.addStyleTag({ content: "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }" });
       expect(await overflow(), `page wider than 320 px with text spacing: ${(await culprits()).join(", ")}`).toBeLessThanOrEqual(0);
+      // Wide fallback fonts (Linux CI has no Segoe UI / system-ui metrics like Windows): Verdana/DejaVu Sans are among the widest.
+      await page.addStyleTag({ content: '* { font-family: Verdana, "DejaVu Sans", sans-serif !important; }' });
+      expect(await overflow(), `page wider than 320 px with a wide font: ${(await culprits()).join(", ")}`).toBeLessThanOrEqual(0);
     });
   }
 });

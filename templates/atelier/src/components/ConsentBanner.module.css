@@ -7,3 +7,4 @@
 .body { font-size: var(--text-sm); margin: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; }
 @media (max-width: 899px) { .banner { bottom: 72px; } }
+:root[data-consent-decided] .banner { display: none; }

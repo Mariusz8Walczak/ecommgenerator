@@ -9,12 +9,20 @@ const KEY = "consent.v1";
 export type ConsentState = { analytics: boolean; marketing: boolean };
 
 /**
+ * Inline, parser-blocking (a few bytes): a stored decision hides the server-rendered banner before the first paint, so
+ * returning visitors never see it flash. Runs before React; React never renders the html attribute it sets.
+ */
+const HIDE_IF_DECIDED = `try{if(localStorage.getItem(${JSON.stringify(KEY)})!==null)document.documentElement.setAttribute("data-consent-decided","")}catch(e){}`;
+
+/**
  * Minimal consent banner (Consent Mode v2 signals are emitted by the shell via onChange).
- * Rendered only after hydration, so SSR output is stable and has no CLS.
+ * Server-rendered (position: fixed, so no CLS) and painted with the first HTML instead of after hydration: a banner that
+ * appeared only after hydration became the page's LCP element on mobile (LCP = hydration time). After hydration the
+ * stored decision removes it from the DOM.
  */
 export function ConsentBanner({ onChange }: { onChange?: (s: ConsentState) => void }) {
   const { t, Link, urls } = useStorefront();
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   useEffect(() => {
     setVisible(window.localStorage.getItem(KEY) === null);
   }, []);
@@ -27,6 +35,8 @@ export function ConsentBanner({ onChange }: { onChange?: (s: ConsentState) => vo
     setVisible(false);
   };
   return (
+    <>
+    <script dangerouslySetInnerHTML={{ __html: HIDE_IF_DECIDED }} />
     <section className={styles.banner} aria-label={t("consent.title")}>
       <div>
         <h2 className={styles.title}>{t("consent.title")}</h2>
@@ -39,5 +49,6 @@ export function ConsentBanner({ onChange }: { onChange?: (s: ConsentState) => vo
         <button type="button" className={ui.button} onClick={() => decide({ analytics: true, marketing: true })}>{t("consent.accept")}</button>
       </div>
     </section>
+    </>
   );
 }

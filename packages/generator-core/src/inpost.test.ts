@@ -31,6 +31,10 @@ describe("generator: shipping.inpost on WooCommerce", () => {
     expect(env).toMatch(/^INPOST_POINTS_API=$/m);
   });
 
+  it("README explains label printing via the InPost plugin", () => {
+    expect(text("backend/README.md")).toContain("_parcel_machine_id");
+  });
+
   it("the storefront ships the pickup points route", () => {
     expect(files.has("storefront/app/routes/api.pickup-points.ts")).toBe(true);
     expect(text("storefront/app/routes.ts")).toContain('route("api/paczkomaty"');

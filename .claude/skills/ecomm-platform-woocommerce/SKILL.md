@@ -53,4 +53,4 @@ Przelewy24, PayU, InPost (oficjalne wtyczki dostawców), Fakturownia/wFirma/inFa
 - Jedna przestrzeń nazw = jedna rejestracja na endpoint. Kolejne mu-pluginy dokładają dane do koszyka filtrami `ecomm_store_cart_data` / `ecomm_store_cart_schema` (w `ecomm-headless.php`).
 - Wyjątek `RouteException` rzucony w `woocommerce_store_api_checkout_update_order_from_request` zwraca klientowi 400 z naszym kodem — tak walidujemy checkout (np. brak paczkomatu).
 - InPost Points: `api-shipx-pl.easypack24.net/v1/points` odpowiada bez tokenu; `api.inpost.pl/v1/points` — 403 bez tokenu (2026-12-09). `relative_post_code` ignoruje filtr `type` w praktyce i zwraca też PaczkoPunkty `POP-…` (przyjmują paczki paczkomatowe).
-
+- Wtyczka „InPost for WooCommerce” 2.0.2: paczkomat w meta zamówienia `_parcel_machine_id` (+ `_parcel_machine_desc`); metody `easypack_parcel_machines*` i `easypack_shipping_courier*`; checkout blokowy czyta `extensions.inpost['inpost-parcel-locker-id']` z surowego body albo sesję `inpost_pl_wc_paczkomat`; panel etykiet przy obcych metodach tylko z opcją `easypack_enable_metabox_for_all_orders = yes`.

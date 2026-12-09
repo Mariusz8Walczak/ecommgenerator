@@ -31,6 +31,14 @@ function ecomm_pickup_rates(): array {
     return is_array($v) ? $v : [];
 }
 
+/**
+ * Locker rate: flagged in shipping.json (ecomm_pickup_rates) or a locker method of the
+ * "InPost for WooCommerce" plugin itself (method ids easypack_parcel_machines*, checked in 2.0.2).
+ */
+function ecomm_is_pickup_rate(string $rateId): bool {
+    return isset(ecomm_pickup_rates()[$rateId]) || str_starts_with($rateId, 'easypack_parcel_machines');
+}
+
 function ecomm_inpost_points_url(): string {
     $override = ecomm_inpost_env('INPOST_POINTS_API');
     if ($override !== '') { return $override; }
@@ -124,7 +132,7 @@ add_action('rest_api_init', function () {
         ],
         'callback' => function (WP_REST_Request $req) {
             $method = (string) $req->get_param('method');
-            if (!isset(ecomm_pickup_rates()[$method])) {
+            if (!ecomm_is_pickup_rate($method)) {
                 return new WP_Error('ecomm_no_pickup_points', 'This shipping method does not use pickup points.', ['status' => 400]);
             }
             $r = ecomm_inpost_search(mb_substr((string) $req->get_param('q'), 0, 80));
@@ -137,6 +145,12 @@ add_action('rest_api_init', function () {
 add_filter('ecomm_store_cart_data', function (array $data): array {
     $rates = [];
     foreach (ecomm_pickup_rates() as $rateId => $provider) { $rates[$rateId] = ['requires_pickup_point' => true, 'provider' => $provider]; }
+    // Locker methods of the InPost plugin present in the current cart.
+    foreach (WC()->shipping() ? WC()->shipping()->get_packages() : [] as $package) {
+        foreach ($package['rates'] ?? [] as $rate) {
+            if (str_starts_with($rate->get_id(), 'easypack_parcel_machines')) { $rates[$rate->get_id()] = ['requires_pickup_point' => true, 'provider' => 'inpost']; }
+        }
+    }
     $data['shipping_rates'] = (object) $rates;
     $data['pickup_point_id'] = WC()->session ? (WC()->session->get(ECOMM_PICKUP_SESSION) ?: null) : null;
     return $data;
@@ -164,10 +178,9 @@ add_action('woocommerce_blocks_loaded', function () {
 
 /* ---------- Checkout: require a locker for locker rates, save it on the order ---------- */
 function ecomm_order_pickup_rate(WC_Order $order): ?string {
-    $rates = ecomm_pickup_rates();
     foreach ($order->get_items('shipping') as $item) {
         $rateId = $item->get_method_id() . ':' . $item->get_instance_id();
-        if (isset($rates[$rateId])) { return $rateId; }
+        if (ecomm_is_pickup_rate($rateId)) { return $rateId; }
     }
     return null;
 }
@@ -192,8 +205,12 @@ add_action('woocommerce_store_api_checkout_update_order_from_request', function 
         $point = ['id' => $id, 'name' => "Paczkomat {$id}", 'street' => '', 'postcode' => '', 'city' => '', 'description' => null, 'open_247' => false];
         $order->add_order_note("Paczkomat {$id}: nie udało się sprawdzić w API InPost - zweryfikuj przed nadaniem.");
     }
+    $address = trim("{$point['street']}, {$point['postcode']} {$point['city']}", ' ,');
     $order->update_meta_data(ECOMM_PICKUP_META, $point['id']);
-    $order->update_meta_data(ECOMM_PICKUP_META . '_address', trim("{$point['street']}, {$point['postcode']} {$point['city']}", ' ,'));
+    $order->update_meta_data(ECOMM_PICKUP_META . '_address', $address);
+    // Same locker in the fields the "InPost for WooCommerce" plugin reads when creating labels (2.0.2).
+    $order->update_meta_data('_parcel_machine_id', $point['id']);
+    $order->update_meta_data('_parcel_machine_desc', trim($address . ($point['description'] ? " ({$point['description']})" : '')));
     // Delivery goes to the locker: the shipping address becomes the locker, the billing address stays the customer's.
     $order->set_shipping_company($point['name']);
     if ($point['street'] !== '') {

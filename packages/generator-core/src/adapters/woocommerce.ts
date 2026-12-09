@@ -160,7 +160,9 @@ export function wooReadme(ctx: ShopContext): string {
       "",
       "- Zamówienie dostaje paczkomat w polach `_ecomm_pickup_point` i `_ecomm_pickup_point_address`, w adresie dostawy (firma = „Paczkomat KOD”), w notatce, w panelu zamówienia i w mailach.",
       "- Checkout bez paczkomatu albo z nieistniejącym kodem jest odrzucany; gdy API InPost nie odpowiada, poprawnie zbudowany kod przechodzi z notatką „zweryfikuj przed nadaniem”.",
-      "- `INPOST_API_TOKEN` (token API Points z Managera Paczek) jest opcjonalny — wysyłamy go tylko, gdy jest ustawiony. Etykiety nadajesz w Managerze Paczek albo wtyczką InPost.",
+      "- `INPOST_API_TOKEN` (token API Points z Managera Paczek) jest opcjonalny — wysyłamy go tylko, gdy jest ustawiony.",
+      "- Etykiety: wtyczka „InPost for WooCommerce” (instalowana przez provisioning) czyta paczkomat z `_parcel_machine_id` / `_parcel_machine_desc`, które zapisuje mu-plugin. Provisioning włącza jej panel nadawania dla wszystkich zamówień (`easypack_enable_metabox_for_all_orders`), bo nasza metoda paczkomatowa to `flat_rate`. Token ShipX i dane nadawcy ustawiasz w ustawieniach wtyczki.",
+      "- Metody samej wtyczki (`easypack_parcel_machines*`), jeśli dodasz je w strefie wysyłki, też wymagają wyboru paczkomatu w storefroncie.",
       "",
     );
   }

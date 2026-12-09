@@ -101,6 +101,12 @@ foreach ($cfg['shippingZones'] as $z) {
 }
 ksort($pickupRates);
 ecomm_set_option('ecomm_pickup_rates', $pickupRates);
+// InPost plugin labels for orders on our flat_rate locker method: its metabox is shown for every order only with this
+// option (checked in inpost-for-woocommerce 2.0.2). The locker is in _parcel_machine_id (mu-plugin ecomm-inpost.php).
+require_once ABSPATH . 'wp-admin/includes/plugin.php';
+if ($pickupRates && is_plugin_active('inpost-for-woocommerce/woocommerce-inpost.php')) {
+    ecomm_set_option('easypack_enable_metabox_for_all_orders', 'yes');
+}
 
 // Legal pages (by slug)
 foreach ($cfg['pages'] as $p) {

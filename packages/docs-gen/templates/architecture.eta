@@ -1,0 +1,50 @@
+<%~ it.header %>
+
+<% const m = it.manifest, h = it.h, L = it.LABELS -%>
+# <%= m.project.name %> — architektura
+
+## Składniki
+
+| Warstwa | Rozwiązanie | Katalog w repo |
+|---|---|---|
+| Backend | <%= it.platform.name %> (<%= h.label(L.hosting, it.platform.hosting) %>) | adapter w przygotowaniu (fabryka: `packages/adapters/<%= it.platform.id %>`) |
+| Storefront | React Router v7 (SSR) + szablon `<%= it.template.id %>` v<%= it.template.version %>, preset `<%= it.preset.id %>` | `storefront/` |
+| Typy domeny i `CommerceClient` | `@ecomm/storefront-kit` (wkopiowany) | `packages/storefront-kit/` |
+| Szablon | `@ecomm/template-atelier` (wkopiowany) | `packages/template-atelier/` |
+| Klient platformy | do czasu adaptera: klient testowy (mock), katalog `<%= it.preset.mockCatalog %>` | `storefront/app/lib/commerce.server.ts` |
+
+```mermaid
+flowchart LR
+  U[Klient] --> SF[storefront React SSR]
+  SF -->|CommerceClient| BE["<%= it.platform.name %>"]
+<% for (const mod of it.modules) { -%>
+  BE --- M_<%= h.nodeId(mod.id) %>["<%= h.mermaid(mod.label) %>"]
+<% } -%>
+```
+
+## Moduły → implementacja na <%= it.platform.name %>
+
+| Moduł | Wsparcie | Implementacja | Sekrety |
+|---|---|---|---|
+<% for (const mod of it.modules) { const impl = mod.implementations[it.platform.id]; -%>
+| <%= mod.label %> (`<%= mod.id %>`) | <%= h.label(L.support, impl.support) %> | <%= h.cell(impl.package ?? impl.note ?? "—") %><%= impl.version ? " " + impl.version : "" %> | <%= mod.configKeys.length ? mod.configKeys.map((k) => "`" + k + "`").join(", ") : "—" %> |
+<% } -%>
+
+<% for (const mod of it.modules) { if (!mod.storefront) continue; -%>
+- **<%= mod.label %>** w storefroncie: <%= mod.storefront %>
+<% } -%>
+
+## Integracje
+
+- Analityka: GA4 <%= h.v(typeof m.integrations.analytics.ga4 === "object" ? "secretRef " + m.integrations.analytics.ga4.secretRef : m.integrations.analytics.ga4) %>, GTM <%= h.v(typeof m.integrations.analytics.gtm === "object" ? "secretRef " + m.integrations.analytics.gtm.secretRef : m.integrations.analytics.gtm) %>
+- E-mail transakcyjny: <%= typeof m.integrations.email === "object" ? h.v(m.integrations.email.transactional) : h.v(m.integrations.email) %>
+<% for (const k of ["erp", "wms", "pim"]) { const s = m.integrations[k]; if (s === undefined) continue; -%>
+- <%= k.toUpperCase() %>: <%= typeof s === "object" ? s.system + " (" + s.direction.join(", ") + ", " + h.v(s.frequency) + ")" : h.v(s) %>
+<% } -%>
+
+## Środowiska i infrastruktura
+
+- Domena: <%= h.v(m.infra.domain) %> (DNS: <%= h.v(m.infra.dnsManagedBy) %>)
+- Hosting: <%= h.v(m.infra.hosting) %>
+- Środowiska: <%= h.list(m.infra.environments) %>
+- Sekrety: tylko nazwy w `.env.example`; wartości w `.env` (nigdy w repo).

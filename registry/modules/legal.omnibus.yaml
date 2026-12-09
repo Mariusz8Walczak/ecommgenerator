@@ -1,0 +1,17 @@
+id: legal.omnibus
+category: legal
+label: Omnibus (najniższa cena z 30 dni)
+brief: "Dyrektywa Omnibus: przy każdej promocji sklep pokazuje najniższą cenę z 30 dni przed obniżką."
+storefront: "Komponent ceny pokazuje „Najniższa cena z 30 dni” przy produktach w promocji (dane z backendu)."
+configKeys: []
+implementations:
+  medusa: { support: custom, note: "Historia cen jako moduł Medusa." }
+  shopify: { support: app, package: "Aplikacja Omnibus z App Store" }
+  shopware: { support: plugin, package: "Omnibus price history" }
+  woocommerce: { support: native, package: "mu-plugin ecomm-headless", note: "Historia cen i lowest_price_30d w Store API (extensions.ecomm) z naszego mu-pluginu." }
+requirements:
+  - { area: catalog, text: "Przy produkcie w promocji widoczna jest najniższa cena z 30 dni przed obniżką (lista produktów i karta produktu)." }
+checklist:
+  - "Omnibus: produkt w promocji pokazuje najniższą cenę z 30 dni na liście i na karcie produktu."
+tasks:
+  - { key: price-history, phase: catalog, priority: high, title: "Enable Omnibus 30-day lowest price", description: "Record price history on the backend and expose the lowest 30-day price to the storefront Price component." }

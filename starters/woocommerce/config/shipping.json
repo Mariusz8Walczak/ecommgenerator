@@ -1,0 +1,23 @@
+{
+  "shippingZones": [
+    {
+      "name": "Polska",
+      "countries": [
+        "PL"
+      ],
+      "methods": [
+        {
+          "type": "flat_rate",
+          "title": "Kurier",
+          "cost": "19.99"
+        },
+        {
+          "type": "local_pickup",
+          "title": "Odbiór osobisty",
+          "cost": "0"
+        }
+      ],
+      "freeShippingFrom": "500.00"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+id: shopware
+name: Shopware 6
+hosting: self
+license: MIT (Community Edition)
+costModel: "Community Edition bez licencji; funkcje B2B/Commercial w płatnych planach; hosting PHP + MySQL."
+automationLevel: full
+adapterStatus: planned
+capabilities: [b2bPricing, compare, reviews, wishlist]
+strengths:
+  - "Silny w UE i DACH: wiele kanałów sprzedaży, języków i walut."
+  - "Rule Builder i ceny zaawansowane dla B2B."
+  - "Store API zaprojektowane pod headless."
+limits:
+  - "Cięższy w utrzymaniu niż Medusa czy WooCommerce — opłaca się przy budżecie M/L."
+  - "Mniej polskich wtyczek niż w WooCommerce."
+brief: >-
+  Shopware 6 działa jako backend (Docker, PHP/Symfony); storefront React korzysta ze Store API
+  przez headless sales channel. Konfiguracja przez bin/console i Rule Builder.

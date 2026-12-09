@@ -1,0 +1,18 @@
+id: shopify
+name: Shopify
+hosting: saas
+license: "Komercyjna (abonament SaaS)"
+costModel: "Abonament miesięczny + prowizje od płatności poza Shopify Payments + płatne aplikacje."
+automationLevel: high
+adapterStatus: planned
+capabilities: [reviews]
+strengths:
+  - "SaaS bez utrzymania serwera — aktualizacje i bezpieczeństwo po stronie Shopify."
+  - "Szybki start dla B2C, stabilny checkout."
+  - "Wielowalutowość i rynki (Markets) w standardzie."
+limits:
+  - "Checkout tylko po stronie Shopify; ceny B2B per klient wymagają planu Plus."
+  - "Część aplikacji (np. polskie płatności i faktury) instaluje się ręcznie."
+brief: >-
+  Shopify działa jako backend SaaS; storefront React czyta katalog przez Storefront API,
+  a płatność kończy się w checkoucie Shopify. Bez własnego serwera bazy danych.

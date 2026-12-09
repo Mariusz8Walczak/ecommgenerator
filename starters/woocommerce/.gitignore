@@ -1,0 +1,4 @@
+# Dane klienta do importu nie trafiają do repo
+data/*
+!data/README.md
+.env

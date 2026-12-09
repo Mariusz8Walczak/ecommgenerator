@@ -1,0 +1,508 @@
+{
+  "taskplanVersion": 1,
+  "project": {
+    "slug": "przyklad-meble",
+    "name": "Przykład Meble",
+    "description": "E-commerce shop Przykład Meble on WooCommerce with the atelier storefront (preset hearth-classic)."
+  },
+  "anchor": {
+    "title": "Przykład Meble - shop v1",
+    "description": "Generated from ecomm.manifest.yaml by Ecommgenerator. Epics follow delivery phases; issues come from registry modules, the platform and open questions."
+  },
+  "epics": [
+    {
+      "key": "epic.discovery",
+      "title": "Discovery",
+      "description": "Close every open question from the manifest (fields marked unknown) and confirm scope with the client.",
+      "issues": [
+        {
+          "key": "issue.discovery.clarify-project-client-nip",
+          "type": "task",
+          "title": "Clarify manifest field project.client.nip",
+          "description": "The field `project.client.nip` (wizard step A, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-project-client-address",
+          "type": "task",
+          "title": "Clarify manifest field project.client.address",
+          "description": "The field `project.client.address` (wizard step A, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-project-owner",
+          "type": "task",
+          "title": "Clarify manifest field project.owner",
+          "description": "The field `project.owner` (wizard step A, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-project-targetlaunchdate",
+          "type": "task",
+          "title": "Clarify manifest field project.targetLaunchDate",
+          "description": "The field `project.targetLaunchDate` (wizard step A, recommended) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "medium",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-catalog-productdata-samplefile",
+          "type": "task",
+          "title": "Clarify manifest field catalog.productData.sampleFile",
+          "description": "The field `catalog.productData.sampleFile` (wizard step B, recommended) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "medium",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-currentsite-url",
+          "type": "task",
+          "title": "Clarify manifest field currentSite.url",
+          "description": "The field `currentSite.url` (wizard step E, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-currentsite-theme",
+          "type": "task",
+          "title": "Clarify manifest field currentSite.theme",
+          "description": "The field `currentSite.theme` (wizard step E, recommended) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "medium",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-currentsite-whatworks",
+          "type": "task",
+          "title": "Clarify manifest field currentSite.whatWorks",
+          "description": "The field `currentSite.whatWorks` (wizard step E, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-currentsite-whathurts",
+          "type": "task",
+          "title": "Clarify manifest field currentSite.whatHurts",
+          "description": "The field `currentSite.whatHurts` (wizard step E, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-brand-logo",
+          "type": "task",
+          "title": "Clarify manifest field brand.logo",
+          "description": "The field `brand.logo` (wizard step F, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-brand-colors-primary",
+          "type": "task",
+          "title": "Clarify manifest field brand.colors.primary",
+          "description": "The field `brand.colors.primary` (wizard step F, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-legal-accessibility",
+          "type": "task",
+          "title": "Clarify manifest field legal.accessibility",
+          "description": "The field `legal.accessibility` (wizard step H, recommended) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "medium",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-integrations-analytics-ga4",
+          "type": "task",
+          "title": "Clarify manifest field integrations.analytics.ga4",
+          "description": "The field `integrations.analytics.ga4` (wizard step I, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-integrations-analytics-gtm",
+          "type": "task",
+          "title": "Clarify manifest field integrations.analytics.gtm",
+          "description": "The field `integrations.analytics.gtm` (wizard step I, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-integrations-email",
+          "type": "task",
+          "title": "Clarify manifest field integrations.email",
+          "description": "The field `integrations.email` (wizard step I, recommended) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "medium",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-infra-domain",
+          "type": "task",
+          "title": "Clarify manifest field infra.domain",
+          "description": "The field `infra.domain` (wizard step J, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.setup",
+      "title": "Setup",
+      "description": "Repository, environments, platform backend and storefront wiring.",
+      "issues": [
+        {
+          "key": "issue.setup.init-repo",
+          "type": "task",
+          "title": "Initialize the shop repository",
+          "description": "git init, first commit of the generated files, `pnpm install` and `pnpm ecomm verify` = 0.",
+          "priority": "high",
+          "tags": [
+            "repo",
+            "setup"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.setup.provision-woocommerce",
+          "type": "task",
+          "title": "Provision the WooCommerce backend",
+          "description": "Local WooCommerce environment for this shop (Docker stack). The factory adapter is planned; until then the storefront runs on the mock CommerceClient.",
+          "priority": "high",
+          "tags": [
+            "platform",
+            "setup",
+            "woocommerce"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.setup.storefront-client",
+          "type": "task",
+          "title": "Connect the storefront to WooCommerce",
+          "description": "Replace the mock CommerceClient in storefront/app/lib/commerce.server.ts with the WooCommerce client and keep capabilities in sync.",
+          "priority": "high",
+          "tags": [
+            "setup",
+            "storefront",
+            "woocommerce"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.catalog",
+      "title": "Catalog",
+      "description": "Categories, products, attributes, prices and media on the platform.",
+      "issues": [
+        {
+          "key": "issue.catalog.categories",
+          "type": "task",
+          "title": "Create the category tree",
+          "description": "Create 2 top-level categories from catalog.categories with slugs and SEO descriptions.",
+          "priority": "medium",
+          "tags": [
+            "catalog"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.catalog.import-products",
+          "type": "task",
+          "title": "Import products",
+          "description": "Import products from source \"woocommerce-api\" (SKU range 50-500); validate variants, prices and media against the sample.",
+          "priority": "high",
+          "tags": [
+            "catalog",
+            "migration"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.catalog.migrate-customers",
+          "type": "task",
+          "title": "Migrate customers from the current shop",
+          "description": "Import customers from woocommerce and verify counts against the source.",
+          "priority": "medium",
+          "tags": [
+            "catalog",
+            "migration"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.catalog.catalog-filters-attributes",
+          "type": "task",
+          "title": "Map filterable attributes",
+          "description": "Map catalog.attributes to platform attributes, check value coverage across products and configure facets.",
+          "priority": "medium",
+          "tags": [
+            "catalog",
+            "module"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.catalog.legal-omnibus-price-history",
+          "type": "task",
+          "title": "Enable Omnibus 30-day lowest price",
+          "description": "Record price history on the backend and expose the lowest 30-day price to the storefront Price component.",
+          "priority": "high",
+          "tags": [
+            "catalog",
+            "legal",
+            "module"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.checkout",
+      "title": "Checkout",
+      "description": "Payments, shipping, invoicing and the headless checkout flow.",
+      "issues": [
+        {
+          "key": "issue.checkout.payment-bank-transfer-configure",
+          "type": "task",
+          "title": "Configure bank transfer payment",
+          "description": "Set the bank account details, order-on-hold status and the confirmation email content.",
+          "priority": "medium",
+          "tags": [
+            "checkout",
+            "module",
+            "payment"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.checkout.payment-przelewy24-configure",
+          "type": "task",
+          "title": "Configure Przelewy24 payments",
+          "description": "Create sandbox and production credentials (P24_MERCHANT_ID, P24_API_KEY, P24_CRC_KEY as secrets), enable the gateway and verify webhook-based order status.",
+          "priority": "high",
+          "tags": [
+            "checkout",
+            "module",
+            "payment"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.checkout.shipping-pallet-own-transport-zones",
+          "type": "task",
+          "title": "Define freight zones and rates",
+          "description": "Collect delivery zones (postal code ranges) and prices from the client and configure them on the platform.",
+          "priority": "medium",
+          "tags": [
+            "checkout",
+            "module",
+            "shipping"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.checkout.shipping-pickup-configure",
+          "type": "task",
+          "title": "Configure local pickup",
+          "description": "Pickup address, opening hours and the ready-for-pickup email.",
+          "priority": "low",
+          "tags": [
+            "checkout",
+            "module",
+            "shipping"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.checkout.invoicing-fakturownia-integrate",
+          "type": "task",
+          "title": "Integrate Fakturownia invoicing",
+          "description": "API token as secret, invoice on paid orders, VAT rates mapping and customer NIP field.",
+          "priority": "medium",
+          "tags": [
+            "checkout",
+            "invoicing",
+            "module"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.content",
+      "title": "Content",
+      "description": "Pages, legal documents, consent and marketing content.",
+      "issues": [
+        {
+          "key": "issue.content.legal-documents",
+          "type": "task",
+          "title": "Publish legal documents",
+          "description": "Terms (draft-for-lawyer), privacy policy (draft-for-lawyer) and returns (draft-for-lawyer) pages, linked in the footer and checkout.",
+          "priority": "high",
+          "tags": [
+            "content",
+            "legal"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.content.marketing-newsletter-connect",
+          "type": "task",
+          "title": "Connect newsletter signup",
+          "description": "Choose the mailing tool, store the API key as secret, double opt-in and consent text.",
+          "priority": "low",
+          "tags": [
+            "content",
+            "marketing",
+            "module"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.content.legal-consent-mode-banner",
+          "type": "task",
+          "title": "Configure cookie consent and Consent Mode v2",
+          "description": "Consent categories, banner copy, default-denied signals before GTM loads, and the cookie policy page.",
+          "priority": "high",
+          "tags": [
+            "content",
+            "legal",
+            "module"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.qa",
+      "title": "QA",
+      "description": "End-to-end tests of every requirement and order path.",
+      "issues": [
+        {
+          "key": "issue.qa.payment-przelewy24-test-payment",
+          "type": "task",
+          "title": "Test Przelewy24 payment flow end to end",
+          "description": "Sandbox payment, failed payment, abandoned payment, and return to the thank-you page.",
+          "priority": "high",
+          "tags": [
+            "module",
+            "payment",
+            "qa"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.qa.e2e-order-paths",
+          "type": "task",
+          "title": "Test all order paths end to end",
+          "description": "Every payment x shipping combination, emails, invoices; each REQ-* from docs/01-prd.md checked.",
+          "priority": "high",
+          "tags": [
+            "qa",
+            "test"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.launch",
+      "title": "Launch",
+      "description": "Domain, analytics, monitoring and go-live.",
+      "issues": [
+        {
+          "key": "issue.launch.redirects",
+          "type": "task",
+          "title": "Configure 301 redirects from the old shop",
+          "description": "Build the redirect map from top URLs, categories and products; test each redirect.",
+          "priority": "high",
+          "tags": [
+            "launch",
+            "migration",
+            "seo"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.launch.go-live",
+          "type": "task",
+          "title": "Go live",
+          "description": "Point the production domain to production, enable analytics after consent, monitoring and backups (docs/05-launch-checklist.md).",
+          "priority": "high",
+          "tags": [
+            "launch"
+          ],
+          "blockedBy": [
+            "issue.qa.payment-przelewy24-test-payment",
+            "issue.qa.e2e-order-paths"
+          ]
+        }
+      ]
+    }
+  ]
+}

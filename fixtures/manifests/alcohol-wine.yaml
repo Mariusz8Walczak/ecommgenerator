@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../manifest.schema.json
+# FIXTURE — sklep z winami: branża poza zakresem fabryki (decyzja 2026-12-08). Manifest jest poprawny,
+# ale rekomender zwraca "unsupported", a generator odmawia.
+schemaVersion: 1
+
+project:
+  slug: winnica-test
+  name: Winnica Test
+  client: { legalName: unknown, nip: unknown, address: unknown }
+  owner: unknown
+  goal: Sprzedaż win z własnej winnicy.
+
+catalog:
+  niche: wine
+  productTypes: [physical]
+  categories: [{ name: Wina czerwone }, { name: Wina białe }]
+  skuCount: "<50"
+  variants: { enabled: false }
+  pricing: { display: gross, vatRates: [23], perCustomer: false, b2bPriceLists: false }
+  productData: { source: manual, sampleFile: unknown }
+
+market: { segments: [b2c], countries: [PL], languages: [pl], currencies: [PLN] }
+
+features: [payment.przelewy24]
+
+brand: { logo: unknown, colors: { primary: unknown } }
+
+legal:
+  terms: unknown
+  privacyPolicy: unknown
+  returns: unknown
+  omnibus: true
+  consentMode: true
+  ageRestricted: true
+  regulatedProducts: [alcohol]
+
+integrations: { analytics: {}, email: unknown }
+infra: { domain: unknown }

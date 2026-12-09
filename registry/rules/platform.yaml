@@ -1,0 +1,106 @@
+# Reguły rekomendacji platformy (ADR-005, PRD-002 FR-002-05).
+# when: { path, op, value } | { all: [...] } | { any: [...] } | { not: ... } | { always: true }
+# op: eq | ne | in | notIn | contains | notContains | containsAny | sizeGte | exists
+# effect: { score: { <platforma>: +/-N }, exclude: [<platforma>] }
+# Remis punktów: alfabetycznie po id platformy. Moduły bez implementacji: reguły automatyczne `module:<id>:<poziom>`.
+target: platform
+rules:
+  - id: base-medusa
+    when: { always: true }
+    effect: { score: { medusa: 0 } }
+    reason: "Punkt wyjścia: open-source, logika sklepu jako kod TypeScript, natywne B2B."
+  - id: base-shopify
+    when: { always: true }
+    effect: { score: { shopify: 0 } }
+    reason: "Punkt wyjścia: SaaS bez utrzymania serwera, checkout po stronie Shopify."
+  - id: base-shopware
+    when: { always: true }
+    effect: { score: { shopware: 0 } }
+    reason: "Punkt wyjścia: mid-market/B2B, wiele kanałów, języków i walut."
+  - id: base-woocommerce
+    when: { always: true }
+    effect: { score: { woocommerce: 0 } }
+    reason: "Punkt wyjścia: najszerszy ekosystem wtyczek PL, brak opłat licencyjnych."
+
+  - id: stay-on-wordpress
+    when: { path: platform.constraints, op: contains, value: stay-on-wordpress }
+    effect: { exclude: [medusa, shopify, shopware] }
+    reason: "Klient chce zostać na WordPressie — w grze tylko WooCommerce."
+  - id: open-source-required
+    when: { path: platform.constraints, op: contains, value: open-source-required }
+    effect: { exclude: [shopify] }
+    reason: "Wymóg open-source — Shopify (SaaS, kod zamknięty) odpada."
+  - id: saas-preferred
+    when: { path: platform.constraints, op: contains, value: saas-preferred }
+    effect: { score: { shopify: 3 } }
+    reason: "Klient woli SaaS bez utrzymania serwera."
+  - id: dach-market
+    when:
+      any:
+        - { path: platform.constraints, op: contains, value: dach-market }
+        - { path: market.countries, op: containsAny, value: [AT, CH, DE] }
+    effect: { score: { shopware: 2 } }
+    reason: "Rynek DACH — Shopware jest tam standardem (języki, płatności, B2B)."
+  - id: many-languages
+    when: { path: market.languages, op: sizeGte, value: 3 }
+    effect: { score: { shopware: 2, medusa: 1 } }
+    reason: "Co najmniej 3 języki — natywna wielojęzyczność kanałów sprzedaży."
+  - id: multi-currency
+    when: { path: market.currencies, op: sizeGte, value: 2 }
+    effect: { score: { shopify: 1, shopware: 1 } }
+    reason: "Kilka walut — Shopify Markets i Shopware obsługują to bez wtyczek."
+  - id: huge-catalog
+    when: { path: catalog.skuCount, op: eq, value: ">50k" }
+    effect: { score: { medusa: 2, shopware: 2, woocommerce: -2 } }
+    reason: "Ponad 50k SKU — WooCommerce wymaga dużej pracy wydajnościowej."
+  - id: large-catalog
+    when: { path: catalog.skuCount, op: eq, value: 5k-50k }
+    effect: { score: { medusa: 1, shopware: 1 } }
+    reason: "Duży katalog (5k–50k SKU) — lepiej skalujące się backendy."
+  - id: small-catalog-b2c
+    when:
+      all:
+        - { path: catalog.skuCount, op: in, value: ["<50", 50-500] }
+        - { path: market.segments, op: notContains, value: b2b }
+    effect: { score: { shopify: 1, woocommerce: 1 } }
+    reason: "Mały katalog B2C — najszybszy i najtańszy start na WooCommerce lub Shopify."
+  - id: b2b-per-customer-pricing
+    when:
+      all:
+        - { path: market.segments, op: contains, value: b2b }
+        - { path: catalog.pricing.perCustomer, op: eq, value: true }
+    effect: { score: { medusa: 2, woocommerce: 1, shopify: -1 } }
+    reason: "Ceny indywidualne B2B: natywne w Medusa (price lists), we Woo wymagają wtyczki, w Shopify planu Plus."
+  - id: b2b-price-lists
+    when:
+      all:
+        - { path: market.segments, op: contains, value: b2b }
+        - { path: catalog.pricing.b2bPriceLists, op: eq, value: true }
+    effect: { score: { shopware: 2, medusa: 1 } }
+    reason: "Cenniki per grupa klientów B2B — Rule Builder w Shopware, price lists w Medusa."
+  - id: migrate-from-woocommerce
+    when:
+      all:
+        - { path: currentSite.platform, op: eq, value: woocommerce }
+        - { path: currentSite.migrate, op: containsAny, value: [customers, orders] }
+    effect: { score: { woocommerce: 2 } }
+    reason: "Obecny sklep na WooCommerce z migracją klientów/zamówień — najtańsza migracja, te same dane."
+  - id: migrate-from-shopify
+    when: { path: currentSite.platform, op: eq, value: shopify }
+    effect: { score: { shopify: 2 } }
+    reason: "Obecny sklep na Shopify — zostajemy w tym samym ekosystemie."
+  - id: configurator
+    when:
+      any:
+        - { path: catalog.configurator.enabled, op: eq, value: true }
+        - { path: catalog.productTypes, op: contains, value: configurable }
+    effect: { score: { medusa: 2, woocommerce: 1, shopify: -1 } }
+    reason: "Konfigurator produktu — własna logika najłatwiej w Medusa, we Woo przez wtyczki; Shopify ogranicza warianty."
+  - id: budget-small
+    when: { path: project.budgetTier, op: eq, value: s }
+    effect: { score: { woocommerce: 1, medusa: -1, shopware: -2 } }
+    reason: "Budżet S — liczy się niski koszt startu i utrzymania."
+  - id: budget-large
+    when: { path: project.budgetTier, op: in, value: [enterprise, l] }
+    effect: { score: { medusa: 1, shopware: 1 } }
+    reason: "Budżet L/enterprise — uzasadnia platformę z większym kosztem wdrożenia i większą elastycznością."

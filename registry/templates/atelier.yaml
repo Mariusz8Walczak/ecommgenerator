@@ -1,0 +1,72 @@
+# Szablon React `atelier` (templates/atelier) — niezależny od platformy (ADR-006).
+# Presety muszą odpowiadać plikom templates/atelier/src/presets/<id>/ (test: packages/registry).
+id: atelier
+name: Atelier
+version: "0.1.0"
+pageTypes: ["404", account, blog, cart, category, checkout, cms, contact, faq, home, product]
+defaultPreset: hearth-classic
+presets:
+  - id: circuit-spec
+    family: circuit
+    label: "Circuit Spec — elektronika, AGD, sprzęt z parametrami"
+    niches: [audio, computers, consumer-electronics, electronics, home-appliances, phones]
+    mockCatalog: electronics
+    requiredCapabilities: []
+    optionalCapabilities: [compare, reviews, wishlist]
+    referenceDemos: ["woodmart:electronics", "woodmart:mega-electronics", "wokiee:electronics", "wokiee:hardware"]
+  - id: harvest-fresh
+    family: harvest
+    label: "Harvest Fresh — żywność świeża, warzywa, piekarnie, delikatesy"
+    niches: [bakery, delicatessen, farm-shop, fresh-produce, grocery, organic-food]
+    mockCatalog: grocery
+    requiredCapabilities: []
+    optionalCapabilities: [reviews, wishlist]
+    referenceDemos: ["woodmart:grocery", "woodmart:organic", "wokiee:organic", "wokiee:bakery"]
+  - id: hearth-classic
+    family: hearth
+    label: "Hearth Classic — meble i wnętrza"
+    niches: [furniture, home-decor, interior, lighting, woodcraft]
+    mockCatalog: furniture
+    requiredCapabilities: []
+    optionalCapabilities: [compare, reviews, wishlist]
+    referenceDemos: ["woodmart:furniture", "woodmart:furniture-2", "wokiee:furniture"]
+  - id: lumen-editorial
+    family: lumen
+    label: "Lumen Editorial — biżuteria, zegarki, dobra premium"
+    niches: [engagement-rings, jewellery, luxury-accessories, silversmith, watches]
+    mockCatalog: jewellery
+    requiredCapabilities: []
+    optionalCapabilities: [reviews, wishlist]
+    referenceDemos: ["woodmart:jewellery", "wokiee:jewelry", "wokiee:watches"]
+  - id: press-juice
+    family: press
+    label: "Press Juice — soki tłoczone i napoje bezalkoholowe"
+    niches: [cold-pressed-juice, juice, non-alcoholic-beverages, orchard-direct, smoothie-bar]
+    mockCatalog: juice
+    requiredCapabilities: []
+    optionalCapabilities: [reviews]
+    referenceDemos: ["wokiee:craft-beer (layout only)", "wokiee:wine (layout only)", "wokiee:coffee", "wokiee:tea", "woodmart:drinks"]
+  - id: thread-campaign
+    family: thread
+    label: "Thread Campaign — moda, odzież i obuwie"
+    niches: [accessories, apparel, fashion, footwear, streetwear, sustainable-fashion]
+    mockCatalog: fashion
+    requiredCapabilities: []
+    optionalCapabilities: [reviews, wishlist]
+    referenceDemos: ["woodmart:fashion", "woodmart:fashion-color", "wokiee:fashion (layout)", "wokiee:lookbook"]
+  - id: press-soda
+    family: press
+    label: "Press Soda — lemoniady rzemieślnicze i syropy (bez alkoholu)"
+    niches: [craft-soda, lemonade, mocktails, non-alcoholic-beverages, syrups]
+    mockCatalog: soda
+    requiredCapabilities: []
+    optionalCapabilities: [reviews]
+    referenceDemos: ["wokiee:craft-beer (layout only)", "woodmart:drinks"]
+  - id: remedy-herbal
+    family: remedy
+    label: "Remedy Herbal — zioła i herbaty ziołowe (żywność, bez oświadczeń zdrowotnych)"
+    niches: [herbal-tea, herbalist, herbs, tea-shop]
+    mockCatalog: herbal
+    requiredCapabilities: []
+    optionalCapabilities: [reviews]
+    referenceDemos: ["woodmart:medical-marijuana (layout only, CBD out of scope)", "wokiee:tea"]

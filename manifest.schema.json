@@ -1,0 +1,2056 @@
+{
+  "$defs": {
+    "__schema0": {
+      "additionalProperties": false,
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "title": "Podkategorie",
+          "type": "array",
+          "x-level": "optional",
+          "x-list": "ordered",
+          "x-step": "B"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "slug": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://ecommgenerator.local/manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Wkład sklepu dla Ecommgenerator (schemaVersion 1).",
+  "properties": {
+    "brand": {
+      "additionalProperties": false,
+      "properties": {
+        "announcement": {
+          "description": "Tekst paska nad nagłówkiem, np. darmowa dostawa od 200 zł.",
+          "minLength": 1,
+          "title": "Pasek ogłoszeń",
+          "type": "string",
+          "x-level": "optional",
+          "x-step": "F"
+        },
+        "colors": {
+          "additionalProperties": false,
+          "properties": {
+            "accent": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "pattern": "^#([0-9a-f]{3}|[0-9a-f]{6})$",
+                  "title": "Kolor",
+                  "type": "string",
+                  "x-case": "lower",
+                  "x-level": "required",
+                  "x-step": "F"
+                }
+              ],
+              "title": "Kolor akcentu",
+              "x-level": "required",
+              "x-step": "F"
+            },
+            "primary": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "pattern": "^#([0-9a-f]{3}|[0-9a-f]{6})$",
+                  "title": "Kolor",
+                  "type": "string",
+                  "x-case": "lower",
+                  "x-level": "required",
+                  "x-step": "F"
+                }
+              ],
+              "title": "Kolor główny",
+              "x-level": "required",
+              "x-step": "F"
+            },
+            "secondary": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "pattern": "^#([0-9a-f]{3}|[0-9a-f]{6})$",
+                  "title": "Kolor",
+                  "type": "string",
+                  "x-case": "lower",
+                  "x-level": "required",
+                  "x-step": "F"
+                }
+              ],
+              "title": "Kolor dodatkowy",
+              "x-level": "required",
+              "x-step": "F"
+            }
+          },
+          "required": [
+            "primary"
+          ],
+          "title": "Kolory marki",
+          "type": "object",
+          "x-level": "required",
+          "x-step": "F"
+        },
+        "fonts": {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "title": "Font tekstu",
+              "x-level": "recommended",
+              "x-step": "F"
+            },
+            "heading": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "title": "Font nagłówków",
+              "x-level": "recommended",
+              "x-step": "F"
+            }
+          },
+          "title": "Fonty",
+          "type": "object",
+          "x-level": "recommended",
+          "x-step": "F"
+        },
+        "logo": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "SVG albo PNG ≥ 1000 px.",
+          "title": "Logo",
+          "x-level": "required",
+          "x-step": "F"
+        },
+        "references": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Sklepy-inspiracje",
+          "type": "array",
+          "x-level": "optional",
+          "x-list": "ordered",
+          "x-step": "F"
+        },
+        "tagline": {
+          "description": "Krótki opis sklepu w stopce i w meta description.",
+          "minLength": 1,
+          "title": "Hasło marki",
+          "type": "string",
+          "x-level": "optional",
+          "x-step": "F"
+        },
+        "tone": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Charakter marki (przymiotniki)",
+          "type": "array",
+          "x-level": "recommended",
+          "x-list": "set",
+          "x-step": "F"
+        }
+      },
+      "required": [
+        "logo",
+        "colors"
+      ],
+      "type": "object"
+    },
+    "catalog": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Atrybuty filtrowalne",
+          "type": "array",
+          "x-level": "recommended",
+          "x-list": "set",
+          "x-step": "B"
+        },
+        "categories": {
+          "description": "Maks. 3 poziomy; kolejność = kolejność w menu.",
+          "items": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "title": "Drzewo kategorii",
+          "type": "array",
+          "x-level": "required",
+          "x-list": "ordered",
+          "x-step": "B"
+        },
+        "configurator": {
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "title": "Czy produkt się konfiguruje",
+              "type": "boolean",
+              "x-level": "optional",
+              "x-step": "B"
+            },
+            "rules": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "title": "Reguły konfiguratora",
+              "x-level": "optional",
+              "x-step": "B"
+            }
+          },
+          "required": [
+            "enabled"
+          ],
+          "title": "Konfigurator",
+          "type": "object",
+          "x-level": "optional",
+          "x-step": "B"
+        },
+        "media": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "Gdzie są zdjęcia, jakość, aranżacje.",
+          "title": "Zdjęcia produktów",
+          "x-level": "recommended",
+          "x-step": "B"
+        },
+        "niche": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            }
+          ],
+          "default": "unknown",
+          "description": "Id niszy z registry/niches.yaml, np. furniture, juice, fashion. Decyduje o presecie szablonu.",
+          "title": "Branża (nisza)",
+          "x-case": "lower",
+          "x-level": "recommended",
+          "x-step": "B"
+        },
+        "pricing": {
+          "additionalProperties": false,
+          "properties": {
+            "b2bPriceLists": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                }
+              ],
+              "title": "Cenniki B2B per grupa klientów",
+              "x-level": "required",
+              "x-step": "B"
+            },
+            "display": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "enum": [
+                    "gross",
+                    "net"
+                  ],
+                  "type": "string"
+                }
+              ],
+              "title": "Ceny brutto czy netto",
+              "x-level": "required",
+              "x-step": "B"
+            },
+            "perCustomer": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                }
+              ],
+              "title": "Ceny indywidualne per klient",
+              "x-level": "required",
+              "x-step": "B"
+            },
+            "vatRates": {
+              "items": {
+                "maximum": 100,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "title": "Stawki VAT",
+              "type": "array",
+              "x-level": "required",
+              "x-list": "set",
+              "x-step": "B"
+            }
+          },
+          "required": [
+            "display",
+            "vatRates",
+            "perCustomer",
+            "b2bPriceLists"
+          ],
+          "title": "Ceny",
+          "type": "object",
+          "x-level": "required",
+          "x-step": "B"
+        },
+        "productData": {
+          "additionalProperties": false,
+          "properties": {
+            "sampleFile": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "description": "Bez próbki mapowanie pól to zgadywanie.",
+              "title": "Próbka 10–20 produktów",
+              "x-level": "recommended",
+              "x-step": "B"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "enum": [
+                    "csv",
+                    "feed-xml",
+                    "manual",
+                    "shopify-api",
+                    "woocommerce-api",
+                    "xlsx"
+                  ],
+                  "type": "string"
+                }
+              ],
+              "title": "Źródło danych produktów",
+              "x-level": "required",
+              "x-step": "B"
+            }
+          },
+          "required": [
+            "source",
+            "sampleFile"
+          ],
+          "title": "Dane produktów",
+          "type": "object",
+          "x-level": "required",
+          "x-step": "B"
+        },
+        "productTypes": {
+          "items": {
+            "enum": [
+              "configurable",
+              "digital",
+              "made-to-order",
+              "physical",
+              "service",
+              "subscription"
+            ],
+            "type": "string"
+          },
+          "title": "Typy produktów",
+          "type": "array",
+          "x-level": "required",
+          "x-list": "set",
+          "x-step": "B"
+        },
+        "skuCount": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "<50",
+                "50-500",
+                "500-5k",
+                "5k-50k",
+                ">50k"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "Liczba SKU (rząd wielkości)",
+          "x-level": "required",
+          "x-step": "B"
+        },
+        "stock": {
+          "additionalProperties": false,
+          "properties": {
+            "backorders": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                }
+              ],
+              "title": "Sprzedaż przy braku stanu",
+              "x-level": "optional",
+              "x-step": "B"
+            },
+            "madeToOrderLeadTimeDays": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              ],
+              "title": "Czas realizacji na zamówienie (dni)",
+              "x-level": "optional",
+              "x-step": "B"
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "enum": [
+                    "erp",
+                    "manual",
+                    "wholesaler"
+                  ],
+                  "type": "string"
+                }
+              ],
+              "title": "Źródło stanów magazynowych",
+              "x-level": "recommended",
+              "x-step": "B"
+            }
+          },
+          "required": [
+            "source"
+          ],
+          "title": "Stany magazynowe",
+          "type": "object",
+          "x-level": "recommended",
+          "x-step": "B"
+        },
+        "variants": {
+          "additionalProperties": false,
+          "properties": {
+            "attributes": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "title": "Atrybuty wariantów",
+              "type": "array",
+              "x-level": "required",
+              "x-list": "set",
+              "x-step": "B"
+            },
+            "enabled": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "type": "boolean"
+                }
+              ],
+              "title": "Czy są warianty",
+              "x-level": "required",
+              "x-step": "B"
+            }
+          },
+          "required": [
+            "enabled"
+          ],
+          "title": "Warianty",
+          "type": "object",
+          "x-level": "required",
+          "x-step": "B"
+        }
+      },
+      "required": [
+        "productTypes",
+        "categories",
+        "skuCount",
+        "variants",
+        "pricing",
+        "productData"
+      ],
+      "type": "object"
+    },
+    "currentSite": {
+      "additionalProperties": false,
+      "description": "Pomiń sekcję, jeśli sklep nie istnieje.",
+      "properties": {
+        "access": {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "description": "Tylko nazwa sekretu; wartość trzymasz w .env / menedżerze sekretów sklepu.",
+            "properties": {
+              "secretRef": {
+                "pattern": "^[A-Z][A-Z0-9_]*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "secretRef"
+            ],
+            "title": "Odwołanie do sekretu",
+            "type": "object"
+          },
+          "propertyNames": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+            "type": "string"
+          },
+          "title": "Dostępy (tylko secretRef)",
+          "type": "object",
+          "x-level": "recommended",
+          "x-step": "E"
+        },
+        "migrate": {
+          "items": {
+            "enum": [
+              "categories",
+              "content",
+              "coupons",
+              "customers",
+              "orders",
+              "products",
+              "redirects",
+              "reviews"
+            ],
+            "type": "string"
+          },
+          "title": "Co migrujemy",
+          "type": "array",
+          "x-level": "required",
+          "x-list": "set",
+          "x-step": "E"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            }
+          ],
+          "description": "np. woocommerce",
+          "title": "Platforma obecnego sklepu",
+          "x-case": "lower",
+          "x-level": "required",
+          "x-step": "E"
+        },
+        "plugins": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Wtyczki obecnego sklepu",
+          "type": "array",
+          "x-level": "recommended",
+          "x-list": "set",
+          "x-step": "E"
+        },
+        "screenshots": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Zrzuty ekranu kluczowych stron",
+          "type": "array",
+          "x-level": "recommended",
+          "x-list": "ordered",
+          "x-step": "E"
+        },
+        "theme": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Motyw obecnego sklepu",
+          "x-level": "recommended",
+          "x-step": "E"
+        },
+        "traffic": {
+          "additionalProperties": false,
+          "properties": {
+            "aov": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "title": "Średnia wartość koszyka",
+              "x-level": "recommended",
+              "x-step": "E"
+            },
+            "conversionRate": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "title": "Konwersja (%)",
+              "x-level": "recommended",
+              "x-step": "E"
+            },
+            "sessionsPerMonth": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              ],
+              "title": "Sesje miesięcznie",
+              "x-level": "recommended",
+              "x-step": "E"
+            },
+            "topUrls": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "title": "Top URL-e z ruchu (do przekierowań)",
+              "type": "array",
+              "x-level": "recommended",
+              "x-list": "ordered",
+              "x-step": "E"
+            }
+          },
+          "title": "Ruch",
+          "type": "object",
+          "x-level": "recommended",
+          "x-step": "E"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "pattern": "^https?:\\/\\/\\S+$",
+              "type": "string"
+            }
+          ],
+          "title": "Adres obecnego sklepu",
+          "x-level": "required",
+          "x-step": "E"
+        },
+        "whatHurts": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Co boli w obecnym sklepie",
+          "type": "array",
+          "x-level": "required",
+          "x-list": "ordered",
+          "x-step": "E"
+        },
+        "whatWorks": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Co działa w obecnym sklepie",
+          "type": "array",
+          "x-level": "required",
+          "x-list": "ordered",
+          "x-step": "E"
+        }
+      },
+      "required": [
+        "url",
+        "platform",
+        "whatWorks",
+        "whatHurts",
+        "migrate"
+      ],
+      "title": "Obecna strona",
+      "type": "object",
+      "x-level": "required",
+      "x-step": "E"
+    },
+    "delivery": {
+      "additionalProperties": false,
+      "default": {
+        "docsLanguage": "pl",
+        "phases": [
+          "discovery",
+          "setup",
+          "catalog",
+          "checkout",
+          "content",
+          "qa",
+          "launch"
+        ]
+      },
+      "properties": {
+        "docsLanguage": {
+          "default": "pl",
+          "enum": [
+            "pl"
+          ],
+          "title": "Język dokumentacji sklepu",
+          "type": "string",
+          "x-level": "optional",
+          "x-step": "L"
+        },
+        "phases": {
+          "default": [
+            "discovery",
+            "setup",
+            "catalog",
+            "checkout",
+            "content",
+            "qa",
+            "launch"
+          ],
+          "items": {
+            "enum": [
+              "discovery",
+              "setup",
+              "catalog",
+              "checkout",
+              "content",
+              "qa",
+              "launch"
+            ],
+            "type": "string"
+          },
+          "title": "Fazy projektu",
+          "type": "array",
+          "x-level": "optional",
+          "x-list": "ordered",
+          "x-step": "L"
+        },
+        "taskManager": {
+          "additionalProperties": false,
+          "properties": {
+            "projectSlug": {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "title": "Slug projektu w task-managerze",
+              "type": "string",
+              "x-case": "lower",
+              "x-level": "recommended",
+              "x-step": "L"
+            }
+          },
+          "required": [
+            "projectSlug"
+          ],
+          "title": "Task-manager",
+          "type": "object",
+          "x-level": "recommended",
+          "x-step": "L"
+        },
+        "team": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Zespół",
+          "type": "array",
+          "x-level": "optional",
+          "x-list": "ordered",
+          "x-step": "L"
+        }
+      },
+      "type": "object"
+    },
+    "features": {
+      "default": [],
+      "description": "Id modułów z registry/modules, np. payment.przelewy24.",
+      "items": {
+        "pattern": "^[a-z0-9]+\\.[a-z0-9-]+$",
+        "type": "string"
+      },
+      "title": "Moduły sklepu",
+      "type": "array",
+      "x-level": "required",
+      "x-list": "set",
+      "x-step": "D"
+    },
+    "infra": {
+      "additionalProperties": false,
+      "properties": {
+        "accounts": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "const": "unknown",
+                "type": "string"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "propertyNames": {
+            "pattern": "^[a-zA-Z][a-zA-Z0-9]*$",
+            "type": "string"
+          },
+          "title": "Konta (bez haseł)",
+          "type": "object",
+          "x-level": "optional",
+          "x-step": "J"
+        },
+        "dnsManagedBy": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Kto zarządza DNS",
+          "x-level": "recommended",
+          "x-step": "J"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "pattern": "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$",
+              "title": "Domena",
+              "type": "string",
+              "x-case": "lower",
+              "x-level": "required",
+              "x-step": "J"
+            }
+          ],
+          "title": "Domena produkcyjna",
+          "x-level": "required",
+          "x-step": "J"
+        },
+        "environments": {
+          "default": [
+            "local",
+            "production",
+            "staging"
+          ],
+          "items": {
+            "enum": [
+              "local",
+              "production",
+              "staging"
+            ],
+            "type": "string"
+          },
+          "title": "Środowiska",
+          "type": "array",
+          "x-level": "recommended",
+          "x-list": "set",
+          "x-step": "J"
+        },
+        "hosting": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Hosting",
+          "x-level": "recommended",
+          "x-step": "J"
+        },
+        "secrets": {
+          "description": "Nigdy wartości — tylko nazwy.",
+          "items": {
+            "pattern": "^[A-Z][A-Z0-9_]*$",
+            "type": "string"
+          },
+          "title": "Nazwy sekretów",
+          "type": "array",
+          "x-level": "optional",
+          "x-list": "set",
+          "x-step": "J"
+        }
+      },
+      "required": [
+        "domain"
+      ],
+      "type": "object"
+    },
+    "integrations": {
+      "additionalProperties": false,
+      "properties": {
+        "analytics": {
+          "additionalProperties": false,
+          "properties": {
+            "ga4": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "description": "Tylko nazwa sekretu; wartość trzymasz w .env / menedżerze sekretów sklepu.",
+                      "properties": {
+                        "secretRef": {
+                          "pattern": "^[A-Z][A-Z0-9_]*$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "secretRef"
+                      ],
+                      "title": "Odwołanie do sekretu",
+                      "type": "object"
+                    }
+                  ]
+                }
+              ],
+              "title": "GA4 (id pomiaru)",
+              "x-level": "required",
+              "x-step": "I"
+            },
+            "googleAds": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "description": "Tylko nazwa sekretu; wartość trzymasz w .env / menedżerze sekretów sklepu.",
+                      "properties": {
+                        "secretRef": {
+                          "pattern": "^[A-Z][A-Z0-9_]*$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "secretRef"
+                      ],
+                      "title": "Odwołanie do sekretu",
+                      "type": "object"
+                    }
+                  ]
+                }
+              ],
+              "title": "Google Ads",
+              "x-level": "optional",
+              "x-step": "I"
+            },
+            "gtm": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "description": "Tylko nazwa sekretu; wartość trzymasz w .env / menedżerze sekretów sklepu.",
+                      "properties": {
+                        "secretRef": {
+                          "pattern": "^[A-Z][A-Z0-9_]*$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "secretRef"
+                      ],
+                      "title": "Odwołanie do sekretu",
+                      "type": "object"
+                    }
+                  ]
+                }
+              ],
+              "title": "Google Tag Manager (id kontenera)",
+              "x-level": "required",
+              "x-step": "I"
+            },
+            "metaPixel": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "description": "Tylko nazwa sekretu; wartość trzymasz w .env / menedżerze sekretów sklepu.",
+                      "properties": {
+                        "secretRef": {
+                          "pattern": "^[A-Z][A-Z0-9_]*$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "secretRef"
+                      ],
+                      "title": "Odwołanie do sekretu",
+                      "type": "object"
+                    }
+                  ]
+                }
+              ],
+              "title": "Meta Pixel",
+              "x-level": "optional",
+              "x-step": "I"
+            }
+          },
+          "title": "Analityka",
+          "type": "object",
+          "x-level": "required",
+          "x-step": "I"
+        },
+        "crm": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "CRM",
+          "x-level": "optional",
+          "x-step": "I"
+        },
+        "email": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "domain": {
+                  "anyOf": [
+                    {
+                      "const": "unknown",
+                      "type": "string"
+                    },
+                    {
+                      "pattern": "^(?=.{1,253}$)([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$",
+                      "type": "string"
+                    }
+                  ],
+                  "title": "Domena nadawcy",
+                  "x-level": "recommended",
+                  "x-step": "I"
+                },
+                "sender": {
+                  "anyOf": [
+                    {
+                      "const": "unknown",
+                      "type": "string"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ],
+                  "title": "Nadawca maili",
+                  "x-level": "recommended",
+                  "x-step": "I"
+                },
+                "transactional": {
+                  "anyOf": [
+                    {
+                      "const": "unknown",
+                      "type": "string"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ],
+                  "title": "Dostawca maili transakcyjnych",
+                  "x-level": "recommended",
+                  "x-step": "I"
+                }
+              },
+              "required": [
+                "transactional",
+                "sender",
+                "domain"
+              ],
+              "type": "object"
+            }
+          ],
+          "title": "E-mail transakcyjny",
+          "x-level": "recommended",
+          "x-step": "I"
+        },
+        "erp": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "direction": {
+                  "items": {
+                    "enum": [
+                      "customers",
+                      "orders",
+                      "prices",
+                      "products",
+                      "stock"
+                    ],
+                    "type": "string"
+                  },
+                  "title": "Co synchronizujemy",
+                  "type": "array",
+                  "x-level": "recommended",
+                  "x-list": "set",
+                  "x-step": "I"
+                },
+                "frequency": {
+                  "anyOf": [
+                    {
+                      "const": "unknown",
+                      "type": "string"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                "system": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "system",
+                "direction",
+                "frequency"
+              ],
+              "type": "object"
+            }
+          ],
+          "title": "ERP",
+          "x-level": "recommended",
+          "x-step": "I"
+        },
+        "pim": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "direction": {
+                  "items": {
+                    "enum": [
+                      "customers",
+                      "orders",
+                      "prices",
+                      "products",
+                      "stock"
+                    ],
+                    "type": "string"
+                  },
+                  "title": "Co synchronizujemy",
+                  "type": "array",
+                  "x-level": "recommended",
+                  "x-list": "set",
+                  "x-step": "I"
+                },
+                "frequency": {
+                  "anyOf": [
+                    {
+                      "const": "unknown",
+                      "type": "string"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                "system": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "system",
+                "direction",
+                "frequency"
+              ],
+              "type": "object"
+            }
+          ],
+          "title": "PIM",
+          "x-level": "recommended",
+          "x-step": "I"
+        },
+        "wms": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "direction": {
+                  "items": {
+                    "enum": [
+                      "customers",
+                      "orders",
+                      "prices",
+                      "products",
+                      "stock"
+                    ],
+                    "type": "string"
+                  },
+                  "title": "Co synchronizujemy",
+                  "type": "array",
+                  "x-level": "recommended",
+                  "x-list": "set",
+                  "x-step": "I"
+                },
+                "frequency": {
+                  "anyOf": [
+                    {
+                      "const": "unknown",
+                      "type": "string"
+                    },
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  ]
+                },
+                "system": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "system",
+                "direction",
+                "frequency"
+              ],
+              "type": "object"
+            }
+          ],
+          "title": "WMS",
+          "x-level": "recommended",
+          "x-step": "I"
+        }
+      },
+      "required": [
+        "analytics",
+        "email"
+      ],
+      "type": "object"
+    },
+    "legal": {
+      "additionalProperties": false,
+      "properties": {
+        "accessibility": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "exempt-micro",
+                "required"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": "unknown",
+          "description": "required albo exempt-micro (mikroprzedsiębiorstwo).",
+          "title": "Wymóg EAA (dostępność)",
+          "x-level": "recommended",
+          "x-step": "H"
+        },
+        "ageRestricted": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Produkty z ograniczeniem wieku",
+          "x-level": "optional",
+          "x-step": "H"
+        },
+        "cmp": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "cookiebot",
+                "cookieyes",
+                "custom"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "Narzędzie zgód (CMP)",
+          "x-level": "optional",
+          "x-step": "H"
+        },
+        "consentMode": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Baner cookies + Consent Mode v2",
+          "x-level": "required",
+          "x-step": "H"
+        },
+        "omnibus": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Omnibus (najniższa cena z 30 dni)",
+          "x-level": "required",
+          "x-step": "H"
+        },
+        "privacyPolicy": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "client-provides",
+                "draft-for-lawyer",
+                "ready"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "Polityka prywatności",
+          "x-level": "required",
+          "x-step": "H"
+        },
+        "regulatedProducts": {
+          "description": "np. alcohol, tobacco, cbd, supplements, medical-devices",
+          "items": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Produkty regulowane",
+          "type": "array",
+          "x-level": "optional",
+          "x-list": "set",
+          "x-step": "H"
+        },
+        "returns": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "client-provides",
+                "draft-for-lawyer",
+                "ready"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "Polityka zwrotów",
+          "x-level": "required",
+          "x-step": "H"
+        },
+        "terms": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "client-provides",
+                "draft-for-lawyer",
+                "ready"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "Regulamin",
+          "x-level": "required",
+          "x-step": "H"
+        }
+      },
+      "required": [
+        "terms",
+        "privacyPolicy",
+        "returns",
+        "omnibus",
+        "consentMode"
+      ],
+      "type": "object"
+    },
+    "market": {
+      "additionalProperties": false,
+      "properties": {
+        "competitors": {
+          "items": {
+            "pattern": "^https?:\\/\\/\\S+$",
+            "type": "string"
+          },
+          "title": "Konkurenci / inspiracje",
+          "type": "array",
+          "x-level": "optional",
+          "x-list": "set",
+          "x-step": "C"
+        },
+        "countries": {
+          "items": {
+            "pattern": "^[a-z]{2}$",
+            "title": "Kraj",
+            "type": "string",
+            "x-case": "upper",
+            "x-level": "required",
+            "x-step": "C"
+          },
+          "title": "Kraje sprzedaży",
+          "type": "array",
+          "x-level": "required",
+          "x-list": "set",
+          "x-step": "C"
+        },
+        "currencies": {
+          "items": {
+            "pattern": "^[a-z]{3}$",
+            "title": "Waluta",
+            "type": "string",
+            "x-case": "upper",
+            "x-level": "required",
+            "x-step": "C"
+          },
+          "title": "Waluty",
+          "type": "array",
+          "x-level": "required",
+          "x-list": "set",
+          "x-step": "C"
+        },
+        "languages": {
+          "items": {
+            "pattern": "^[a-z]{2}(-[a-z]{2})?$",
+            "title": "Język",
+            "type": "string",
+            "x-case": "lower",
+            "x-level": "required",
+            "x-step": "C"
+          },
+          "title": "Języki",
+          "type": "array",
+          "x-level": "required",
+          "x-list": "set",
+          "x-step": "C"
+        },
+        "personas": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Persony kupujących",
+          "type": "array",
+          "x-level": "recommended",
+          "x-list": "ordered",
+          "x-step": "C"
+        },
+        "segments": {
+          "items": {
+            "enum": [
+              "b2b",
+              "b2c"
+            ],
+            "type": "string"
+          },
+          "title": "Segmenty klientów",
+          "type": "array",
+          "x-level": "required",
+          "x-list": "set",
+          "x-step": "C"
+        }
+      },
+      "required": [
+        "segments",
+        "countries",
+        "languages",
+        "currencies"
+      ],
+      "type": "object"
+    },
+    "platform": {
+      "additionalProperties": false,
+      "default": {
+        "choice": "auto",
+        "constraints": []
+      },
+      "properties": {
+        "choice": {
+          "default": "auto",
+          "description": "auto = rekomender wybiera.",
+          "enum": [
+            "auto",
+            "medusa",
+            "shopify",
+            "shopware",
+            "woocommerce"
+          ],
+          "title": "Platforma",
+          "type": "string",
+          "x-level": "required",
+          "x-step": "K"
+        },
+        "constraints": {
+          "default": [],
+          "description": "np. stay-on-wordpress, open-source-required, saas-preferred",
+          "items": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "title": "Ograniczenia wyboru platformy",
+          "type": "array",
+          "x-level": "recommended",
+          "x-list": "set",
+          "x-step": "K"
+        },
+        "decidedBy": {
+          "pattern": "^(user|recommender@\\d+\\.\\d+\\.\\d+)$",
+          "title": "Kto zdecydował o platformie",
+          "type": "string",
+          "x-level": "optional",
+          "x-step": "K"
+        },
+        "rationale": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Reguły uzasadniające wybór platformy",
+          "type": "array",
+          "x-level": "optional",
+          "x-list": "set",
+          "x-step": "K"
+        }
+      },
+      "type": "object"
+    },
+    "project": {
+      "additionalProperties": false,
+      "properties": {
+        "budgetTier": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "s",
+                "m",
+                "l",
+                "enterprise"
+              ],
+              "type": "string"
+            }
+          ],
+          "default": "unknown",
+          "description": "s / m / l / enterprise — wpływa na rekomendację platformy.",
+          "title": "Budżet",
+          "x-level": "recommended",
+          "x-step": "A"
+        },
+        "client": {
+          "additionalProperties": false,
+          "properties": {
+            "address": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "title": "Adres siedziby klienta",
+              "x-level": "required",
+              "x-step": "A"
+            },
+            "legalName": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "description": "Do regulaminu, stopki i faktur.",
+              "title": "Nazwa prawna klienta",
+              "x-level": "required",
+              "x-step": "A"
+            },
+            "nip": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "pattern": "^\\d{10}$",
+                  "type": "string"
+                }
+              ],
+              "title": "NIP klienta",
+              "x-level": "required",
+              "x-step": "A"
+            }
+          },
+          "required": [
+            "legalName",
+            "nip",
+            "address"
+          ],
+          "title": "Klient",
+          "type": "object",
+          "x-level": "required",
+          "x-step": "A"
+        },
+        "contact": {
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "format": "email",
+                  "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                  "type": "string"
+                }
+              ],
+              "description": "Widoczny w stopce sklepu.",
+              "title": "E-mail kontaktowy sklepu",
+              "x-case": "lower",
+              "x-level": "recommended",
+              "x-step": "A"
+            },
+            "phone": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "pattern": "^[+]?[0-9 ()-]{6,20}$",
+                  "type": "string"
+                }
+              ],
+              "title": "Telefon kontaktowy sklepu",
+              "x-level": "optional",
+              "x-step": "A"
+            }
+          },
+          "required": [
+            "email"
+          ],
+          "title": "Kontakt sklepu",
+          "type": "object",
+          "x-level": "recommended",
+          "x-step": "A"
+        },
+        "goal": {
+          "description": "1–3 zdania: po co ten sklep.",
+          "minLength": 1,
+          "title": "Cel sklepu",
+          "type": "string",
+          "x-level": "required",
+          "x-step": "A"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Nazwa sklepu / marki",
+          "type": "string",
+          "x-level": "required",
+          "x-step": "A"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Osoba odpowiedzialna po naszej stronie",
+          "x-level": "required",
+          "x-step": "A"
+        },
+        "slug": {
+          "description": "Nazwa repo shop-<slug>; tylko a-z, 0-9 i myślnik.",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Slug sklepu",
+          "type": "string",
+          "x-case": "lower",
+          "x-level": "required",
+          "x-step": "A"
+        },
+        "startDate": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          ],
+          "description": "Jedna z dwóch dat, jakich używa generator.",
+          "title": "Data startu projektu",
+          "x-level": "recommended",
+          "x-step": "A"
+        },
+        "targetLaunchDate": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            }
+          ],
+          "title": "Planowana data uruchomienia",
+          "x-level": "recommended",
+          "x-step": "A"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "client",
+        "owner",
+        "goal"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "type": "number"
+    },
+    "template": {
+      "additionalProperties": false,
+      "default": {
+        "choice": "auto",
+        "pages": [
+          "cart",
+          "category",
+          "checkout",
+          "home",
+          "product"
+        ],
+        "preset": "auto"
+      },
+      "properties": {
+        "choice": {
+          "default": "auto",
+          "description": "auto = rekomender wybiera z rejestru.",
+          "enum": [
+            "auto",
+            "atelier"
+          ],
+          "title": "Szablon",
+          "type": "string",
+          "x-level": "required",
+          "x-step": "G"
+        },
+        "decidedBy": {
+          "pattern": "^(user|recommender@\\d+\\.\\d+\\.\\d+)$",
+          "title": "Kto zdecydował o szablonie",
+          "type": "string",
+          "x-level": "optional",
+          "x-step": "G"
+        },
+        "headerVariant": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Wariant nagłówka",
+          "type": "string",
+          "x-level": "optional",
+          "x-step": "G"
+        },
+        "pages": {
+          "default": [
+            "cart",
+            "category",
+            "checkout",
+            "home",
+            "product"
+          ],
+          "items": {
+            "enum": [
+              "404",
+              "about",
+              "account",
+              "blog",
+              "cart",
+              "category",
+              "checkout",
+              "cms",
+              "contact",
+              "faq",
+              "home",
+              "landing",
+              "product"
+            ],
+            "type": "string"
+          },
+          "title": "Typy stron w v1",
+          "type": "array",
+          "x-level": "recommended",
+          "x-list": "set",
+          "x-step": "G"
+        },
+        "preset": {
+          "anyOf": [
+            {
+              "const": "auto",
+              "type": "string"
+            },
+            {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "type": "string"
+            }
+          ],
+          "default": "auto",
+          "description": "Id presetu (np. press-juice) albo auto.",
+          "title": "Preset szablonu",
+          "x-case": "lower",
+          "x-level": "recommended",
+          "x-step": "G"
+        },
+        "productCardVariant": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "title": "Wariant karty produktu",
+          "type": "string",
+          "x-level": "optional",
+          "x-step": "G"
+        },
+        "rationale": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Reguły uzasadniające wybór szablonu",
+          "type": "array",
+          "x-level": "optional",
+          "x-list": "set",
+          "x-step": "G"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "project",
+    "catalog",
+    "market",
+    "brand",
+    "legal",
+    "integrations",
+    "infra"
+  ],
+  "title": "ecomm.manifest.yaml",
+  "type": "object"
+}

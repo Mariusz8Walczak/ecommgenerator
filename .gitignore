@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.react-router/
+.next/
+workspace/
+tmp/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+# paid theme packages - never commit
+*.zip

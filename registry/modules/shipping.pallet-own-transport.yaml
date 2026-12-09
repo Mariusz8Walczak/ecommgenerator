@@ -1,0 +1,17 @@
+id: shipping.pallet-own-transport
+category: shipping
+label: Transport gabarytowy / własny
+brief: "Dostawa gabarytów własnym transportem lub paletą — koszt zależny od strefy i wielkości zamówienia."
+storefront: "Metoda dostawy z ceną ze stref (kod pocztowy) liczoną po stronie backendu."
+configKeys: []
+implementations:
+  medusa: { support: custom, note: "Fulfillment provider z tabelą stref." }
+  shopify: { support: custom, note: "Wymaga Carrier Service API (wyższe plany) albo aplikacji stawek." }
+  shopware: { support: native, package: "Rule Builder + ceny wysyłki per strefa" }
+  woocommerce: { support: plugin, package: "Table Rate Shipping" }
+requirements:
+  - { area: checkout, text: "Koszt transportu gabarytowego liczy się automatycznie ze strefy (kod pocztowy) i jest widoczny przed płatnością." }
+checklist:
+  - "Transport własny: tabela stref i cen zatwierdzona przez klienta, test dla każdej strefy."
+tasks:
+  - { key: zones, phase: checkout, priority: medium, title: "Define freight zones and rates", description: "Collect delivery zones (postal code ranges) and prices from the client and configure them on the platform." }

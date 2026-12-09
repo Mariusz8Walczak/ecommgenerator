@@ -1,0 +1,46 @@
+<%~ it.header %>
+
+<% const m = it.manifest, h = it.h -%>
+# <%= m.project.name %> — PRD sklepu
+
+> Dla wykonawcy. Wymagania mają stałe id (`REQ-<obszar>-<nr>`), nadawane w kolejności składania: wymagania bazowe, potem moduły (kategoria, id). Zmiana manifestu może przesunąć numerację — zawsze odwołuj się do wersji z `manifestHash`.
+
+## Cel
+
+<%= m.project.goal %>
+
+## Zakres v1
+
+- Platforma: <%= it.platform.name %> (backend) + storefront React `<%= it.template.id %>/<%= it.preset.id %>`.
+- Typy stron: <%= h.list(m.template.pages, it.LABELS.pages) %>.
+- Rynki: <%= h.list(m.market.countries) %>; języki: <%= h.list(m.market.languages) %>; waluty: <%= h.list(m.market.currencies) %>.
+
+## Wymagania funkcjonalne
+
+<% for (const area of it.AREAS) { const reqs = it.requirements.filter((r) => r.area === area.id); if (reqs.length === 0) continue; -%>
+### <%= area.label %>
+
+| Id | Wymaganie | Źródło |
+|---|---|---|
+<% for (const r of reqs) { -%>
+| <%= r.id %> | <%= h.cell(r.text) %> | `<%= r.source %>` |
+<% } -%>
+
+<% } -%>
+## Wymagania niefunkcjonalne
+
+| Id | Wymaganie |
+|---|---|
+| NFR-01 | Core Web Vitals na stronie produktu (mobile, lab): LCP < 2,5 s, CLS < 0,1, INP < 200 ms. |
+| NFR-02 | WCAG 2.2 AA dla wszystkich stron sklepu (nawigacja klawiaturą, kontrast tokenów marki). |
+| NFR-03 | RODO: dane osobowe tylko w backendzie platformy; zgody zapisane z datą i treścią. |
+| NFR-04 | SSR dla katalogu, produktu i treści; kanoniczne adresy na domenie <%= h.v(m.infra.domain) %>. |
+<% if (m.legal.omnibus === true) { -%>
+| NFR-05 | Omnibus: historia cen 30 dni dostępna dla każdego produktu w promocji. |
+<% } -%>
+
+## Kryteria akceptacji
+
+- Każde wymaganie `REQ-*` ma test (ręczny lub e2e) zapisany w zadaniach epiku QA w `taskplan.json`.
+- Zamówienie testowe przechodzi całą ścieżkę: produkt → koszyk → checkout → płatność → mail → faktura (jeśli moduł faktur).
+- Wszystkie „Otwarte pytania” z briefu są zamknięte przed fazą Launch.

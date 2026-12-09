@@ -1,0 +1,20 @@
+id: payment.przelewy24
+category: payment
+label: Przelewy24
+brief: "Płatności online przez Przelewy24: szybkie przelewy, BLIK i karty. Klient po złożeniu zamówienia przechodzi do bramki P24 i wraca do sklepu."
+storefront: "Checkout headless: po złożeniu zamówienia przekierowanie do bramki P24, powrót na stronę podziękowania; status płatności z webhooka."
+configKeys: [P24_API_KEY, P24_CRC_KEY, P24_MERCHANT_ID, P24_POS_ID]
+implementations:
+  medusa: { support: custom, note: "Provider płatności Medusa dla P24 do napisania (REST API P24)." }
+  shopify: { support: app, package: "Przelewy24 (Shopify App Store)" }
+  shopware: { support: plugin, package: "Przelewy24 dla Shopware 6" }
+  woocommerce: { support: package, package: "mu-plugin ecomm-p24 (fabryka)", note: "Własna bramka fabryki (REST API P24 v1) w backend/mu-plugins/ecomm-p24.php — oficjalnej wtyczki nie ma na wordpress.org (sprawdzone 2026-12-08). Dane dostępowe z .env: P24_MERCHANT_ID, P24_POS_ID, P24_API_KEY, P24_CRC_KEY, P24_SANDBOX." }
+requirements:
+  - { area: checkout, text: "Klient może zapłacić przez Przelewy24 (przelew, BLIK, karta); po płatności wraca na stronę podziękowania ze statusem zamówienia." }
+  - { area: checkout, text: "Status zamówienia zmienia się na opłacone wyłącznie po potwierdzeniu z webhooka P24 (nie z przekierowania)." }
+checklist:
+  - "Przelewy24: transakcja testowa w sandboxie i jedna transakcja produkcyjna na małą kwotę (zwrócona)."
+  - "Przelewy24: adres powiadomień (webhook) wskazuje na produkcję, klucz CRC w sekretach."
+tasks:
+  - { key: configure, phase: checkout, priority: high, title: "Configure Przelewy24 payments", description: "Create sandbox and production credentials (P24_MERCHANT_ID, P24_API_KEY, P24_CRC_KEY as secrets), enable the gateway and verify webhook-based order status." }
+  - { key: test-payment, phase: qa, priority: high, title: "Test Przelewy24 payment flow end to end", description: "Sandbox payment, failed payment, abandoned payment, and return to the thank-you page." }

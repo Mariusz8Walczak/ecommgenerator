@@ -1,0 +1,41 @@
+{
+  "currency": "PLN",
+  "baseCountry": "PL",
+  "sellingCountries": [
+    "PL"
+  ],
+  "pricesIncludeTax": true,
+  "taxRates": [
+    {
+      "country": "PL",
+      "rate": "23.0000",
+      "name": "VAT 23%",
+      "class": ""
+    },
+    {
+      "country": "PL",
+      "rate": "8.0000",
+      "name": "VAT 8%",
+      "class": "reduced-rate"
+    },
+    {
+      "country": "PL",
+      "rate": "5.0000",
+      "name": "VAT 5%",
+      "class": "vat-5"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "regulamin",
+      "title": "Regulamin"
+    },
+    {
+      "slug": "polityka-prywatnosci",
+      "title": "Polityka prywatności"
+    }
+  ],
+  "payments": [
+    "bacs"
+  ]
+}

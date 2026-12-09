@@ -1,0 +1,17 @@
+id: payment.bank-transfer
+category: payment
+label: Przelew tradycyjny
+brief: "Przelew tradycyjny na rachunek sklepu — zamówienie czeka na zaksięgowanie wpłaty."
+storefront: "Metoda płatności bez przekierowania; strona podziękowania pokazuje dane do przelewu."
+configKeys: []
+implementations:
+  medusa: { support: package, package: "manual payment provider (wbudowany w Medusa)" }
+  shopify: { support: native, package: "Manual payment method" }
+  shopware: { support: native, package: "Vorkasse / przedpłata" }
+  woocommerce: { support: native, package: "BACS" }
+requirements:
+  - { area: checkout, text: "Klient może wybrać przelew tradycyjny; po złożeniu zamówienia widzi numer rachunku, kwotę i tytuł przelewu (numer zamówienia)." }
+checklist:
+  - "Przelew tradycyjny: numer rachunku i dane odbiorcy w mailu potwierdzającym i na stronie podziękowania."
+tasks:
+  - { key: configure, phase: checkout, priority: medium, title: "Configure bank transfer payment", description: "Set the bank account details, order-on-hold status and the confirmation email content." }

@@ -1,0 +1,127 @@
+<%~ it.header %>
+
+<% const m = it.manifest, h = it.h, L = it.LABELS, rec = it.recommendation -%>
+# <%= m.project.name %> — opis projektu (brief)
+
+> Dokument dla właściciela sklepu: co budujemy, na czym, za co płacimy i czego jeszcze potrzebujemy. Wymagania wykonawcze: [01-prd.md](01-prd.md).
+
+## Projekt
+
+| | |
+|---|---|
+| Sklep | <%= m.project.name %> (`shop-<%= m.project.slug %>`) |
+| Klient | <%= h.v(m.project.client.legalName) %>, NIP <%= h.v(m.project.client.nip) %> |
+| Adres klienta | <%= h.v(m.project.client.address) %> |
+| Odpowiada po naszej stronie | <%= h.v(m.project.owner) %> |
+| Start projektu | <%= h.v(m.project.startDate) %> |
+| Planowane uruchomienie | <%= h.v(m.project.targetLaunchDate) %> |
+| Budżet | <%= h.label(L.budget, m.project.budgetTier) %> |
+
+**Cel:** <%= m.project.goal %>
+
+## Co sprzedajemy
+
+- Branża: <%= it.recommendation.niche.label ?? h.v(m.catalog.niche) %>
+- Typy produktów: <%= h.list(m.catalog.productTypes, L.productTypes) %>
+- Liczba produktów (SKU): <%= h.v(m.catalog.skuCount) %>
+- Warianty: <%= h.yn(m.catalog.variants.enabled) %><% if (m.catalog.variants.attributes?.length) { %> (<%= h.list(m.catalog.variants.attributes) %>)<% } %>
+<% if (m.catalog.configurator?.enabled) { -%>
+- Konfigurator: <%= h.v(m.catalog.configurator.rules) %>
+<% } -%>
+- Ceny: <%= m.catalog.pricing.display === "net" ? "netto" : m.catalog.pricing.display === "gross" ? "brutto" : "❓ do ustalenia" %>, VAT <%= m.catalog.pricing.vatRates.map((r) => r + "%").join(", ") || "—" %>
+- Źródło danych produktów: <%= h.v(m.catalog.productData.source) %>
+- Kategorie główne: <%= m.catalog.categories.map((c) => c.name).join(", ") %>
+
+## Dla kogo
+
+- Segmenty: <%= h.list(m.market.segments, L.segments) %>
+- Kraje: <%= h.list(m.market.countries) %> · języki: <%= h.list(m.market.languages) %> · waluty: <%= h.list(m.market.currencies) %>
+<% if (m.market.personas?.length) { -%>
+- Persony: <%= m.market.personas.join("; ") %>
+<% } -%>
+
+## Platforma: <%= it.platform.name %>
+
+<%= it.platform.brief %>
+
+- Model: <%= h.label(L.hosting, it.platform.hosting) %>, licencja: <%= it.platform.license %>
+- Koszty: <%= it.platform.costModel %>
+- Decyzja: <%= rec.platform.decidedBy === "user" ? "wybór klienta / zespołu" : "rekomendacja reguł (" + rec.platform.decidedBy + ")" %>
+
+**Dlaczego ta platforma** (reguły, które zadziałały):
+
+<% const chosen = rec.platforms.find((p) => p.id === it.platform.id) -%>
+<% for (const r of (chosen ? chosen.matchedRules : [])) { -%>
+- <%= r.reason %> (`<%= r.id %>`, <%= r.exclude ? "wyklucza" : h.signed(r.delta) + " pkt" %>)
+<% } -%>
+
+| Platforma | Punkty | Status |
+|---|---|---|
+<% for (const p of rec.platforms) { -%>
+| <%= p.id %> | <%= p.score %> | <%= p.excluded ? "wykluczona: " + p.matchedRules.filter((r) => r.exclude).map((r) => r.id).join(", ") : p.id === it.platform.id ? "**wybrana**" : "" %> |
+<% } -%>
+
+## Wygląd: szablon <%= it.template.name %>, preset `<%= it.preset.id %>`
+
+<%= it.preset.label %>. Storefront to nasz kod React (wspólny dla wszystkich platform); kolory i fonty marki nadpisują tokeny presetu.
+
+<% const presetEntry = rec.presets.find((p) => p.id === it.preset.id) -%>
+<% for (const r of (presetEntry ? presetEntry.matchedRules : [])) { -%>
+- <%= r.reason %> (`<%= r.id %>`)
+<% } -%>
+- Marka: logo <%= h.v(m.brand.logo) %>, kolor główny <%= h.v(m.brand.colors.primary) %><% if (m.brand.tone?.length) { %>, charakter: <%= m.brand.tone.join(", ") %><% } %>
+
+- Typy stron w v1: <%= h.list(m.template.pages, L.pages) %>
+
+## Funkcje sklepu (moduły)
+
+<% if (it.modules.length === 0) { -%>
+Brak wybranych modułów.
+<% } -%>
+<% for (const mod of it.modules) { -%>
+- **<%= mod.label %>** — <%= mod.brief %> _(na <%= it.platform.name %>: <%= h.label(L.support, mod.implementations[it.platform.id].support) %>)_
+<% } -%>
+
+## Migracja
+
+<% if (m.currentSite) { -%>
+Obecny sklep: <%= h.v(m.currentSite.url) %> na platformie <%= h.v(m.currentSite.platform) %>. Przenosimy: <%= h.list(m.currentSite.migrate, L.migrate) %>. Szczegóły: [03-data-migration.md](03-data-migration.md).
+
+- Co działa: <%= h.list(m.currentSite.whatWorks) %>
+- Co boli: <%= h.list(m.currentSite.whatHurts) %>
+<% } else { -%>
+Nowy sklep — brak migracji danych.
+<% } -%>
+
+## Prawo
+
+- Regulamin: <%= h.label(L.legalDoc, m.legal.terms) %> · polityka prywatności: <%= h.label(L.legalDoc, m.legal.privacyPolicy) %> · zwroty: <%= h.label(L.legalDoc, m.legal.returns) %>
+- Omnibus: <%= h.yn(m.legal.omnibus) %> · zgody cookies (Consent Mode v2): <%= h.yn(m.legal.consentMode) %> · EAA: <%= h.v(m.legal.accessibility) %>
+
+## Otwarte pytania
+
+<% if (it.openQuestions.length === 0) { -%>
+Brak — manifest jest kompletny.
+<% } else { -%>
+Te informacje są w manifeście oznaczone jako `unknown`. Każda ma zadanie w `taskplan.json` (epik Discovery).
+
+| Krok | Pytanie | Pole | Poziom |
+|---|---|---|---|
+<% for (const q of it.openQuestions) { -%>
+| <%= q.step %> | ❓ <%= q.label %> | `<%= q.path %>` | <%= q.level === "required" ? "wymagane" : q.level === "recommended" ? "zalecane" : "opcjonalne" %> |
+<% } -%>
+<% } -%>
+
+## Ryzyka
+
+<% const risks = [] -%>
+<% if (rec.unknownFeatures.length) risks.push("Moduły spoza rejestru: " + rec.unknownFeatures.join(", ") + ".") -%>
+<% for (const mod of it.modules) { const impl = mod.implementations[it.platform.id]; if (impl.support === "custom") risks.push("Moduł „" + mod.label + "” wymaga własnej implementacji na " + it.platform.name + (impl.note ? ": " + impl.note : ".")); if (impl.support === "app") risks.push("Moduł „" + mod.label + "” to aplikacja instalowana ręcznie (poza automatyzacją)."); } -%>
+<% for (const w of rec.warnings) risks.push(w) -%>
+<% if (it.platform.adapterStatus !== "available") risks.push("Adapter platformy " + it.platform.name + " jest w przygotowaniu — storefront działa na kliencie testowym (mock) do czasu jego dostarczenia.") -%>
+<% if (risks.length === 0) { -%>
+Brak ryzyk wynikających z reguł.
+<% } -%>
+<% for (const r of risks) { -%>
+- <%= r %>
+<% } -%>

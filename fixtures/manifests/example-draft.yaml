@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=../../manifest.schema.json
+# PRZYKŁAD — sklep meblowy z migracją z WooCommerce (fixture generatora, PRD-001).
+# Wartości fikcyjne. "unknown" = do ustalenia, trafi do "Otwartych pytań" w briefie.
+schemaVersion: 1
+
+project:
+  slug: przyklad-meble
+  name: Przykład Meble
+  client:
+    legalName: Przykład Sp. z o.o.
+    nip: unknown
+    address: unknown
+  owner: unknown
+  startDate: 2026-12-08
+  targetLaunchDate: unknown
+  budgetTier: m
+  goal: Zastąpienie obecnego sklepu WooCommerce szybszym sklepem z konfiguratorem wymiarów.
+
+catalog:
+  niche: furniture
+  productTypes: [physical, made-to-order]
+  categories:
+    - name: Stoły
+      children: [{ name: Stoły rozkładane }, { name: Stoły okrągłe }]
+    - name: Krzesła
+  skuCount: 50-500
+  variants: { enabled: true, attributes: [drewno, wykończenie, wymiar] }
+  configurator: { enabled: true, rules: "wymiar blatu co 10 cm, 80–240 cm" }
+  pricing: { display: gross, vatRates: [23], perCustomer: false, b2bPriceLists: false }
+  stock: { source: manual, madeToOrderLeadTimeDays: 21 }
+  productData: { source: woocommerce-api, sampleFile: unknown }
+
+market:
+  segments: [b2c]
+  countries: [PL]
+  languages: [pl]
+  currencies: [PLN]
+
+features:
+  - payment.przelewy24
+  - payment.bank-transfer
+  - shipping.pallet-own-transport
+  - shipping.pickup
+  - invoicing.fakturownia
+  - legal.omnibus
+  - legal.consent-mode
+  - marketing.newsletter
+  - catalog.filters
+
+currentSite:
+  url: unknown
+  platform: woocommerce
+  theme: unknown
+  access: { wooRestReadOnly: { secretRef: CURRENT_WC_KEY } }
+  whatWorks: [unknown]
+  whatHurts: [unknown]
+  migrate: [products, categories, customers, redirects]
+
+brand:
+  logo: unknown
+  colors: { primary: unknown }
+  tone: [ciepła, rzemieślnicza, konkretna]
+
+template:
+  choice: auto
+  pages: [home, category, product, cart, checkout, account, about, contact, faq]
+
+legal:
+  terms: draft-for-lawyer
+  privacyPolicy: draft-for-lawyer
+  returns: draft-for-lawyer
+  omnibus: true
+  consentMode: true
+  accessibility: unknown
+
+integrations:
+  analytics: { ga4: unknown, gtm: unknown }
+  email: unknown
+
+infra:
+  domain: unknown
+  environments: [local, staging, production]
+
+platform:
+  choice: auto
+  constraints: []
+
+delivery:
+  docsLanguage: pl
+  taskManager: { projectSlug: przyklad-meble }

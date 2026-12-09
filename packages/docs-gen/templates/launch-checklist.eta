@@ -1,0 +1,40 @@
+<%~ it.header %>
+
+<% const m = it.manifest, h = it.h -%>
+# <%= m.project.name %> — checklista uruchomienia
+
+## Prawo
+
+- [ ] Regulamin, polityka prywatności i zwrotów opublikowane i zaakceptowane przez klienta (status: <%= h.label(it.LABELS.legalDoc, m.legal.terms) %>).
+- [ ] RODO: rejestr czynności przetwarzania uzupełniony o sklep, umowy powierzenia z dostawcami (hosting, płatności, mailing).
+<% if (m.legal.accessibility !== "exempt-micro") { -%>
+- [ ] EAA (European Accessibility Act): deklaracja dostępności i audyt WCAG 2.2 AA (status firmy: <%= h.v(m.legal.accessibility) %>).
+<% } -%>
+
+## Moduły
+
+<% for (const mod of it.modules) { -%>
+<% for (const c of mod.checklist) { -%>
+- [ ] <%= c %>
+<% } -%>
+<% } -%>
+
+## Płatności i zamówienia
+
+- [ ] Zamówienie testowe każdą metodą płatności i dostawy; maile transakcyjne (potwierdzenie, wysyłka, anulowanie) poprawne.
+- [ ] Ceny brutto i stawki VAT zgodne z manifestem (<%= m.catalog.pricing.vatRates.map((r) => r + "%").join(", ") || "—" %>).
+
+## SEO i analityka
+
+- [ ] Domena <%= h.v(m.infra.domain) %>: HTTPS, przekierowanie www/bez www, canonical.
+- [ ] Mapa witryny i robots.txt; dane strukturalne Product/BreadcrumbList bez błędów.
+- [ ] GA4 / GTM działają dopiero po zgodzie (Consent Mode v2).
+<% if (m.currentSite?.migrate?.includes("redirects")) { -%>
+- [ ] Przekierowania 301 ze starego sklepu przetestowane.
+<% } -%>
+
+## Operacje
+
+- [ ] Kopie zapasowe bazy i mediów (codziennie), test odtworzenia.
+- [ ] Monitoring dostępności i błędów; kontakt awaryjny.
+- [ ] `pnpm ecomm verify` na repo sklepu = 0 (pliki generowane bez ręcznych zmian).

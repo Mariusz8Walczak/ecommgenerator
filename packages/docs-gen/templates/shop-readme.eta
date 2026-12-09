@@ -1,0 +1,28 @@
+<%~ it.header %>
+
+<% const m = it.manifest -%>
+# <%= m.project.name %>
+
+Repozytorium sklepu wygenerowane przez Ecommgenerator v<%= it.generatorVersion %> z `ecomm.manifest.yaml`.
+
+| | |
+|---|---|
+| Platforma | <%= it.platform.name %> (adapter w przygotowaniu — storefront na kliencie testowym) |
+| Storefront | `<%= it.template.id %>` / preset `<%= it.preset.id %>` |
+| Dokumentacja | [docs/00-brief.md](docs/00-brief.md), [docs/01-prd.md](docs/01-prd.md) |
+| Plan zadań | `taskplan.json` (wgranie: skill `ecomm-taskmanager-sync` w fabryce) |
+
+## Uruchomienie
+
+```bash
+pnpm install
+pnpm dev          # storefront: http://localhost:5180
+pnpm build        # build produkcyjny SSR
+pnpm typecheck
+```
+
+## Co wolno edytować
+
+- `ecomm.manifest.yaml` — źródło prawdy; po zmianie w fabryce: `pnpm ecomm generate <ten-katalog>/ecomm.manifest.yaml --out <ten-katalog> --force`.
+- `storefront/app/overrides/` i `docs/notes/` — własność zespołu, generator ich nie nadpisuje.
+- Pozostałe pliki z `ecomm.lock.json` (`owner: generated`) zmieniaj tylko przez manifest albo w fabryce. `ecomm verify` wykrywa ręczne zmiany.

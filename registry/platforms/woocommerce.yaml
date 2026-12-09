@@ -1,0 +1,19 @@
+id: woocommerce
+name: WooCommerce
+hosting: self
+license: GPL-3.0 (open-source)
+costModel: "Brak opłat licencyjnych; hosting/VPS + płatne wtyczki (rocznie)."
+automationLevel: full
+adapterStatus: planned
+capabilities: [b2bPricing, compare, reviews, wishlist]
+strengths:
+  - "Najszerszy ekosystem wtyczek PL: Przelewy24, PayU, InPost, Fakturownia, Omnibus."
+  - "Najtańsza migracja z obecnego sklepu WooCommerce (te same dane i adresy)."
+  - "Pełna kontrola nad kodem i danymi, hosting dowolny."
+limits:
+  - "Wydajność przy bardzo dużych katalogach (> 50k SKU) wymaga pracy nad cache i bazą."
+  - "Aktualizacje WordPressa i wtyczek to stały koszt utrzymania."
+brief: >-
+  WooCommerce działa jako backend (WordPress + WooCommerce w Dockerze), a sklep widzi klient
+  przez nasz storefront React rozmawiający z WooCommerce Store API. Panel administracyjny to
+  znany panel WordPressa.

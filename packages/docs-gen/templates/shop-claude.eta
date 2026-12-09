@@ -1,0 +1,13 @@
+<%~ it.header %>
+
+<% const m = it.manifest -%>
+# CLAUDE.md — <%= m.project.name %> (repo sklepu)
+
+To repo sklepu `shop-<%= m.project.slug %>`, wygenerowane przez Ecommgenerator (fabryka). Platforma: <%= it.platform.name %>, storefront: `<%= it.template.id %>/<%= it.preset.id %>`.
+
+## Zasady
+
+1. `ecomm.manifest.yaml` jest jedynym źródłem prawdy. Zmiany wyniku robisz w manifeście (albo w fabryce), nie w plikach `@generated`.
+2. Pliki z `owner: generated` w `ecomm.lock.json` są nadpisywane przy regeneracji. Własne zmiany: `storefront/app/overrides/`, `docs/notes/`.
+3. Sekrety tylko w `.env` (lista nazw w `.env.example`), nigdy w repo ani w manifeście.
+4. Dokumentacja i komunikacja: polski. Kod i commit messages: angielski.

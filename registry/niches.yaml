@@ -1,0 +1,57 @@
+# Słownik nisz (branż). `catalog.niche` w manifeście = id albo alias z tej listy.
+# Presety w registry/templates/*.yaml mogą używać tylko id z `supported`.
+supported:
+  - { id: accessories, label: "Akcesoria modowe" }
+  - { id: apparel, label: "Odzież" }
+  - { id: audio, label: "Sprzęt audio" }
+  - { id: bakery, label: "Piekarnia" }
+  - { id: cold-pressed-juice, label: "Soki tłoczone na zimno" }
+  - { id: computers, label: "Komputery" }
+  - { id: consumer-electronics, label: "Elektronika użytkowa" }
+  - { id: craft-soda, label: "Lemoniady rzemieślnicze" }
+  - { id: delicatessen, label: "Delikatesy" }
+  - { id: electronics, label: "Elektronika" }
+  - { id: engagement-rings, label: "Pierścionki zaręczynowe" }
+  - { id: farm-shop, label: "Sklep gospodarski / prosto od rolnika" }
+  - { id: fashion, label: "Moda" }
+  - { id: footwear, label: "Obuwie" }
+  - { id: fresh-produce, label: "Świeże warzywa i owoce" }
+  - { id: furniture, label: "Meble" }
+  - { id: grocery, label: "Spożywka" }
+  - { id: herbal-tea, label: "Herbaty ziołowe" }
+  - { id: herbalist, label: "Zielarnia" }
+  - { id: herbs, label: "Zioła" }
+  - { id: home-appliances, label: "AGD" }
+  - { id: home-decor, label: "Dekoracje wnętrz" }
+  - { id: interior, label: "Wnętrza" }
+  - { id: jewellery, label: "Biżuteria", aliases: [jewelry] }
+  - { id: juice, label: "Soki" }
+  - { id: lemonade, label: "Lemoniady" }
+  - { id: lighting, label: "Oświetlenie" }
+  - { id: luxury-accessories, label: "Akcesoria premium" }
+  - { id: mocktails, label: "Mocktaile" }
+  - { id: non-alcoholic-beverages, label: "Napoje bezalkoholowe" }
+  - { id: orchard-direct, label: "Prosto z sadu" }
+  - { id: organic-food, label: "Żywność ekologiczna" }
+  - { id: phones, label: "Telefony" }
+  - { id: silversmith, label: "Srebro i rękodzieło jubilerskie" }
+  - { id: smoothie-bar, label: "Smoothie" }
+  - { id: streetwear, label: "Streetwear" }
+  - { id: sustainable-fashion, label: "Moda zrównoważona" }
+  - { id: syrups, label: "Syropy" }
+  - { id: tea-shop, label: "Herbaciarnia" }
+  - { id: watches, label: "Zegarki" }
+  - { id: woodcraft, label: "Wyroby z drewna", aliases: [wood, handmade-wood] }
+
+# Branże z ograniczeniami prawnymi — poza zakresem fabryki (decyzja użytkownika 2026-12-08).
+# Dopasowanie po `catalog.niche` (id lub alias) albo po `legal.regulatedProducts`.
+unsupported:
+  - id: alcohol
+    label: "Alkohol"
+    aliases: [beer, craft-beer, liquor, spirits, vodka, wine, winery]
+  - id: cbd
+    label: "CBD i produkty konopne"
+    aliases: [cannabis, hemp-cbd]
+  - id: tobacco
+    label: "Wyroby tytoniowe, fajki wodne, e-papierosy"
+    aliases: [cigarettes, e-cigarettes, hookah, shisha, vape]

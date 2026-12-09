@@ -1,0 +1,146 @@
+# Kanoniczny manifest sklepu — źródło prawdy dla ecommgenerator v0.3.0. Edytuj, potem: ecomm generate … --force
+schemaVersion: 1
+project:
+  slug: przyklad-meble
+  name: Przykład Meble
+  client:
+    legalName: Przykład Sp. z o.o.
+    nip: unknown
+    address: unknown
+  owner: unknown
+  startDate: 2026-12-08
+  targetLaunchDate: unknown
+  budgetTier: m
+  goal: Zastąpienie obecnego sklepu WooCommerce szybszym sklepem z konfiguratorem wymiarów.
+catalog:
+  niche: furniture
+  productTypes:
+    - made-to-order
+    - physical
+  categories:
+    - name: Stoły
+      children:
+        - name: Stoły rozkładane
+        - name: Stoły okrągłe
+    - name: Krzesła
+  skuCount: 50-500
+  variants:
+    enabled: true
+    attributes:
+      - drewno
+      - wykończenie
+      - wymiar
+  configurator:
+    enabled: true
+    rules: wymiar blatu co 10 cm, 80–240 cm
+  pricing:
+    display: gross
+    vatRates:
+      - 23
+    perCustomer: false
+    b2bPriceLists: false
+  stock:
+    source: manual
+    madeToOrderLeadTimeDays: 21
+  productData:
+    source: woocommerce-api
+    sampleFile: unknown
+market:
+  segments:
+    - b2c
+  countries:
+    - PL
+  languages:
+    - pl
+  currencies:
+    - PLN
+features:
+  - catalog.filters
+  - invoicing.fakturownia
+  - legal.consent-mode
+  - legal.omnibus
+  - marketing.newsletter
+  - payment.bank-transfer
+  - payment.przelewy24
+  - shipping.pallet-own-transport
+  - shipping.pickup
+currentSite:
+  url: unknown
+  platform: woocommerce
+  theme: unknown
+  access:
+    wooRestReadOnly:
+      secretRef: CURRENT_WC_KEY
+  whatWorks:
+    - unknown
+  whatHurts:
+    - unknown
+  migrate:
+    - categories
+    - customers
+    - products
+    - redirects
+brand:
+  logo: unknown
+  colors:
+    primary: unknown
+  tone:
+    - ciepła
+    - konkretna
+    - rzemieślnicza
+template:
+  choice: atelier
+  preset: hearth-classic
+  decidedBy: recommender@0.1.0
+  rationale:
+    - made-to-order-goods
+    - niche-match
+  pages:
+    - about
+    - account
+    - cart
+    - category
+    - checkout
+    - contact
+    - faq
+    - home
+    - product
+legal:
+  terms: draft-for-lawyer
+  privacyPolicy: draft-for-lawyer
+  returns: draft-for-lawyer
+  omnibus: true
+  consentMode: true
+  accessibility: unknown
+integrations:
+  analytics:
+    ga4: unknown
+    gtm: unknown
+  email: unknown
+infra:
+  domain: unknown
+  environments:
+    - local
+    - production
+    - staging
+platform:
+  choice: woocommerce
+  constraints: []
+  decidedBy: recommender@0.1.0
+  rationale:
+    - base-woocommerce
+    - configurator
+    - migrate-from-woocommerce
+    - small-catalog-b2c
+delivery:
+  docsLanguage: pl
+  taskManager:
+    projectSlug: przyklad-meble
+  phases:
+    - discovery
+    - setup
+    - catalog
+    - checkout
+    - content
+    - qa
+    - launch

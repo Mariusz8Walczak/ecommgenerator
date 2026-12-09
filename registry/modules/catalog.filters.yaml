@@ -1,0 +1,17 @@
+id: catalog.filters
+category: catalog
+label: Wyszukiwarka i filtry
+brief: "Wyszukiwarka i filtry na liście produktów (atrybuty, cena, dostępność) bez przeładowania strony."
+storefront: "Listing atelier: filtry z liczbą wyników w URL (?atrybut=wartość), SSR."
+configKeys: []
+implementations:
+  medusa: { support: package, package: "Filtrowanie przez Store API + opcjonalnie wyszukiwarka (Meilisearch)" }
+  shopify: { support: native, package: "Storefront API filters (Search & Discovery)" }
+  shopware: { support: native, package: "Property filters w Store API" }
+  woocommerce: { support: native, package: "Store API product attributes" }
+requirements:
+  - { area: catalog, text: "Na liście produktów można filtrować po atrybutach z manifestu (catalog.attributes) i sortować; stan filtrów jest w adresie URL." }
+checklist:
+  - "Filtry: każdy atrybut filtrowalny ma wartości u wszystkich produktów, adresy z filtrami mają canonical."
+tasks:
+  - { key: attributes, phase: catalog, priority: medium, title: "Map filterable attributes", description: "Map catalog.attributes to platform attributes, check value coverage across products and configure facets." }

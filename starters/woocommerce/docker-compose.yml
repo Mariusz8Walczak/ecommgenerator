@@ -1,0 +1,98 @@
+# WooCommerce backend for a headless shop (PRD-006). All images pinned.
+# Storefront (React) runs separately and talks to the Store API.
+name: ${COMPOSE_PROJECT_NAME:-ecomm-woo}
+
+services:
+  db:
+    image: mariadb:11.8.10
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  wordpress:
+    image: wordpress:7.1.5-php8.4-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WP_PORT:-8080}:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('DISABLE_WP_CRON', true);
+        define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT_TYPE') ?: 'local');
+        define('ECOMM_STOREFRONT_ORIGIN', getenv('STOREFRONT_ORIGIN') ?: 'http://localhost:5173');
+        define('SMTP_HOST', 'mailpit');
+        foreach (['P24_MERCHANT_ID', 'P24_POS_ID', 'P24_API_KEY', 'P24_CRC_KEY', 'P24_SANDBOX', 'P24_API_BASE', 'P24_PANEL_BASE'] as $$k) { if (getenv($$k) !== false && getenv($$k) !== '') { define($$k, getenv($$k)); } }
+      STOREFRONT_ORIGIN: ${STOREFRONT_ORIGIN:-http://localhost:5173}
+      # Przelewy24 (module payment.przelewy24): values only in .env / secret manager. Empty = gateway hidden.
+      P24_MERCHANT_ID: ${P24_MERCHANT_ID:-}
+      P24_POS_ID: ${P24_POS_ID:-}
+      P24_API_KEY: ${P24_API_KEY:-}
+      P24_CRC_KEY: ${P24_CRC_KEY:-}
+      P24_SANDBOX: ${P24_SANDBOX:-1}
+      P24_API_BASE: ${P24_API_BASE:-}
+      P24_PANEL_BASE: ${P24_PANEL_BASE:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - wp:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+
+  wpcli:
+    image: wordpress:cli-3.0.1-php8.4
+    profiles: ["tools"]
+    user: "33:33"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WP_URL: ${WP_URL:-http://localhost:8080}
+      WP_TITLE: ${WP_TITLE:-Sklep}
+      WP_ADMIN_USER: ${WP_ADMIN_USER:-admin}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD:?set WP_ADMIN_PASSWORD in .env}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL:-admin@example.com}
+      STOREFRONT_ORIGIN: ${STOREFRONT_ORIGIN:-http://localhost:5173}
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+      # Product import from the current WooCommerce shop (read-only REST key; values only in .env)
+      CURRENT_WC_KEY: ${CURRENT_WC_KEY:-}
+      CURRENT_WC_SECRET: ${CURRENT_WC_SECRET:-}
+      CURRENT_WC_CONNECT_URL: ${CURRENT_WC_CONNECT_URL:-}
+    volumes:
+      - wp:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./config:/ecomm/config:ro
+      - ./scripts:/ecomm/scripts:ro
+      - ./importer:/ecomm/importer:ro
+      - ./data:/ecomm/data:ro
+    entrypoint: ["bash"]
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
+
+volumes:
+  db:
+  wp:

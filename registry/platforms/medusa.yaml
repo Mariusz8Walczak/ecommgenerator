@@ -1,0 +1,18 @@
+id: medusa
+name: Medusa v2
+hosting: self
+license: MIT (open-source)
+costModel: "Brak opłat licencyjnych; serwer Node + Postgres + Redis."
+automationLevel: full
+adapterStatus: planned
+capabilities: [b2bPricing, reviews, wishlist]
+strengths:
+  - "Nietypowa logika (konfiguratory, B2B, wiele kanałów) jako kod w TypeScript."
+  - "Natywne cenniki (price lists) i grupy klientów dla B2B."
+  - "Headless od początku: Store API zaprojektowane pod własny front."
+limits:
+  - "Mniej gotowych integracji PL — część modułów (faktury, kurierzy) to własny kod."
+  - "Wymaga zespołu, który utrzyma aplikację Node."
+brief: >-
+  Medusa v2 działa jako backend (Node, Postgres, Redis w Dockerze); storefront React korzysta
+  z Medusa Store API. Logika specyficzna dla sklepu powstaje jako moduły w TypeScript.

@@ -1,0 +1,17 @@
+id: legal.consent-mode
+category: legal
+label: Zgody cookies + Google Consent Mode v2
+brief: "Baner zgód cookies z Google Consent Mode v2 — analityka i reklamy działają dopiero po zgodzie."
+storefront: "ConsentBanner w szablonie atelier; sygnały Consent Mode v2 wysyłane przed załadowaniem GTM."
+configKeys: []
+implementations:
+  medusa: { support: native, note: "Realizowane w storefroncie (backend nie uczestniczy)." }
+  shopify: { support: native, note: "Realizowane w storefroncie headless." }
+  shopware: { support: native, note: "Realizowane w storefroncie headless." }
+  woocommerce: { support: native, note: "Realizowane w storefroncie headless." }
+requirements:
+  - { area: legal, text: "Przy pierwszej wizycie baner zgód; bez zgody nie ładują się skrypty analityczne i reklamowe (Consent Mode v2: domyślnie denied)." }
+checklist:
+  - "Consent Mode v2: w trybie podglądu GTM domyślny stan „denied”, zmiana po zgodzie."
+tasks:
+  - { key: banner, phase: content, priority: high, title: "Configure cookie consent and Consent Mode v2", description: "Consent categories, banner copy, default-denied signals before GTM loads, and the cookie policy page." }

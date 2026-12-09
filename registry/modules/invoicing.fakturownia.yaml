@@ -1,0 +1,16 @@
+id: invoicing.fakturownia
+category: invoicing
+label: Fakturownia
+brief: "Automatyczne faktury w Fakturowni po opłaceniu zamówienia, wysyłane klientowi mailem."
+configKeys: [FAKTUROWNIA_API_TOKEN, FAKTUROWNIA_DOMAIN]
+implementations:
+  medusa: { support: custom, note: "Subscriber na order.paid wołający API Fakturowni." }
+  shopify: { support: app, package: "Fakturownia (Shopify App Store)" }
+  shopware: { support: custom, note: "Integracja przez API Fakturowni (plugin własny)." }
+  woocommerce: { support: plugin, package: "Fakturownia dla WooCommerce (integracja dostawcy)", note: "Brak na wordpress.org (sprawdzone 2026-12-08) — integracja z panelu Fakturowni, wersja do przypięcia przy wdrożeniu." }
+requirements:
+  - { area: integrations, text: "Po opłaceniu zamówienia faktura powstaje w Fakturowni automatycznie (z NIP, jeśli klient go podał) i trafia do klienta mailem." }
+checklist:
+  - "Fakturownia: faktura testowa dla osoby prywatnej i firmy (z NIP), numeracja zgodna z księgowością."
+tasks:
+  - { key: integrate, phase: checkout, priority: medium, title: "Integrate Fakturownia invoicing", description: "API token as secret, invoice on paid orders, VAT rates mapping and customer NIP field." }

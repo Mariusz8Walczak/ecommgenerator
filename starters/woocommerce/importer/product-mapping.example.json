@@ -1,0 +1,27 @@
+{
+  "_comment": "Mapowanie kolumn CSV na pola produktu WooCommerce. Plik zespołu sklepu (owner: user) - dopasuj do eksportu klienta. Wymagane: sku, name.",
+  "delimiter": ";",
+  "decimalComma": true,
+  "listSeparator": "|",
+  "categoryPathSeparator": ">",
+  "columns": {
+    "sku": "SKU",
+    "parent_sku": "SKU rodzica",
+    "name": "Nazwa",
+    "slug": "Slug",
+    "description": "Opis",
+    "short_description": "Opis krótki",
+    "regular_price": "Cena",
+    "sale_price": "Cena promocyjna",
+    "categories": "Kategorie",
+    "images": "Zdjęcia",
+    "stock": "Stan",
+    "tax_class": "Klasa VAT",
+    "deposit": "Kaucja",
+    "weight": "Waga"
+  },
+  "attributes": [
+    { "column": "Pojemność", "name": "Pojemność", "variation": true },
+    { "column": "Smak", "name": "Smak", "variation": false }
+  ]
+}

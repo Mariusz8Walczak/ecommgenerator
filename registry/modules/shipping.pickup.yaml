@@ -1,0 +1,17 @@
+id: shipping.pickup
+category: shipping
+label: Odbiór osobisty
+brief: "Odbiór osobisty w siedzibie sklepu — bez kosztów dostawy."
+storefront: "Metoda dostawy bez adresu; strona podziękowania pokazuje adres i godziny odbioru."
+configKeys: []
+implementations:
+  medusa: { support: native, package: "manual fulfillment" }
+  shopify: { support: native, package: "Local pickup" }
+  shopware: { support: native, package: "Shipping method bez kosztów" }
+  woocommerce: { support: native, package: "Local pickup" }
+requirements:
+  - { area: checkout, text: "Klient może wybrać odbiór osobisty; widzi adres i godziny odbioru przed złożeniem zamówienia." }
+checklist:
+  - "Odbiór osobisty: adres, godziny i procedura wydania towaru w mailu."
+tasks:
+  - { key: configure, phase: checkout, priority: low, title: "Configure local pickup", description: "Pickup address, opening hours and the ready-for-pickup email." }

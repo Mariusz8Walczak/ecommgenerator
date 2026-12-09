@@ -1,0 +1,28 @@
+<%~ it.header %>
+
+<% const m = it.manifest, h = it.h, L = it.LABELS -%>
+# <%= m.project.name %> — plan treści
+
+## Strony
+
+| Strona | Kto dostarcza treść | Uwagi |
+|---|---|---|
+<% for (const p of m.template.pages) { -%>
+| <%= L.pages[p] ?? p %> | <%= ["home", "about", "contact", "faq", "landing", "blog"].includes(p) ? "klient + copywriter" : "generowane z danych sklepu" %> | <%= p === "home" ? "kompozycja sekcji z presetu `" + it.preset.id + "`" : "" %> |
+<% } -%>
+| Regulamin | <%= h.label(L.legalDoc, m.legal.terms) %> | |
+| Polityka prywatności | <%= h.label(L.legalDoc, m.legal.privacyPolicy) %> | |
+| Zwroty i reklamacje | <%= h.label(L.legalDoc, m.legal.returns) %> | |
+
+## Kategorie wymagające opisu SEO
+
+<% const walk = (cats, depth) => { for (const c of cats) { -%>
+<%= "  ".repeat(depth) %>- <%= c.name %>
+<% if (c.children) walk(c.children, depth + 1); } }; walk(m.catalog.categories, 0); -%>
+
+## Marka
+
+- Logo: <%= h.v(m.brand.logo) %>
+- Kolory: główny <%= h.v(m.brand.colors.primary) %>, dodatkowy <%= h.v(m.brand.colors.secondary) %>, akcent <%= h.v(m.brand.colors.accent) %>
+- Fonty: nagłówki <%= h.v(m.brand.fonts?.heading) %>, tekst <%= h.v(m.brand.fonts?.body) %>
+- Charakter: <%= h.list(m.brand.tone) %>

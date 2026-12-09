@@ -1,0 +1,29 @@
+{
+  "name": "ecommgenerator",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "ecomm": "tsx apps/cli/src/main.ts",
+    "schema:export": "tsx apps/cli/src/main.ts schema --out manifest.schema.json",
+    "storefront:dev": "pnpm --filter @ecomm/storefront-starter dev",
+    "storefront:build": "pnpm --filter @ecomm/storefront-starter build"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.1.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "happy-dom": "15.11.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "2.1.8"
+  }
+}

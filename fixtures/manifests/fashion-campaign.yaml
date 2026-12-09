@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=../../manifest.schema.json
+# FIXTURE — marka modowa PL + DE, preferuje SaaS. Wartości fikcyjne.
+schemaVersion: 1
+
+project:
+  slug: nitka-studio
+  name: Nitka Studio
+  client: { legalName: Nitka Studio S.A., nip: unknown, address: unknown }
+  owner: unknown
+  budgetTier: m
+  goal: Sklep marki odzieżowej z kampaniami sezonowymi na rynek polski i niemiecki.
+
+catalog:
+  niche: fashion
+  productTypes: [physical]
+  categories:
+    - name: Kobiety
+      children: [{ name: Sukienki }, { name: Swetry }]
+    - name: Mężczyźni
+  skuCount: 500-5k
+  variants: { enabled: true, attributes: [rozmiar, kolor] }
+  attributes: [rozmiar, kolor, materiał]
+  pricing: { display: gross, vatRates: [23], perCustomer: false, b2bPriceLists: false }
+  productData: { source: csv, sampleFile: unknown }
+
+market:
+  segments: [b2c]
+  countries: [PL, DE]
+  languages: [pl, de]
+  currencies: [PLN, EUR]
+
+features: [payment.przelewy24, shipping.inpost, legal.omnibus, legal.consent-mode, catalog.filters, marketing.newsletter]
+
+brand:
+  logo: unknown
+  colors: { primary: "#111111", secondary: "#F4F1EC" }
+  tone: [nowoczesna, odważna]
+
+legal:
+  terms: client-provides
+  privacyPolicy: client-provides
+  returns: client-provides
+  omnibus: true
+  consentMode: true
+
+integrations:
+  analytics: { ga4: G-ABC123, gtm: GTM-XYZ12 }
+  email: unknown
+
+infra:
+  domain: nitka-studio.com
+
+platform:
+  choice: auto
+  constraints: [saas-preferred]

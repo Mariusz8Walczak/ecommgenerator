@@ -1,0 +1,21 @@
+# Reguły rekomendacji presetu szablonu (ADR-005, ADR-006) — niezależne od platformy.
+# Dopasowanie niszy (`catalog.niche` ∈ preset.niches) liczy rekomender automatycznie: reguła `niche-match` (+10).
+# Brak dopasowania niszy: reguła `default-preset` (+1) dla registry/templates/<id>.yaml#defaultPreset.
+target: preset
+rules:
+  - id: premium-tone
+    when: { path: brand.tone, op: containsAny, value: [ekskluzywna, elegancka, luksusowa, premium] }
+    effect: { score: { lumen-editorial: 2 } }
+    reason: "Charakter marki premium — edytorialny, spokojny układ z dużymi zdjęciami."
+  - id: made-to-order-goods
+    when: { path: catalog.productTypes, op: containsAny, value: [configurable, made-to-order] }
+    effect: { score: { hearth-classic: 1 } }
+    reason: "Produkty na zamówienie / konfigurowalne — karta produktu z czasem realizacji i konfiguracją."
+  - id: spec-heavy-catalog
+    when: { path: catalog.skuCount, op: in, value: [">50k", 5k-50k] }
+    effect: { score: { circuit-spec: 1 } }
+    reason: "Duży katalog — gęsta siatka i filtry po parametrach."
+  - id: size-colour-variants
+    when: { path: catalog.variants.attributes, op: containsAny, value: [kolor, rozmiar, color, size] }
+    effect: { score: { thread-campaign: 1 } }
+    reason: "Warianty rozmiar/kolor — próbki kolorów i tabela rozmiarów na liście i karcie produktu."

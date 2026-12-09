@@ -1,0 +1,128 @@
+# Kanoniczny manifest sklepu — źródło prawdy dla ecommgenerator v0.3.0. Edytuj, potem: ecomm generate … --force
+schemaVersion: 1
+project:
+  slug: tlocznia-sad
+  name: Tłocznia Sad
+  client:
+    legalName: Tłocznia Sad Sp. z o.o.
+    nip: "1234567890"
+    address: ul. Sadowa 1, 05-600 Grójec
+  owner: unknown
+  contact:
+    email: kontakt@tlocznia-sad.pl
+    phone: +48 600 000 000
+  startDate: 2026-12-08
+  targetLaunchDate: 2027-03-01
+  budgetTier: s
+  goal: Sprzedaż soków tłoczonych na zimno z dostawą chłodniczą i abonamentem tygodniowym.
+catalog:
+  niche: cold-pressed-juice
+  productTypes:
+    - physical
+    - subscription
+  categories:
+    - name: Soki jednoowocowe
+    - name: Mieszanki
+    - name: Abonament
+  skuCount: <50
+  variants:
+    enabled: true
+    attributes:
+      - pojemność
+  pricing:
+    display: gross
+    vatRates:
+      - 5
+      - 8
+    perCustomer: false
+    b2bPriceLists: false
+  productData:
+    source: manual
+    sampleFile: unknown
+market:
+  segments:
+    - b2c
+  countries:
+    - PL
+  languages:
+    - pl
+  currencies:
+    - PLN
+features:
+  - invoicing.fakturownia
+  - legal.consent-mode
+  - legal.omnibus
+  - marketing.newsletter
+  - payment.bank-transfer
+  - payment.przelewy24
+  - shipping.pickup
+brand:
+  logo: assets/logo.svg
+  colors:
+    primary: "#1f4d3a"
+    accent: "#e8731a"
+  fonts:
+    heading: Fraunces
+    body: unknown
+  tone:
+    - konkretna
+    - naturalna
+    - świeża
+  tagline: Soki tłoczone na zimno prosto z sadu.
+  announcement: Darmowa dostawa chłodnicza od 150 zł
+template:
+  choice: atelier
+  preset: press-juice
+  decidedBy: recommender@0.1.0
+  rationale:
+    - niche-match
+  pages:
+    - about
+    - cart
+    - category
+    - checkout
+    - faq
+    - home
+    - product
+legal:
+  terms: draft-for-lawyer
+  privacyPolicy: draft-for-lawyer
+  returns: draft-for-lawyer
+  omnibus: true
+  consentMode: true
+  accessibility: exempt-micro
+integrations:
+  analytics:
+    ga4: unknown
+    gtm: unknown
+  email:
+    transactional: Postmark
+    sender: sklep@tlocznia-sad.pl
+    domain: tlocznia-sad.pl
+infra:
+  domain: tlocznia-sad.pl
+  environments:
+    - local
+    - production
+  secrets:
+    - POSTMARK_TOKEN
+platform:
+  choice: woocommerce
+  constraints: []
+  decidedBy: recommender@0.1.0
+  rationale:
+    - base-woocommerce
+    - budget-small
+    - small-catalog-b2c
+delivery:
+  docsLanguage: pl
+  taskManager:
+    projectSlug: tlocznia-sad
+  phases:
+    - discovery
+    - setup
+    - catalog
+    - checkout
+    - content
+    - qa
+    - launch

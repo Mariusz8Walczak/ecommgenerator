@@ -1,0 +1,7 @@
+SKU;SKU rodzica;Nazwa;Slug;Opis;Opis krótki;Cena;Cena promocyjna;Kategorie;Zdjęcia;Stan;Klasa VAT;Kaucja;Waga;Pojemność;Smak
+IMP-RENETA;;Sok Szara Reneta;sok-szara-reneta;Kwaskowy sok z jednej odmiany jabłek.;Tłoczony na zimno.;;;Soki > Jednoowocowe;;;reduced-rate;;;;Jabłko
+IMP-RENETA-250;IMP-RENETA;Sok Szara Reneta;;;;9,00;;;;40;reduced-rate;1,00;0,4;250 ml;
+IMP-RENETA-750;IMP-RENETA;Sok Szara Reneta;;;;19,00;17,00;;;12;reduced-rate;1,00;1,1;750 ml;
+IMP-RENETA-3L;IMP-RENETA;Sok Szara Reneta;;;;59,00;;;;0;reduced-rate;;3,2;3 l;
+IMP-SHOT;;Shot imbir–cytryna;shot-imbir-cytryna;Ostry shot 60 ml.;Bardzo ostry.;7,00;;Soki > Shoty|Bestsellery;;;reduced-rate;0,50;0,1;;Imbir
+IMP-ZESTAW;;Zestaw degustacyjny 6 × 250 ml;zestaw-degustacyjny;Sześć smaków.;Na start.;59,00;;Zestawy;;;reduced-rate;6,00;2,4;;

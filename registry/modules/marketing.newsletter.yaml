@@ -1,0 +1,17 @@
+id: marketing.newsletter
+category: marketing
+label: Newsletter
+brief: "Zapis do newslettera w stopce i w checkoucie (osobna zgoda), synchronizacja z narzędziem mailingowym."
+storefront: "Sekcja newslettera na stronie głównej i w stopce; zgoda marketingowa w checkoucie."
+configKeys: [NEWSLETTER_API_KEY]
+implementations:
+  medusa: { support: custom, note: "Subscriber przekazujący zapis do narzędzia mailingowego." }
+  shopify: { support: native, package: "Shopify Email / klienci z zgodą marketingową" }
+  shopware: { support: native, package: "Newsletter recipients" }
+  woocommerce: { support: plugin, package: "MailerLite / GetResponse for WooCommerce" }
+requirements:
+  - { area: marketing, text: "Klient może zapisać się do newslettera (stopka, strona główna, checkout) z osobną, nieobowiązkową zgodą." }
+checklist:
+  - "Newsletter: double opt-in działa, zgoda zapisana z datą i treścią."
+tasks:
+  - { key: connect, phase: content, priority: low, title: "Connect newsletter signup", description: "Choose the mailing tool, store the API key as secret, double opt-in and consent text." }

@@ -1,0 +1,27 @@
+# Fake Przelewy24 for local E2E (TEST ONLY, never shipped to shops). Run with the shop's backend .env:
+#   docker compose -p ecomm-fake-p24 -f <factory>/starters/woocommerce/dev/fake-p24/compose.yml --env-file <shop>/backend/.env --profile dev-p24 up -d
+# (-p is required: the .env sets COMPOSE_PROJECT_NAME, which would put the fake into the shop project)
+# and in the shop's .env: P24_API_BASE=http://host.docker.internal:8096, P24_PANEL_BASE=http://localhost:8096,
+# FAKE_P24_NOTIFY_REWRITE=<WP_URL>=>http://host.docker.internal:<WP_PORT>.
+name: ecomm-fake-p24
+
+services:
+  fake-p24:
+    image: node:24.21.0-alpine
+    profiles: ["dev-p24"]
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    environment:
+      P24_MERCHANT_ID: ${P24_MERCHANT_ID:?set P24_MERCHANT_ID}
+      P24_POS_ID: ${P24_POS_ID:-}
+      P24_API_KEY: ${P24_API_KEY:?set P24_API_KEY}
+      P24_CRC_KEY: ${P24_CRC_KEY:?set P24_CRC_KEY}
+      FAKE_P24_PORT: "8080"
+      FAKE_P24_NOTIFY_REWRITE: ${FAKE_P24_NOTIFY_REWRITE:-}
+    ports:
+      - "${FAKE_P24_PORT:-8096}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./:/app:ro

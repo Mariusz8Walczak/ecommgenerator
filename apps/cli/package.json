@@ -1,0 +1,9 @@
+{
+  "name": "@ecomm/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "@ecomm/generator-core": "workspace:*", "@ecomm/manifest": "workspace:*", "@ecomm/registry": "workspace:*", "@ecomm/recommender": "workspace:*", "commander": "15.1.0" }
+}

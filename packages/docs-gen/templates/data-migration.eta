@@ -1,0 +1,51 @@
+<%~ it.header %>
+
+<% const m = it.manifest, h = it.h, L = it.LABELS, cs = m.currentSite -%>
+# <%= m.project.name %> — plan migracji danych
+
+<% if (!cs) { -%>
+Nowy sklep — nie ma czego migrować. Produkty trafią do <%= it.platform.name %> ze źródła: **<%= h.v(m.catalog.productData.source) %>** (próbka: <%= h.v(m.catalog.productData.sampleFile) %>).
+<% } else { -%>
+## Źródło
+
+| | |
+|---|---|
+| Obecny sklep | <%= h.v(cs.url) %> |
+| Platforma | <%= h.v(cs.platform) %> |
+| Motyw | <%= h.v(cs.theme) %> |
+| Dostęp | <%= cs.access ? Object.keys(cs.access).map((k) => k + " → secretRef `" + cs.access[k].secretRef + "`").join("; ") : "❓ do ustalenia" %> |
+| Dane produktów | <%= h.v(m.catalog.productData.source) %> (próbka: <%= h.v(m.catalog.productData.sampleFile) %>) |
+
+## Kolejność importu
+
+<% const order = ["categories", "products", "customers", "orders", "reviews", "coupons", "content", "redirects"]; let n = 0; -%>
+<% for (const item of order) { if (!cs.migrate.includes(item)) continue; n++; -%>
+<%= n %>. <%= L.migrate[item] %>
+<% } -%>
+
+## Mapowanie pól
+
+Mapowanie powstaje na próbce 10–20 produktów (`catalog.productData.sampleFile`). Atrybuty wariantów: <%= h.list(m.catalog.variants.attributes) %>; atrybuty filtrowalne: <%= h.list(m.catalog.attributes) %>.
+
+## Przekierowania
+
+<% if (cs.migrate.includes("redirects")) { -%>
+<% if (cs.traffic?.topUrls?.length) { -%>
+| Stary URL | Nowy URL |
+|---|---|
+<% for (const u of cs.traffic.topUrls) { -%>
+| `<%= u %>` | ❓ do zmapowania |
+<% } -%>
+<% } else { -%>
+> ❓ Do ustalenia: top 20 URL-i z ruchu (`currentSite.traffic.topUrls`) — bez tego mapa przekierowań powstaje tylko z kategorii i produktów.
+<% } -%>
+<% } else { -%>
+Przekierowania nie są w zakresie migracji.
+<% } -%>
+
+## Weryfikacja
+
+- Liczba produktów, kategorii i klientów zgodna ze źródłem (raport importu).
+- Losowe 20 produktów: cena, warianty, zdjęcia, opis.
+- Każdy URL z mapy przekierowań zwraca 301 do właściwej strony.
+<% } -%>

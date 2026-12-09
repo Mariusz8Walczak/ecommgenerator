@@ -1,0 +1,13 @@
+# Wersja rejestru (data + licznik). Każda zmiana w registry/ zmieniająca output = nowa wersja (docs/02-determinism.md).
+registryVersion: "2026.12.2"
+
+# Stała kolejność kategorii modułów przy składaniu dokumentów (FR-004-03), potem id.
+moduleCategories: [catalog, payment, shipping, invoicing, marketing, legal]
+
+# Poziomy wsparcia modułu na platformie:
+#   native  - wbudowane w platformę
+#   plugin  - wtyczka (WooCommerce, Shopware)
+#   app     - aplikacja (Shopify App Store; instalacja ręczna)
+#   package - pakiet/moduł (Medusa)
+#   custom  - brak gotowca, własna implementacja (rekomender: -1 pkt)
+#   none    - niemożliwe na platformie (rekomender: wykluczenie)

@@ -15,8 +15,11 @@ import type {
   ProductPage,
   ProductQuery,
   ProductSummary,
+  PickupPoint,
+  PickupPointQuery,
   ShippingMethod,
 } from "../types.js";
+import { MOCK_PICKUP_POINTS, searchMockPickupPoints } from "./pickup-points.js";
 
 export interface MockCatalog {
   currency: string;
@@ -46,6 +49,7 @@ interface CartState {
   lines: { id: string; variantId: string; quantity: number }[];
   coupons: string[];
   shippingMethodId?: string;
+  pickupPointId?: string;
 }
 
 /**
@@ -294,10 +298,16 @@ export class MockCommerceClient implements CommerceClient {
     return this.shippingMethods();
   }
 
-  async setShipping(cartId: string, methodId: string): Promise<Cart> {
+  async setShipping(cartId: string, methodId: string, pickupPointId?: string): Promise<Cart> {
     const s = this.state(cartId);
     s.shippingMethodId = methodId;
+    if (pickupPointId !== undefined) s.pickupPointId = pickupPointId;
     return this.view(s);
+  }
+
+  async searchPickupPoints(query: PickupPointQuery): Promise<PickupPoint[]> {
+    const method = this.shippingMethods().find((m) => m.id === query.methodId);
+    return method?.requiresPickupPoint ? searchMockPickupPoints(query.text) : [];
   }
 
   async getPaymentMethods(_cartId?: string): Promise<PaymentMethod[]> {
@@ -310,6 +320,11 @@ export class MockCommerceClient implements CommerceClient {
   async startCheckout(cartId: string, input: CheckoutInput): Promise<CheckoutStart> {
     const s = this.state(cartId);
     if (!input.consents.terms) throw new Error("Terms not accepted");
+    const method = this.shippingMethods().find((m) => m.id === input.shippingMethodId);
+    if (method?.requiresPickupPoint) {
+      const point = input.pickupPointId ?? s.pickupPointId;
+      if (!point || !MOCK_PICKUP_POINTS.some((p) => p.id === point)) throw new Error("Pickup point required");
+    }
     const orderId = `order-${s.id}`;
     this.carts.delete(s.id);
     return { kind: "next-step", step: "confirmation", orderId };

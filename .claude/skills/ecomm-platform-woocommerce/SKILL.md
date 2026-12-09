@@ -49,3 +49,8 @@ Przelewy24, PayU, InPost (oficjalne wtyczki dostawców), Fakturownia/wFirma/inFa
 - Import produktów: `wp eval-file plik.php --dry-run` — WP-CLI traktuje `--flagi` po `eval-file` jako swoje i zgłasza błąd; skrypt przekazuje je jako zwykłe słowa (`dry-run`).
 - REST v3 po HTTP wymaga OAuth 1.0a, a Woo liczy podpis od **własnego** adresu (`home_url`). Z Dockera (`host.docker.internal`) podpis się nie zgadza — `CURRENT_WC_CONNECT_URL` podmienia tylko adres połączenia. Po HTTPS wystarcza Basic auth.
 - Klucz REST lokalnie: wiersz w `wp_woocommerce_api_keys` z `consumer_key = wc_api_hash(ck_…)` i `permissions = read`.
+- `extensions.<namespace>` w `POST /wc/store/v1/checkout` dociera do hooków tylko, gdy namespace ma zarejestrowany schemat dla `CheckoutSchema::IDENTIFIER`. Zagnieżdżone `properties` w schemacie psują walidację (Store API podstawia domyślne wartości i odrzuca je jako zły typ) — używaj `['type' => ['object','null']]`.
+- Jedna przestrzeń nazw = jedna rejestracja na endpoint. Kolejne mu-pluginy dokładają dane do koszyka filtrami `ecomm_store_cart_data` / `ecomm_store_cart_schema` (w `ecomm-headless.php`).
+- Wyjątek `RouteException` rzucony w `woocommerce_store_api_checkout_update_order_from_request` zwraca klientowi 400 z naszym kodem — tak walidujemy checkout (np. brak paczkomatu).
+- InPost Points: `api-shipx-pl.easypack24.net/v1/points` odpowiada bez tokenu; `api.inpost.pl/v1/points` — 403 bez tokenu (2026-12-09). `relative_post_code` ignoruje filtr `type` w praktyce i zwraca też PaczkoPunkty `POP-…` (przyjmują paczki paczkomatowe).
+

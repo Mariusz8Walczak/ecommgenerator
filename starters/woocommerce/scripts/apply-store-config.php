@@ -56,6 +56,7 @@ foreach ($cfg['taxRates'] as $r) {
 }
 
 // Shipping zones (match by name)
+$pickupRates = [];
 foreach ($cfg['shippingZones'] as $z) {
     $zone = null;
     foreach (WC_Shipping_Zones::get_zones() as $data) {
@@ -72,9 +73,16 @@ foreach ($cfg['shippingZones'] as $z) {
     if (!empty($z['freeShippingFrom'])) {
         $methods[] = ['type' => 'free_shipping', 'title' => 'Darmowa dostawa', 'min_amount' => $z['freeShippingFrom']];
     }
-    $present = array_map(fn($m) => $m->id, $zone->get_shipping_methods());
+    // A zone may hold the same type twice (e.g. flat_rate "Kurier" and flat_rate "Paczkomat InPost"): match type + title.
+    // Renaming a method in shipping.json therefore adds a new one - remove the old one in WP admin.
+    $instances = function () use ($zone): array {
+        $out = [];
+        foreach ($zone->get_shipping_methods() as $sm) { $out["{$sm->id}|{$sm->get_instance_option('title')}"] = (int) $sm->instance_id; }
+        return $out;
+    };
+    $present = $instances();
     foreach ($methods as $m) {
-        if (in_array($m['type'], $present, true)) { continue; }
+        if (isset($present["{$m['type']}|{$m['title']}"])) { continue; }
         $instanceId = $zone->add_shipping_method($m['type']);
         $optKey = "woocommerce_{$m['type']}_{$instanceId}_settings";
         $settings = ['title' => $m['title'], 'enabled' => 'yes'];
@@ -83,7 +91,16 @@ foreach ($cfg['shippingZones'] as $z) {
         update_option($optKey, $settings);
         WP_CLI::log("shipping {$m['type']} in {$z['name']}");
     }
+    // Rates that need a pickup point (shipping.json "pickupPoint": "inpost") -> read by mu-plugin ecomm-inpost.php.
+    $present = $instances();
+    foreach ($methods as $m) {
+        if (!empty($m['pickupPoint']) && isset($present["{$m['type']}|{$m['title']}"])) {
+            $pickupRates["{$m['type']}:{$present["{$m['type']}|{$m['title']}"]}"] = $m['pickupPoint'];
+        }
+    }
 }
+ksort($pickupRates);
+ecomm_set_option('ecomm_pickup_rates', $pickupRates);
 
 // Legal pages (by slug)
 foreach ($cfg['pages'] as $p) {

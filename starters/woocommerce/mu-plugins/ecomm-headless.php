@@ -100,6 +100,22 @@ add_action('woocommerce_blocks_loaded', function () {
     if (!function_exists('woocommerce_store_api_register_endpoint_data')) { return; }
     $productSchema = \Automattic\WooCommerce\StoreApi\Schemas\V1\ProductSchema::IDENTIFIER;
     $cartSchema = \Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema::IDENTIFIER;
+    $checkoutSchema = \Automattic\WooCommerce\StoreApi\Schemas\V1\CheckoutSchema::IDENTIFIER;
+
+    // POST /checkout {extensions: {ecomm: {...}}}: without a registered schema Store API drops the namespace,
+    // so consents, invoice data and the pickup point would never reach the order hooks.
+    woocommerce_store_api_register_endpoint_data([
+        'endpoint' => $checkoutSchema,
+        'namespace' => 'ecomm',
+        'schema_callback' => fn() => [
+            'pickup_point_id' => ['type' => ['string', 'null'], 'context' => ['view', 'edit'], 'optional' => true],
+            // Plain objects (no nested properties): Store API fills missing nested keys with defaults and then
+            // rejects them as wrong types. The order hooks validate the contents themselves.
+            'consents' => ['type' => ['object', 'null'], 'context' => ['view', 'edit'], 'optional' => true],
+            'invoice' => ['type' => ['object', 'null'], 'context' => ['view', 'edit'], 'optional' => true],
+        ],
+        'schema_type' => ARRAY_A,
+    ]);
 
     woocommerce_store_api_register_endpoint_data([
         'endpoint' => $productSchema,
@@ -127,9 +143,37 @@ add_action('woocommerce_blocks_loaded', function () {
                     if ($fee->name === ECOMM_DEPOSIT_FEE) { $total += (float) $fee->amount; }
                 }
             }
-            return ['deposits_total' => ecomm_minor((string) $total) ?? '0'];
+            // Other factory mu-plugins (e.g. ecomm-inpost.php) add their keys here - one namespace per endpoint.
+            return apply_filters('ecomm_store_cart_data', ['deposits_total' => ecomm_minor((string) $total) ?? '0']);
         },
-        'schema_callback' => fn() => ['deposits_total' => ['type' => 'string', 'readonly' => true]],
+        'schema_callback' => fn() => apply_filters('ecomm_store_cart_schema', ['deposits_total' => ['type' => 'string', 'readonly' => true]]),
         'schema_type' => ARRAY_A,
     ]);
+});
+
+/* ---------- Checkout data from the storefront: consents and invoice (extensions.ecomm) ---------- */
+add_action('woocommerce_store_api_checkout_update_order_from_request', function (WC_Order $order, WP_REST_Request $request) {
+    $ext = $request->get_param('extensions');
+    $e = is_array($ext) && isset($ext['ecomm']) && is_array($ext['ecomm']) ? $ext['ecomm'] : [];
+    $consents = is_array($e['consents'] ?? null) ? $e['consents'] : [];
+    // Proof of consent: what was accepted and when (GDPR / terms).
+    $order->update_meta_data('_ecomm_consent_terms', !empty($consents['terms']) ? 'yes' : 'no');
+    $order->update_meta_data('_ecomm_consent_marketing', !empty($consents['marketing']) ? 'yes' : 'no');
+    $order->update_meta_data('_ecomm_consent_at', gmdate('c'));
+    $invoice = is_array($e['invoice'] ?? null) ? $e['invoice'] : [];
+    $nip = preg_replace('/[^0-9]/', '', (string) ($invoice['nip'] ?? ''));
+    if ($nip !== '') {
+        if (strlen($nip) !== 10) {
+            throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException('ecomm_invalid_nip', 'NIP musi mieć 10 cyfr.', 400);
+        }
+        $order->update_meta_data('_billing_nip', $nip);
+        $company = sanitize_text_field((string) ($invoice['company_name'] ?? ''));
+        if ($company !== '') { $order->set_billing_company($company); }
+    }
+}, 10, 2);
+
+add_action('woocommerce_admin_order_data_after_billing_address', function (WC_Order $order) {
+    $nip = $order->get_meta('_billing_nip');
+    if ($nip) { printf('<p><strong>NIP:</strong> %s</p>', esc_html($nip)); }
+    printf('<p><small>Zgody: regulamin %s, marketing %s</small></p>', esc_html((string) $order->get_meta('_ecomm_consent_terms')), esc_html((string) $order->get_meta('_ecomm_consent_marketing')));
 });

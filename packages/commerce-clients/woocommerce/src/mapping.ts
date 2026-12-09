@@ -16,6 +16,7 @@ import type {
   ProductOption,
   ProductSpec,
   ProductSummary,
+  PickupPoint,
   ShippingMethod,
   UnitPrice,
   Variant,
@@ -440,5 +441,28 @@ export function toPostImage(p: WpPost): Image | undefined {
     alt: m.alt_text || decodeEntities(p.title.rendered),
     width: m.media_details?.width ?? DEFAULT_MAPPING.defaultImageSize.width,
     height: m.media_details?.height ?? DEFAULT_MAPPING.defaultImageSize.height,
+  };
+}
+
+/** One point from GET /wp-json/ecomm/v1/pickup-points (our mu-plugin's normalised shape). */
+export interface WooPickupPoint {
+  id: string;
+  name: string;
+  street: string;
+  postcode: string;
+  city: string;
+  description?: string | null;
+  open_247?: boolean;
+}
+
+export function toPickupPoint(p: WooPickupPoint): PickupPoint {
+  return {
+    id: p.id,
+    name: p.name,
+    street: p.street,
+    postcode: p.postcode,
+    city: p.city,
+    ...(p.description ? { description: p.description } : {}),
+    open247: p.open_247 === true,
   };
 }

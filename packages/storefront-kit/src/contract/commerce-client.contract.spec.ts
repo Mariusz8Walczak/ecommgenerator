@@ -256,7 +256,7 @@ export function describeCommerceClientContract(name: string, factory: CommerceCl
         expect(typeof m.requiresPickupPoint).toBe("boolean");
       }
       const method = methods.find((m) => !m.requiresPickupPoint) ?? methods[0]!;
-      const withShipping = await client.setShipping(cart.id, method.id, method.requiresPickupPoint ? "POP-TEST01" : undefined);
+      const withShipping = await client.setShipping(cart.id, method.id, undefined);
       expectMoney(withShipping.shipping, "cart.shipping after setShipping");
       expectCartMath(withShipping);
 
@@ -281,6 +281,35 @@ export function describeCommerceClientContract(name: string, factory: CommerceCl
         paymentMethodId: payment.id,
         consents: { terms: true, marketing: false },
       });
+      if (res.kind === "redirect") expect(res.url).toMatch(/^https?:\/\//);
+      else expect(res.orderId).not.toBe("");
+    });
+
+    it("pickup points: well-formed results for locker methods, none for others, checkout needs a point", async () => {
+      const { client, knownVariantId } = await factory();
+      const cart = await client.addToCart(undefined, knownVariantId, 1);
+      const methods = await client.getShippingMethods(cart.id);
+      const plain = methods.find((m) => !m.requiresPickupPoint);
+      if (plain) expect(await client.searchPickupPoints({ methodId: plain.id, text: "Kraków" })).toEqual([]);
+      const locker = methods.find((m) => m.requiresPickupPoint);
+      if (!locker) return;
+      expect(await client.searchPickupPoints({ methodId: locker.id, text: "" })).toEqual([]);
+      const points = await client.searchPickupPoints({ methodId: locker.id, text: "Kraków" });
+      expect(points.length).toBeGreaterThan(0);
+      expect(points.length).toBeLessThanOrEqual(25);
+      for (const p of points) {
+        expect(p.id).toMatch(/^[A-Z0-9-]{3,20}$/);
+        for (const k of ["name", "street", "postcode", "city"] as const) expect(typeof p[k], k).toBe("string");
+        expect(typeof p.open247).toBe("boolean");
+      }
+      const payment = (await client.getPaymentMethods(cart.id))[0]!;
+      const input = {
+        email: "jan.kowalski@example.com", firstName: "Jan", lastName: "Kowalski", phone: "+48500100200",
+        address: { street: "ul. Prosta 1", postcode: "30-001", city: "Kraków", country: "PL" },
+        shippingMethodId: locker.id, paymentMethodId: payment.id, consents: { terms: true, marketing: false },
+      };
+      await expect(client.startCheckout(cart.id, input)).rejects.toThrow();
+      const res = await client.startCheckout(cart.id, { ...input, pickupPointId: points[0]!.id });
       if (res.kind === "redirect") expect(res.url).toMatch(/^https?:\/\//);
       else expect(res.orderId).not.toBe("");
     });

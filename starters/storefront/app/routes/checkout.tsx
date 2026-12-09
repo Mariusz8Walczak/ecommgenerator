@@ -1,6 +1,6 @@
 import { data, redirect, useFetcher } from "react-router";
 import { CheckoutPage } from "@ecomm/template-atelier";
-import type { CheckoutInput } from "@ecomm/storefront-kit";
+import type { CheckoutInput, PickupPoint } from "@ecomm/storefront-kit";
 import type { Route } from "./+types/checkout";
 import { cartCookie, commerce, getCartId } from "../lib/commerce.server";
 import { shopConfig } from "../lib/shop.config";
@@ -35,6 +35,12 @@ export async function action({ request }: Route.ActionArgs) {
   }
 }
 
+async function searchPickupPoints(methodId: string, text: string): Promise<PickupPoint[]> {
+  const res = await fetch(`/api/paczkomaty?${new URLSearchParams({ method: methodId, q: text })}`);
+  if (!res.ok) throw new Error(`pickup points ${res.status}`);
+  return (await res.json()) as PickupPoint[];
+}
+
 export default function CheckoutRoute({ loaderData }: Route.ComponentProps) {
   const fetcher = useFetcher<typeof action>();
   const send = (payload: Body) => fetcher.submit(payload as never, { method: "post", encType: "application/json" });
@@ -44,6 +50,7 @@ export default function CheckoutRoute({ loaderData }: Route.ComponentProps) {
       paymentMethods={loaderData.paymentMethods}
       onSelectShipping={(methodId) => send({ intent: "shipping", methodId })}
       onSubmit={(input) => send({ intent: "place", input })}
+      onSearchPickupPoints={searchPickupPoints}
       error={fetcher.data && "error" in fetcher.data ? fetcher.data.error : null}
     />
   );

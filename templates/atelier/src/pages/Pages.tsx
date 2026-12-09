@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { formatMoney, type Cart, type Category, type CheckoutInput, type ContentPage as ContentPageData, type Facet, type PaymentMethod, type Product, type ProductPage, type ProductSummary, type ShippingMethod } from "@ecomm/storefront-kit";
+import { formatMoney, type Cart, type Category, type CheckoutInput, type ContentPage as ContentPageData, type Facet, type PaymentMethod, type PickupPoint, type Product, type ProductPage, type ProductSummary, type ShippingMethod } from "@ecomm/storefront-kit";
 import { useStorefront } from "../context/StorefrontContext.js";
 import { Breadcrumbs } from "../components/Breadcrumbs.js";
 import { CartDrawer, CartLines, FreeShippingBar } from "../components/CartDrawer.js";
@@ -7,6 +7,7 @@ import { ConsentBanner } from "../components/ConsentBanner.js";
 import { Footer } from "../components/Footer.js";
 import { Header, MobileBottomNav, type HeaderProps } from "../components/Header.js";
 import { FacetSidebar, ListingToolbar, Pagination, type HrefFor, type ListingState } from "../components/Listing.js";
+import { PickupPointPicker } from "../components/PickupPointPicker.js";
 import { ProductGrid, type ProductCardVariant } from "../components/ProductCard.js";
 import { ProductGallery, ProductInfo, ProductTabs } from "../components/ProductDetail.js";
 import { HomeSections } from "../sections/Sections.js";
@@ -136,12 +137,16 @@ export interface CheckoutPageProps {
   paymentMethods: PaymentMethod[];
   onSelectShipping(methodId: string): Promise<void>;
   onSubmit(input: CheckoutInput): Promise<void>;
+  /** Parcel locker search for methods with `requiresPickupPoint` (CommerceClient.searchPickupPoints). */
+  onSearchPickupPoints?(methodId: string, text: string): Promise<PickupPoint[]>;
   error?: string | null;
 }
 
-export function CheckoutPage({ shippingMethods, paymentMethods, onSelectShipping, onSubmit, error }: CheckoutPageProps) {
+export function CheckoutPage({ shippingMethods, paymentMethods, onSelectShipping, onSubmit, onSearchPickupPoints, error }: CheckoutPageProps) {
   const { cart, t, locale, Link, urls } = useStorefront();
   const [shippingId, setShippingId] = useState<string>("");
+  const [pickupPoint, setPickupPoint] = useState<PickupPoint | null>(null);
+  const [localError, setLocalError] = useState<string | null>(null);
   const [invoice, setInvoice] = useState(false);
   const [busy, setBusy] = useState(false);
   if (!cart || cart.lines.length === 0) {
@@ -157,12 +162,19 @@ export function CheckoutPage({ shippingMethods, paymentMethods, onSelectShipping
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const s = (k: string) => String(f.get(k) ?? "");
+    const needsPoint = shippingMethods.find((m) => m.id === s("shipping"))?.requiresPickupPoint === true;
+    if (needsPoint && !pickupPoint) {
+      setLocalError(t("checkout.pickupRequired"));
+      return;
+    }
+    setLocalError(null);
     setBusy(true);
     try {
       await onSubmit({
         email: s("email"), firstName: s("firstName"), lastName: s("lastName"), phone: s("phone"),
         address: { street: s("street"), postcode: s("postcode"), city: s("city"), country: "PL" },
         shippingMethodId: s("shipping"), paymentMethodId: s("payment"),
+        ...(needsPoint && pickupPoint ? { pickupPointId: pickupPoint.id } : {}),
         consents: { terms: f.get("terms") === "on", marketing: f.get("marketing") === "on" },
         ...(invoice ? { invoice: { nip: s("nip"), companyName: s("company") } } : {}),
       });
@@ -206,7 +218,7 @@ export function CheckoutPage({ shippingMethods, paymentMethods, onSelectShipping
             <legend>{t("checkout.shipping")}</legend>
             {shippingMethods.map((m) => (
               <label key={m.id} className={`${styles.radioCard} ${shippingId === m.id ? styles.radioActive : ""}`}>
-                <input type="radio" name="shipping" value={m.id} required checked={shippingId === m.id} onChange={() => { setShippingId(m.id); void onSelectShipping(m.id); }} />
+                <input type="radio" name="shipping" value={m.id} required checked={shippingId === m.id} onChange={() => { setShippingId(m.id); setPickupPoint(null); setLocalError(null); void onSelectShipping(m.id); }} />
                 <span className={styles.radioLabel}>
                   {m.label}
                   {m.etaDays ? <small>{m.etaDays[0]}–{m.etaDays[1]} dni rob.</small> : null}
@@ -215,6 +227,12 @@ export function CheckoutPage({ shippingMethods, paymentMethods, onSelectShipping
                 <strong>{formatMoney(m.price, locale)}</strong>
               </label>
             ))}
+            {(() => {
+              const m = shippingMethods.find((x) => x.id === shippingId);
+              return m?.requiresPickupPoint && onSearchPickupPoints ? (
+                <PickupPointPicker methodId={m.id} search={onSearchPickupPoints} value={pickupPoint} onChange={(p) => { setPickupPoint(p); setLocalError(null); }} />
+              ) : null;
+            })()}
           </fieldset>
           <fieldset className={styles.fs}>
             <legend>{t("checkout.payment")}</legend>
@@ -227,7 +245,7 @@ export function CheckoutPage({ shippingMethods, paymentMethods, onSelectShipping
           </fieldset>
           <label className={styles.checkbox}><input type="checkbox" name="terms" required /> {t("checkout.terms")}</label>
           <label className={styles.checkbox}><input type="checkbox" name="marketing" /> {t("checkout.marketing")}</label>
-          {error ? <p role="alert" className={styles.error}>{error}</p> : null}
+          {localError ?? error ? <p role="alert" className={styles.error}>{localError ?? error}</p> : null}
         </div>
         <aside className={styles.summary}>
           <CartLines cart={cart} />

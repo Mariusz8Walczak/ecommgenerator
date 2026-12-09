@@ -37,7 +37,7 @@ services:
         define('WP_ENVIRONMENT_TYPE', getenv('WP_ENVIRONMENT_TYPE') ?: 'local');
         define('ECOMM_STOREFRONT_ORIGIN', getenv('STOREFRONT_ORIGIN') ?: 'http://localhost:5173');
         define('SMTP_HOST', 'mailpit');
-        foreach (['P24_MERCHANT_ID', 'P24_POS_ID', 'P24_API_KEY', 'P24_CRC_KEY', 'P24_SANDBOX', 'P24_API_BASE', 'P24_PANEL_BASE'] as $$k) { if (getenv($$k) !== false && getenv($$k) !== '') { define($$k, getenv($$k)); } }
+        foreach (['P24_MERCHANT_ID', 'P24_POS_ID', 'P24_API_KEY', 'P24_CRC_KEY', 'P24_SANDBOX', 'P24_API_BASE', 'P24_PANEL_BASE', 'INPOST_API_TOKEN', 'INPOST_SANDBOX', 'INPOST_POINTS_API'] as $$k) { if (getenv($$k) !== false && getenv($$k) !== '') { define($$k, getenv($$k)); } }
       STOREFRONT_ORIGIN: ${STOREFRONT_ORIGIN:-http://localhost:5173}
       # Przelewy24 (module payment.przelewy24): values only in .env / secret manager. Empty = gateway hidden.
       P24_MERCHANT_ID: ${P24_MERCHANT_ID:-}
@@ -47,6 +47,10 @@ services:
       P24_SANDBOX: ${P24_SANDBOX:-1}
       P24_API_BASE: ${P24_API_BASE:-}
       P24_PANEL_BASE: ${P24_PANEL_BASE:-}
+      # InPost lockers (module shipping.inpost): optional Points API token, sandbox switch, local override.
+      INPOST_API_TOKEN: ${INPOST_API_TOKEN:-}
+      INPOST_SANDBOX: ${INPOST_SANDBOX:-0}
+      INPOST_POINTS_API: ${INPOST_POINTS_API:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:

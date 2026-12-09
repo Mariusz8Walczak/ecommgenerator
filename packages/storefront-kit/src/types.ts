@@ -197,6 +197,27 @@ export interface ShippingMethod {
   etaDays?: [number, number];
 }
 
+/** A parcel locker / pickup point the customer picks in checkout (e.g. InPost Paczkomat). */
+export interface PickupPoint {
+  /** Carrier's point code, e.g. "KRA010" - what the order stores. */
+  id: string;
+  /** Display name, e.g. "Paczkomat KRA010". */
+  name: string;
+  street: string;
+  postcode: string;
+  city: string;
+  /** Where exactly, e.g. "przy sklepie Biedronka". */
+  description?: string;
+  open247: boolean;
+}
+
+export interface PickupPointQuery {
+  /** Shipping method the point is for (provider is derived from it). */
+  methodId: string;
+  /** Free text: city, postcode, street or point code. */
+  text: string;
+}
+
 export interface PaymentMethod {
   id: string;
   label: string;

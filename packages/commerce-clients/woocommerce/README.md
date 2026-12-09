@@ -31,6 +31,7 @@ const client = new WooCommerceClient({
 | `applyCoupon` | `POST /cart/apply-coupon {code}` | 400 `woocommerce_rest_cart_coupon_error` → koszyk bez zmian (jak mock). |
 | `getShippingMethods` / `setShipping` | `cart.shipping_rates[].shipping_rates[]`, `POST /cart/select-shipping-rate {package_id, rate_id}`, `POST /cart/extensions {namespace:"ecomm", data:{pickup_point_id}}` | Cena = `price + taxes`. |
 | `getPaymentMethods` | `cart.payment_methods` (lista id bramek) | Etykiety/rodzaj: `bacs`/`cheque` → offline, `cod` → on-delivery, `ecomm_p24` → „Przelewy24”, redirect; reszta → redirect; nadpisanie przez `extensions.ecomm.payment_methods`. |
+| `searchPickupPoints` | `GET /wp-json/ecomm/v1/pickup-points?method=<rate_id>&q=<tekst>` (mu-plugin `ecomm-inpost.php`) | 400/404 (metoda bez punktów, sklep bez modułu) → `[]`; pusty tekst → `[]` bez zapytania. |
 | `startCheckout` | `POST /cart/update-customer`, `select-shipping-rate`, `POST /checkout` | `payment_result.redirect_url` do bramki → `{kind:"redirect"}`; strona `order-received` WordPressa → `{kind:"next-step", step:"confirmation", orderId}`. W `extensions.ecomm` wysyłamy `consents`, `pickup_point_id`, `invoice {nip, company_name}`. |
 | `getPage`, `listPosts` | `GET /wp/v2/pages?slug=`, `GET /wp/v2/posts?per_page=&_embed=wp:featuredmedia` | HTML → tekst z akapitami rozdzielonymi pustą linią (szablony renderują tekst). |
 
@@ -70,7 +71,7 @@ Dane, których Store API nie ma, dostarcza nasz mu-plugin (`starters/woocommerce
 
 **Zapisy, które mu-plugin powinien obsłużyć:**
 - `POST /cart/extensions` z `{namespace: "ecomm", data: {pickup_point_id}}` — callback `woocommerce_store_api_register_update_callback` zapisuje paczkomat w sesji. Gdy go brak, klient ignoruje błąd, a paczkomat i tak idzie w `POST /checkout`.
-- `POST /checkout` z `extensions.ecomm = {consents: {terms, marketing}, pickup_point_id?, invoice?: {nip, company_name}}` — zarejestrowany schemat dla endpointu checkout i zapis do meta zamówienia (paczkomat dla InPost, NIP dla faktury, zgody). Na 11.3.1 Woo przyjmuje te dane bez schematu, ale ich nie zapisuje.
+- `POST /checkout` z `extensions.ecomm = {consents: {terms, marketing}, pickup_point_id?, invoice?: {nip, company_name}}` — zarejestrowany schemat dla endpointu checkout i zapis do meta zamówienia (paczkomat dla InPost, NIP dla faktury, zgody). Bez schematu Woo 11.3.1 wycina tę przestrzeń nazw z żądania — schemat rejestruje `ecomm-headless.php` (od generatora 0.4.0).
 
 ## Konta klientów (luka)
 Store API nie ma logowania, rejestracji ani listy zamówień. `capabilities.customerAccounts = true`, ale:

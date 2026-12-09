@@ -68,7 +68,16 @@ Import produktów (FR-006-05, generator v0.3.0):
 - sprawdzone E2E: CSV 6 rekordów → Store API → strony produktów w storefroncie (warianty, kaucja); import z drugiej instancji Woo (5 rekordów, warianty bez duplikatów, historia cen Omnibus zachowana);
 - dane klienta (`backend/data/`) są w `.gitignore`.
 
+Paczkomaty InPost (FR-006-07, generator v0.4.0, rejestr 2026.12.3):
+- `mu-plugins/ecomm-inpost.php` (moduł `shipping.inpost`): `GET /wp-json/ecomm/v1/pickup-points?method=&q=` — pośrednik do API punktów InPost (kod paczkomatu, kod pocztowy → najbliższe, miasto), cache 1 h; paczkomaty i PaczkoPunkty przyjmujące paczki paczkomatowe (`POP-…`);
+- które stawki wymagają punktu: `config/shipping.json` → `"pickupPoint": "inpost"` → opcja `ecomm_pickup_rates` (apply-store-config dopasowuje metody po typie i tytule) → `extensions.ecomm.shipping_rates` w koszyku;
+- checkout odrzuca brak punktu (`ecomm_pickup_point_required`) i nieistniejący kod (`ecomm_pickup_point_unknown`); przy niedostępnym API przyjmuje poprawny kod z notatką do weryfikacji; zamówienie ma `_ecomm_pickup_point(_address)`, adres dostawy = paczkomat, notatkę, pole w panelu i w mailach;
+- storefront: `CommerceClient.searchPickupPoints` (kontrakt v1 + test kontraktu), `PickupPointPicker` w checkoucie szablonu, trasa `/api/paczkomaty`;
+- sprawdzone 2026-12-09: host ShipX `api-shipx-pl.easypack24.net/v1/points` działa bez tokenu, `api.inpost.pl/v1/points` zwraca 403 bez tokenu (stąd `INPOST_POINTS_API` + `INPOST_API_TOKEN` na przyszłość); E2E: koszyk → wyszukanie „Zakopane” → brak punktu = komunikat → wybór ZAK01BAPP → zamówienie z paczkomatem w adresie dostawy;
+- `extensions.ecomm` w POST /checkout wymaga zarejestrowanego schematu (`CheckoutSchema`), inaczej Store API wycina przestrzeń nazw — dotyczyło też zgód i danych do faktury.
+
 Do zrobienia:
+- InPost: zgodność z polami wtyczki „InPost for WooCommerce” (etykiety z panelu) — wymaga przejrzenia kodu wtyczki 2.0.2;
 - storefront na kliencie Woo zamiast atrapy — zrobione (2026-12-08);
 - import: klienci, zamówienia i przekierowania 301 (FR-006-06), XLSX/feed XML, atrybuty lokalne vs globalne do decyzji per sklep;
 - zwroty P24 przez API, BLIK level 0, test na prawdziwym sandboksie P24;

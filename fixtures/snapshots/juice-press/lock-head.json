@@ -1,12 +1,12 @@
 {
   "lockVersion": 1,
-  "generatorVersion": "0.3.0",
-  "registryVersion": "2026.12.2",
+  "generatorVersion": "0.4.0",
+  "registryVersion": "2026.12.3",
   "recommenderVersion": "0.1.0",
   "manifestHash": "f060458efc543c723f89ffe549e4b65f0cf862745220e2402d2a5df487e92080",
   "adapter": {
     "id": "woocommerce",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "platform": "woocommerce",
   "template": {

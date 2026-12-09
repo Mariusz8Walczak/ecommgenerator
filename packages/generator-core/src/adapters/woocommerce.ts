@@ -34,6 +34,7 @@ export const WOO_USER_COPIED: ReadonlyArray<{ from: string; to: string }> = [
 /** Starter files copied only when the shop has the module (mu-plugins written by the factory, not wordpress.org). */
 export const WOO_MODULE_FILES: Readonly<Record<string, readonly string[]>> = {
   "payment.przelewy24": ["mu-plugins/ecomm-p24.php"],
+  "shipping.inpost": ["mu-plugins/ecomm-inpost.php"],
 };
 
 export function wooModuleFiles(ctx: ShopContext): string[] {
@@ -108,9 +109,10 @@ export function wooStoreConfig(ctx: ShopContext): Record<string, unknown> {
 export function wooShippingSeed(ctx: ShopContext): Record<string, unknown> {
   const has = (id: string) => ctx.modules.some((x) => x.id === id);
   const methods: Record<string, string>[] = [{ type: "flat_rate", title: "Kurier", cost: "19.99" }];
+  if (has("shipping.inpost")) methods.push({ type: "flat_rate", title: "Paczkomat InPost", cost: "14.99", pickupPoint: "inpost" });
   if (has("shipping.pickup")) methods.push({ type: "local_pickup", title: "Odbiór osobisty", cost: "0" });
   return {
-    _comment: "Plik zespołu sklepu (owner: user): strefy, metody i koszty wysyłki. Generator go nie nadpisuje. Paczkomaty InPost konfiguruje wtyczka modułu shipping.inpost.",
+    _comment: "Plik zespołu sklepu (owner: user): strefy, metody i koszty wysyłki. Generator go nie nadpisuje. Metoda z \"pickupPoint\": \"inpost\" wymaga wyboru paczkomatu w checkoucie (mu-plugin ecomm-inpost.php). Metody dopasowujemy po typie i tytule - zmiana tytułu doda nową metodę.",
     shippingZones: [{ name: "Polska", countries: ["PL"], methods }],
   };
 }
@@ -147,7 +149,21 @@ export function wooReadme(ctx: ShopContext): string {
   ];
   const hasP24 = ctx.modules.some((x) => x.id === "payment.przelewy24");
   if (hasP24) lines.push("| `mu-plugins/ecomm-p24.php` | generator | bramka Przelewy24 (REST API v1): rejestracja transakcji, przekierowanie, opłacenie zamówienia tylko po zweryfikowanym powiadomieniu |");
+  const hasInpost = ctx.modules.some((x) => x.id === "shipping.inpost");
+  if (hasInpost) lines.push("| `mu-plugins/ecomm-inpost.php` | generator | paczkomaty InPost: wyszukiwarka punktów dla storefrontu, wymagany wybór w checkoucie, paczkomat zapisany w zamówieniu |");
   lines.push("");
+  if (hasInpost) {
+    lines.push(
+      "## Paczkomaty InPost",
+      "",
+      "Metoda „Paczkomat InPost” z `config/shipping.json` (`\"pickupPoint\": \"inpost\"`) wymaga wyboru paczkomatu. Storefront szuka punktów przez `GET /wp-json/ecomm/v1/pickup-points?method=<rate>&q=<miasto|kod|KOD_PACZKOMATU>` — backend pyta API punktów InPost i trzyma wyniki godzinę w cache.",
+      "",
+      "- Zamówienie dostaje paczkomat w polach `_ecomm_pickup_point` i `_ecomm_pickup_point_address`, w adresie dostawy (firma = „Paczkomat KOD”), w notatce, w panelu zamówienia i w mailach.",
+      "- Checkout bez paczkomatu albo z nieistniejącym kodem jest odrzucany; gdy API InPost nie odpowiada, poprawnie zbudowany kod przechodzi z notatką „zweryfikuj przed nadaniem”.",
+      "- `INPOST_API_TOKEN` (token API Points z Managera Paczek) jest opcjonalny — wysyłamy go tylko, gdy jest ustawiony. Etykiety nadajesz w Managerze Paczek albo wtyczką InPost.",
+      "",
+    );
+  }
   if (hasP24) {
     lines.push(
       "## Przelewy24",

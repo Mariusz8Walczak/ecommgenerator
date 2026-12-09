@@ -3,7 +3,7 @@
     "path": ".env.example",
     "owner": "generated",
     "source": "gen:env-example",
-    "sha256": "eafa7464f3174bd34720836aaea203c0bdac8a1a52f9a4a0fd6953976c9b28ad"
+    "sha256": "ced60f55fc6cbcfb79a3f5f90c71f5ee96ca7924268a04f8462e47b86aa09dd4"
   },
   {
     "path": ".gitattributes",
@@ -27,13 +27,13 @@
     "path": "CLAUDE.md",
     "owner": "generated",
     "source": "docs-gen:shop-claude",
-    "sha256": "d307bff96e057edbcf68c93f4ab08ede86a87078cb4df4614cd3d2164edc8844"
+    "sha256": "358bdfa3f32c1e5271a28e98dc27ace5b82582fa1e0c8ee0ad74e59086eeb276"
   },
   {
     "path": "README.md",
     "owner": "generated",
     "source": "docs-gen:shop-readme",
-    "sha256": "2cbcb6200e7cfbf2a67b5364805f1b4f36d5fd4f51a91239b1d1256e28f1d24e"
+    "sha256": "857ae74cce0b70c6e24ca1c82d80f8109d07487190532f6d871e4e28081fa9b3"
   },
   {
     "path": "backend/.env.example",
@@ -69,7 +69,7 @@
     "path": "backend/config/shipping.json",
     "owner": "user",
     "source": "gen:woo-shipping",
-    "sha256": "08edfbe64531b6b7bdcd783df1e648276f9fb4b90189b5acfb58f8cb7426d242"
+    "sha256": "6235900935ce6f567ee31a82f63a75ce67dc5df53b0c13b5e17210d26c7fdba4"
   },
   {
     "path": "backend/config/store.json",
@@ -159,37 +159,37 @@
     "path": "docs/00-brief.md",
     "owner": "generated",
     "source": "docs-gen:brief",
-    "sha256": "214c379c0b96c4109ec6f9f118fe943d37e2ce871ec2ccd9bfc518fcee74a342"
+    "sha256": "317f74072824e18cde7d3015ca41b2b796d405a8cc2388f1d2dd684093f3f48c"
   },
   {
     "path": "docs/01-prd.md",
     "owner": "generated",
     "source": "docs-gen:prd",
-    "sha256": "083c2bf4a8d7a28697c57b0e03c2a282b618bf96bfff8c6fa0a362ea5d6a45cf"
+    "sha256": "7baf0dd9f8d178735be6f4bcd52cc2353529da12bba796cf7874b2d61fe4d491"
   },
   {
     "path": "docs/02-architecture.md",
     "owner": "generated",
     "source": "docs-gen:architecture",
-    "sha256": "7f96b774ba4483072c235727d5023a7b49f994c4a263d883a279c2e8461cd9a5"
+    "sha256": "5b1069b903443e8c0c8c9f118fc93621a4238874a13f839b7ed61edd593d6136"
   },
   {
     "path": "docs/03-data-migration.md",
     "owner": "generated",
     "source": "docs-gen:data-migration",
-    "sha256": "8c126ae0a25181b2c402579d1598e2ba13b082e53f19dcbf123cb064394299b5"
+    "sha256": "be3fcad16de65990adfe5267e3cc146c85851418983813fc090ea0bd937e89f3"
   },
   {
     "path": "docs/04-content-plan.md",
     "owner": "generated",
     "source": "docs-gen:content-plan",
-    "sha256": "0594ef24bdc8cbf31829a673fe57484c10c585ecae8f4687ecbf9e0d07003e59"
+    "sha256": "d43ac48697716e4df13feb5e7a77be5d753131e660fdaca608131ce14032326f"
   },
   {
     "path": "docs/05-launch-checklist.md",
     "owner": "generated",
     "source": "docs-gen:launch-checklist",
-    "sha256": "72cd809ba1efaae837fca0f889ef60dd6f33b532e628458cc9bcd60fe68f941c"
+    "sha256": "319bc4a2f9e8c0ffdefe2c1a0538c0f503a6b01cbc9347ab5cff3493f1ce1d73"
   },
   {
     "path": "docs/notes/README.md",
@@ -201,7 +201,7 @@
     "path": "ecomm.manifest.yaml",
     "owner": "generated",
     "source": "gen:manifest",
-    "sha256": "db5b4e87df91516475a7ed253c819841686e9e72ab110cdad34149f57e2c86eb"
+    "sha256": "85d303b6f2a80fd0cfaf4d477298ca541c8a32fb237072b3166da3f4c28e7752"
   },
   {
     "path": "package.json",
@@ -336,6 +336,12 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "packages/storefront-kit/src/mock/pickup-points.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "packages/storefront-kit/src/mock/placeholder.ts",
     "owner": "generated",
     "source": "copy",
@@ -451,6 +457,18 @@
   },
   {
     "path": "packages/template-atelier/src/components/Listing.tsx",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/components/PickupPointPicker.module.css",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/components/PickupPointPicker.tsx",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -753,13 +771,13 @@
     "path": "pnpm-workspace.yaml",
     "owner": "generated",
     "source": "gen:pnpm-workspace",
-    "sha256": "e0e6f5c3c81e2d4b2fdc2998a1f7d85ba271a4ba37fa59e1c2a1ffef7a0397f9"
+    "sha256": "2b03811f606cec97547d63a71fc5fd48579ae06d1ca77095b6d6bb41b4c64311"
   },
   {
     "path": "storefront/app/brand-tokens.css",
     "owner": "generated",
     "source": "gen:brand-tokens",
-    "sha256": "1e57b6c18e89c42cf73bd8976c89c889ba8ca9fa9263d9adaffbe5f8ce3df830"
+    "sha256": "802e449861b486f93639ffabc9351f5572df0f90dd5e93929520cb55b86f5a73"
   },
   {
     "path": "storefront/app/lib/commerce.server.ts",
@@ -777,13 +795,13 @@
     "path": "storefront/app/lib/preset-styles.ts",
     "owner": "generated",
     "source": "gen:preset-styles",
-    "sha256": "0b784a639ee4b30b233588d0be5f6c428f7b93042a2ae15144f7c88b889350b7"
+    "sha256": "e8040990f6d7374aed9d199bdc184258272bd99fa46e9861170fcef76ba34a6c"
   },
   {
     "path": "storefront/app/lib/shop.config.ts",
     "owner": "generated",
     "source": "gen:shop-config",
-    "sha256": "5237e907c4af288ea8e520806046d988407fa5d70c1daa3bb9376b98644ede5d"
+    "sha256": "456f275e3b388a7db5f3044151c9e680a8b25fd0ab479f560ff95a173e3da4a5"
   },
   {
     "path": "storefront/app/overrides/components.ts",
@@ -805,6 +823,12 @@
   },
   {
     "path": "storefront/app/routes/api.cart.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "storefront/app/routes/api.pickup-points.ts",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -879,7 +903,7 @@
     "path": "storefront/vite.config.ts",
     "owner": "generated",
     "source": "gen:vite-config",
-    "sha256": "d785db7ccee50d32c9150260d48dd308ea3a4fd97590723fc617f8e997b64b1d"
+    "sha256": "fbfde9167e6dd1606f9e0ef69925d6599702112a0911b838b6f5b0acd6d5e613"
   },
   {
     "path": "taskplan.json",

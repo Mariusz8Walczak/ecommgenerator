@@ -24,6 +24,8 @@ import type {
   ProductPage,
   ProductQuery,
   ProductSummary,
+  PickupPoint,
+  PickupPointQuery,
   ShippingMethod,
 } from "@ecomm/storefront-kit";
 import {
@@ -41,6 +43,8 @@ import {
   toShippingMethod,
   toSummary,
   type EcommCartExtension,
+  toPickupPoint,
+  type WooPickupPoint,
   type MappingConfig,
   type OptionDisplay,
 } from "./mapping.js";
@@ -449,6 +453,25 @@ export class WooCommerceClient implements CommerceClient {
       }
     }
     return cart ?? toCart(body, cartId, this.cfg);
+  }
+
+  /**
+   * GET /wp-json/ecomm/v1/pickup-points (mu-plugin ecomm-inpost.php, module shipping.inpost).
+   * The backend knows which rate needs which carrier and proxies the carrier's points API.
+   */
+  async searchPickupPoints(query: PickupPointQuery): Promise<PickupPoint[]> {
+    const text = query.text.trim();
+    if (!text) return [];
+    try {
+      const { body } = await this.request<WooPickupPoint[]>("/wp-json/ecomm/v1/pickup-points", {
+        query: new URLSearchParams({ method: query.methodId, q: text }),
+      });
+      return Array.isArray(body) ? body.map(toPickupPoint) : [];
+    } catch (e) {
+      // No mu-plugin (shop without the module) or an unknown rate: nothing to pick from.
+      if (e instanceof WooCommerceApiError && (e.status === 404 || e.status === 400)) return [];
+      throw e;
+    }
   }
 
   async getPaymentMethods(cartId: string): Promise<PaymentMethod[]> {

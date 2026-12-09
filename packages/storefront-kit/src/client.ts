@@ -12,6 +12,8 @@ import type {
   ProductPage,
   ProductQuery,
   ProductSummary,
+  PickupPoint,
+  PickupPointQuery,
   ShippingMethod,
 } from "./types.js";
 
@@ -50,6 +52,8 @@ export interface CommerceClient {
 
   getShippingMethods(cartId: string): Promise<ShippingMethod[]>;
   setShipping(cartId: string, methodId: string, pickupPointId?: string): Promise<Cart>;
+  /** Points for a method with `requiresPickupPoint`; [] when the method has none or nothing matches. */
+  searchPickupPoints(query: PickupPointQuery): Promise<PickupPoint[]>;
   getPaymentMethods(cartId: string): Promise<PaymentMethod[]>;
   startCheckout(cartId: string, input: CheckoutInput): Promise<CheckoutStart>;
 

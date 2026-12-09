@@ -10,5 +10,6 @@ export default [
   route("dziekujemy/:orderId", "routes/thanks.tsx"),
   route("strona/:slug", "routes/page.tsx"),
   route("api/cart", "routes/api.cart.ts"),
+  route("api/paczkomaty", "routes/api.pickup-points.ts"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

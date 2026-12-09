@@ -2,17 +2,17 @@ id: shipping.inpost
 category: shipping
 label: InPost (Paczkomaty i Kurier)
 brief: "Wysyłka InPost: Paczkomaty z wyborem punktu na mapie w checkoucie oraz Kurier InPost."
-storefront: "Widget wyboru paczkomatu (Geowidget InPost) w checkoucie React; id punktu zapisywane w zamówieniu."
-configKeys: [INPOST_GEOWIDGET_TOKEN, INPOST_SHIPX_TOKEN]
+storefront: "Wyszukiwarka paczkomatów w checkoucie React (miasto, kod pocztowy, kod paczkomatu) przez backend sklepu; kod punktu zapisywany w zamówieniu."
+configKeys: [INPOST_API_TOKEN, INPOST_SHIPX_TOKEN]
 implementations:
   medusa: { support: custom, note: "Fulfillment provider ShipX do napisania." }
   shopify: { support: app, package: "InPost (Shopify App Store)" }
   shopware: { support: plugin, package: "InPost dla Shopware 6" }
-  woocommerce: { support: plugin, package: "InPost for WooCommerce", slug: inpost-for-woocommerce, version: 2.0.2, note: "Zweryfikowane na wordpress.org 2026-12-08." }
+  woocommerce: { support: plugin, package: "InPost for WooCommerce", slug: inpost-for-woocommerce, version: 2.0.2, note: "Zweryfikowane na wordpress.org 2026-12-08. Wybór paczkomatu w headless checkoucie: mu-plugin ecomm-inpost.php (fabryka); wtyczka służy do etykiet." }
 requirements:
-  - { area: checkout, text: "Klient wybiera paczkomat na mapie w checkoucie; wybrany punkt jest widoczny w podsumowaniu i w mailu." }
+  - { area: checkout, text: "Klient wyszukuje i wybiera paczkomat w checkoucie; bez wybranego punktu zamówienie nie przejdzie; punkt jest widoczny w panelu zamówienia i w mailu." }
   - { area: fulfillment, text: "Obsługa sklepu generuje etykietę InPost z panelu zamówienia." }
 checklist:
   - "InPost: testowa przesyłka do paczkomatu i kurierem, etykiety z panelu."
 tasks:
-  - { key: configure, phase: checkout, priority: high, title: "Configure InPost lockers and courier", description: "ShipX API token as secret, Geowidget in the React checkout, shipping rates and label generation." }
+  - { key: configure, phase: checkout, priority: high, title: "Configure InPost lockers and courier", description: "Points API token (optional) and ShipX token as secrets, locker search in the React checkout, locker rate in shipping.json, label generation." }

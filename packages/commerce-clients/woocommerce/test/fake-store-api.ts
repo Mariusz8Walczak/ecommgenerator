@@ -229,6 +229,13 @@ export interface FakeStoreApi {
   orders: { id: number; paymentMethod: string; extensions: unknown; total: string }[];
 }
 
+/** Rate that needs a parcel locker (the mu-plugin reports it in extensions.ecomm.shipping_rates). */
+export const LOCKER_RATE = "easypack_parcel_machines:4";
+const FAKE_POINTS = [
+  { id: "KRA010", name: "Paczkomat KRA010", street: "ul. Testowa 1", postcode: "30-001", city: "Kraków", description: "przy sklepie", open_247: true },
+  { id: "KRA020", name: "Paczkomat KRA020", street: "ul. Próbna 2", postcode: "30-002", city: "Kraków", description: null, open_247: false },
+];
+
 export function createFakeStoreApi(): FakeStoreApi {
   const carts = new Map<string, CartState>();
   let cartSeq = 0;
@@ -351,7 +358,7 @@ export function createFakeStoreApi(): FakeStoreApi {
       cross_sells: [],
       errors: [],
       payment_methods: ["bacs", "przelewy24"],
-      extensions: { ecomm: { deposits_total: money(deposits) } },
+      extensions: { ecomm: { deposits_total: money(deposits), shipping_rates: { [LOCKER_RATE]: { requires_pickup_point: true } }, pickup_point_id: c.pickupPointId || null } },
     };
   };
 
@@ -450,6 +457,11 @@ export function createFakeStoreApi(): FakeStoreApi {
       ];
       return json(posts.slice(0, Number(q.get("per_page") ?? 10)));
     }
+    if (path === "/wp-json/ecomm/v1/pickup-points") {
+      const text = (q.get("q") ?? "").toLowerCase();
+      if (q.get("method") !== LOCKER_RATE) return error("ecomm_no_pickup_points", "Ta metoda nie wymaga punktu.", 400);
+      return json(text ? FAKE_POINTS.filter((p) => `${p.id} ${p.city} ${p.postcode}`.toLowerCase().includes(text)) : []);
+    }
     if (path === "/wp-json/wp/v2/users/me") return error("rest_not_logged_in", "Nie jesteś zalogowany.", 401);
     if (!path.startsWith(STORE)) return error("rest_no_route", "No route was found matching the URL and request method.", 404);
     const route = path.slice(STORE.length);
@@ -547,6 +559,10 @@ export function createFakeStoreApi(): FakeStoreApi {
       }
       if (method === "POST" && route === "/checkout") {
         if (c.items.length === 0) return conflict("woocommerce_rest_cart_empty", "Nie możesz złożyć zamówienia, koszyk jest pusty.");
+        const point = String(((body["extensions"] as Record<string, Record<string, unknown>> | undefined)?.["ecomm"]?.["pickup_point_id"]) ?? c.pickupPointId ?? "");
+        if (rates(c, 0).find((r) => r.selected)?.rate_id === LOCKER_RATE && !FAKE_POINTS.some((p) => p.id === point)) {
+          return error("ecomm_pickup_point_required", "Wybierz paczkomat.", 400);
+        }
         const pm = String(body["payment_method"] ?? "");
         if (!["bacs", "przelewy24"].includes(pm)) return error("woocommerce_rest_checkout_invalid_payment_method", "Wybrana metoda płatności jest nieprawidłowa.", 400);
         orderSeq += 1;

@@ -3,6 +3,7 @@ import { CategoryPage, getPreset } from "@ecomm/template-atelier";
 import type { Route } from "./+types/category";
 import { commerce } from "../lib/commerce.server";
 import { makeHrefFor, parseListing } from "../lib/listing";
+import { t } from "../lib/i18n";
 import { shopConfig } from "../lib/shop.config";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
@@ -13,7 +14,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   if (slug && !category) throw data(null, { status: 404 });
   const query = { ...(slug ? { category: slug } : {}), ...(state.q ? { search: state.q } : {}), filters: state.filters, sort: state.sort, page: state.page, pageSize: 12 };
   const [page, facets] = await Promise.all([commerce.listProducts(query), commerce.getFacets(query)]);
-  const title = category ? category.name : state.q ? `Wyniki dla „${state.q}”` : "Wszystkie produkty";
+  const title = category ? category.name : state.q ? t("listing.searchResults", { q: state.q }) : t("listing.allProducts");
   return { category, page, facets, state, pathname: url.pathname, title };
 }
 

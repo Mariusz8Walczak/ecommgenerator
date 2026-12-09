@@ -1,8 +1,9 @@
 import { ThankYouPage } from "@ecomm/template-atelier";
 import type { Route } from "./+types/thanks";
+import { t } from "../lib/i18n";
 
 export function meta() {
-  return [{ title: "Dziękujemy za zamówienie" }, { name: "robots", content: "noindex" }];
+  return [{ title: t("checkout.thanks") }, { name: "robots", content: "noindex" }];
 }
 
 export default function Thanks({ params }: Route.ComponentProps) {

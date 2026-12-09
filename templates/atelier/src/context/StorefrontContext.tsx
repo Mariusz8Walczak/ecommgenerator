@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, type ComponentType, type ReactNode } from "react";
-import type { Capabilities, Cart, Category } from "@ecomm/storefront-kit";
+import type { Capabilities, Cart, Category, MarketCompliance } from "@ecomm/storefront-kit";
 import { createTranslator, type Messages, type Translate } from "../i18n/index.js";
+import { urlsFor, type Urls } from "../routing/paths.js";
 
 /** Router-agnostic link. The shell passes its router's Link (React Router, Next...). */
 export type LinkComponent = ComponentType<{
@@ -8,7 +9,8 @@ export type LinkComponent = ComponentType<{
   className?: string;
   children?: ReactNode;
   "aria-label"?: string;
-  "aria-current"?: "page" | undefined;
+  /** "page" for the current page link; "true" for the selected item of a set (active filter value). */
+  "aria-current"?: "page" | "true" | undefined;
   onClick?: () => void;
 }>;
 
@@ -17,6 +19,8 @@ export interface CartActions {
   update(lineId: string, quantity: number): Promise<void>;
   remove(lineId: string): Promise<void>;
   applyCoupon(code: string): Promise<void>;
+  /** Several lines in one request ("Frequently bought together"). Optional: components fall back to `add` per line. */
+  addMany?(lines: { variantId: string; quantity: number }[]): Promise<void>;
 }
 
 export interface ShopIdentity {
@@ -27,31 +31,10 @@ export interface ShopIdentity {
   contactPhone?: string;
 }
 
-export interface Urls {
-  home: string;
-  category(slug: string): string;
-  product(slug: string): string;
-  page(slug: string): string;
-  post(slug: string): string;
-  search(q?: string): string;
-  cart: string;
-  checkout: string;
-  account: string;
-  wishlist: string;
-}
+export type { Urls };
 
-export const defaultUrls: Urls = {
-  home: "/",
-  category: (s) => `/kategoria/${s}`,
-  product: (s) => `/produkt/${s}`,
-  page: (s) => `/strona/${s}`,
-  post: (s) => `/blog/${s}`,
-  search: (q) => (q ? `/szukaj?q=${encodeURIComponent(q)}` : "/szukaj"),
-  cart: "/koszyk",
-  checkout: "/zamowienie",
-  account: "/konto",
-  wishlist: "/ulubione",
-};
+/** Polish URLs (the source language). A provider without `urls` uses the table of its locale (urlsFor). */
+export const defaultUrls: Urls = urlsFor("pl-PL");
 
 export interface ProductUsp {
   icon: "truck" | "return" | "shield" | "leaf";
@@ -76,6 +59,10 @@ export interface StorefrontValue {
   overrides: Partial<Record<string, ComponentType<any>>>;
   /** Short trust lines under add-to-cart; come from the preset (industry specific). */
   productUsps: ProductUsp[];
+  /** Compliance profile of the active market (PRD-014); absent = no compliance sections. */
+  compliance?: MarketCompliance | undefined;
+  /** Request carried a Global Privacy Control signal (`Sec-GPC: 1`) - FR-014-07. */
+  gpc?: boolean | undefined;
 }
 
 const Ctx = createContext<StorefrontValue | null>(null);
@@ -91,9 +78,9 @@ export interface StorefrontProviderProps extends Omit<StorefrontValue, "t" | "ur
 export function StorefrontProvider({ messages, urls, overrides, productUsps, children, ...rest }: StorefrontProviderProps) {
   const t = useMemo(() => createTranslator(rest.locale, messages), [rest.locale, messages]);
   const value = useMemo<StorefrontValue>(
-    () => ({ ...rest, t, urls: { ...defaultUrls, ...urls }, overrides: overrides ?? {}, productUsps: productUsps ?? [] }),
+    () => ({ ...rest, t, urls: { ...urlsFor(rest.locale), ...urls }, overrides: overrides ?? {}, productUsps: productUsps ?? [] }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [rest.cart, rest.cartBusy, rest.cartDrawerOpen, rest.categories, rest.capabilities, rest.shop, rest.locale, rest.currency, t, urls, overrides, productUsps],
+    [rest.cart, rest.cartBusy, rest.cartDrawerOpen, rest.categories, rest.capabilities, rest.shop, rest.locale, rest.currency, rest.compliance, rest.gpc, t, urls, overrides, productUsps],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

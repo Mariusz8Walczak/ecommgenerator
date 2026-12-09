@@ -1,18 +1,19 @@
-import { HomePage, getPreset, resolveHome } from "@ecomm/template-atelier";
+import { HomePage, resolveHome } from "@ecomm/template-atelier";
 import type { Route } from "./+types/home";
 import { commerce } from "../lib/commerce.server";
+import { preset } from "../lib/i18n";
+import { urls } from "../lib/paths";
 import { shopConfig } from "../lib/shop.config";
 
 export function meta() {
   return [
     { title: shopConfig.name },
     { name: "description", content: shopConfig.tagline },
-    { tagName: "link", rel: "canonical", href: `${shopConfig.origin}/` },
+    { tagName: "link", rel: "canonical", href: `${shopConfig.origin}${urls.home}` },
   ];
 }
 
 export async function loader() {
-  const preset = getPreset(shopConfig.preset);
   return { sections: await resolveHome(preset.home, commerce) };
 }
 

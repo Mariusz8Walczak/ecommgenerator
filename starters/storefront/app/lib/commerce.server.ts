@@ -14,7 +14,7 @@ const clients = (g.__commerce ??= {});
 const wooUrl = process.env.WOO_STORE_API_URL;
 export const commerce: CommerceClient = wooUrl
   ? (clients[`woo:${wooUrl}`] ??= new WooCommerceClient({ baseUrl: wooUrl, locale: shopConfig.locale }))
-  : (clients[shopConfig.mockCatalog] ??= createMockClient(shopConfig.mockCatalog));
+  : (clients[`${shopConfig.mockCatalog}:${shopConfig.locale}`] ??= createMockClient(shopConfig.mockCatalog, shopConfig.locale));
 
 export const cartCookie = createCookie("cart", { path: "/", httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 30 });
 

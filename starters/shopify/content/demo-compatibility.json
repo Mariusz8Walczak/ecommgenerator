@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "description": "ecomm.compatibility attributes of the seed-demo products, written by seed-demo-orders (dev stores). Read by the storefront's compatibility rules (config/compatibility.json).",
+  "sets": {
+    "electronics": {
+      "aurora-anc-headphones": { "chargerIncluded": false, "minW": 18, "usbPd": true, "connector": "usb-c" },
+      "pulse-65w-usb-c-charger": { "type": "charger", "connector": "usb-c", "maxW": 65, "usbPd": true },
+      "bridge-7-in-1-usb-c-hub": { "chargerIncluded": false, "minW": 60, "usbPd": true, "connector": "usb-c" }
+    }
+  }
+}

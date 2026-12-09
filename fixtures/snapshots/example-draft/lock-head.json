@@ -1,17 +1,30 @@
 {
   "lockVersion": 1,
-  "generatorVersion": "0.5.0",
-  "registryVersion": "2026.12.4",
+  "generatorVersion": "0.6.0",
+  "registryVersion": "2026.12.5",
   "recommenderVersion": "0.1.0",
   "manifestHash": "1dd059d6ba3eedfc4b74e1f45672f7177d876a5293b0c10de0f8fe32002b2277",
   "adapter": {
     "id": "woocommerce",
-    "version": "0.5.0"
+    "version": "0.6.0"
   },
   "platform": "woocommerce",
   "template": {
     "id": "atelier",
     "version": "0.1.0",
     "preset": "hearth-classic"
+  },
+  "compliance": {
+    "profiles": [
+      {
+        "id": "eu",
+        "countries": [
+          "PL"
+        ]
+      }
+    ],
+    "categories": [
+      "all"
+    ]
   }
 }

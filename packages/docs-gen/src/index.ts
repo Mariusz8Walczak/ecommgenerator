@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { Eta } from "eta";
 import type { Manifest, OpenQuestion } from "@ecomm/manifest";
 import type { Module, Platform, Preset, Registry, Template } from "@ecomm/registry";
-import type { Recommendation } from "@ecomm/recommender";
+import type { ComplianceSelection, Recommendation } from "@ecomm/recommender";
 
 /**
  * Shop documents from Eta templates + registry fragments (PRD-004, ADR-003). No LLM, no clock:
@@ -23,6 +23,14 @@ export interface DocsContext {
   /** Modules of the manifest, ordered by registry moduleCategories, then id (FR-004-03). */
   modules: Module[];
   openQuestions: OpenQuestion[];
+  /** Compliance profiles and rules selected for the shop (PRD-014); absent = section shows "no profiles". */
+  compliance?: ComplianceSelection;
+  /** Shop README only (PRD-012 FR-012-09): every planned file path of the shop repo. */
+  shopFiles?: readonly string[];
+  /** Shop README only: adapter that runs the storefront ("shopify", "woocommerce" or "mock"). */
+  adapterId?: string;
+  /** Shop README only: CI runs e2e, a11y and Lighthouse without a backend (mock catalogue). */
+  mockMode?: boolean;
 }
 
 export interface Requirement {
@@ -133,6 +141,7 @@ export const DOCS = [
   { path: "docs/03-data-migration.md", template: "data-migration" },
   { path: "docs/04-content-plan.md", template: "content-plan" },
   { path: "docs/05-launch-checklist.md", template: "launch-checklist" },
+  { path: "docs/compliance/matrix.md", template: "compliance-matrix" },
 ] as const;
 
 export function renderDoc(template: string, ctx: DocsContext): string {
@@ -149,5 +158,79 @@ export function renderDocs(ctx: DocsContext): { path: string; content: string; t
 
 /** Shop-level text files rendered from the same engine (README, CLAUDE.md). */
 export function renderShopFile(template: "shop-readme" | "shop-claude", ctx: DocsContext): string {
+  if (template === "shop-readme") return renderDoc(readmeLanguage(ctx.manifest) === "en" ? "shop-readme-en" : "shop-readme", { ...ctx, readme: readmeFacts(ctx) } as DocsContext);
   return renderDoc(template, ctx);
+}
+
+/** README language (FR-012-09): English for en-* shops, Polish otherwise - same primary-language rule as the storefront. */
+export function readmeLanguage(m: Manifest): "en" | "pl" {
+  const lang = m.market.languages.includes("pl") ? "pl" : (m.market.languages[0] ?? "pl");
+  return lang.toLowerCase().startsWith("en") ? "en" : "pl";
+}
+
+export interface ReadmeModule {
+  id: string;
+  label: string;
+  support: string;
+  note: string;
+}
+
+/** Facts the shop README states, derived only from the manifest, registry and plan (nothing is claimed by hand). */
+export interface ReadmeFacts {
+  adapter: string;
+  mockMode: boolean;
+  files: { complianceMatrix: boolean; accessibility: boolean; license: boolean; assetsLicenses: boolean; lighthouse: boolean; deploy: boolean };
+  /** Modules the platform covers natively or with a package/plugin; those with a note need a step in the platform admin. */
+  configured: ReadmeModule[];
+  /** Modules that need an app install, custom work, or are not available on the platform. */
+  pending: ReadmeModule[];
+  demoUrl: string | null;
+  manifestExcerpt: string;
+}
+
+const FLOW = (v: readonly unknown[]) => `[${v.map((x) => String(x)).join(", ")}]`;
+
+export function readmeFacts(ctx: DocsContext): ReadmeFacts {
+  const m = ctx.manifest;
+  const files = new Set(ctx.shopFiles ?? []);
+  const has = (prefix: string) => [...files].some((f) => f === prefix || f.startsWith(`${prefix}/`));
+  const rows = ctx.modules.map((mod) => {
+    const impl = (mod.implementations as Record<string, { support: string; note?: string }>)[ctx.platform.id];
+    return { id: mod.id, label: mod.label, support: impl?.support ?? "none", note: impl?.note ?? "" };
+  });
+  const ready = new Set(["native", "package", "plugin"]);
+  const domain = m.infra.domain;
+  const excerpt = [
+    "project:",
+    `  slug: ${m.project.slug}`,
+    `  name: ${JSON.stringify(m.project.name)}`,
+    "catalog:",
+    `  niche: ${m.catalog.niche}`,
+    "market:",
+    `  countries: ${FLOW(m.market.countries)}`,
+    `  languages: ${FLOW(m.market.languages)}`,
+    `  currencies: ${FLOW(m.market.currencies)}`,
+    `features: ${FLOW(m.features)}`,
+    "template:",
+    `  choice: ${m.template.choice}`,
+    `  preset: ${m.template.preset}`,
+    "platform:",
+    `  choice: ${m.platform.choice}`,
+  ].join("\n");
+  return {
+    adapter: ctx.adapterId ?? "mock",
+    mockMode: ctx.mockMode ?? true,
+    files: {
+      complianceMatrix: files.has("docs/compliance/matrix.md"),
+      accessibility: has("docs/accessibility"),
+      license: files.has("LICENSE"),
+      assetsLicenses: files.has("docs/assets-licenses.md"),
+      deploy: files.has("docs/deploy.md"),
+      lighthouse: files.has("lighthouserc.json"),
+    },
+    configured: rows.filter((r) => ready.has(r.support)),
+    pending: rows.filter((r) => !ready.has(r.support)),
+    demoUrl: typeof domain === "string" && domain !== "unknown" && domain !== "" ? `https://${domain}` : null,
+    manifestExcerpt: excerpt,
+  };
 }

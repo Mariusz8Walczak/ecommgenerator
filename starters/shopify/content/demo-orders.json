@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "description": "Synthetic test orders for development stores only (seed-demo-orders refuses other plans). Each basket is created `repeat` times; pairs need >= minSupport (config/recommendations.json, default 5) orders to appear in ecomm.also_bought. Handles/SKUs are the seed-demo products. customerEmail must be a synthetic @example.com address.",
+  "sets": {
+    "electronics": {
+      "baskets": [
+        { "repeat": 6, "lines": [{ "handle": "aurora-anc-headphones", "sku": "DEMO-AURORA-GRAPHITE" }, { "handle": "pulse-65w-usb-c-charger" }] },
+        { "repeat": 5, "lines": [{ "handle": "aurora-anc-headphones", "sku": "DEMO-AURORA-SAND" }, { "handle": "bridge-7-in-1-usb-c-hub" }] },
+        { "repeat": 5, "lines": [{ "handle": "pulse-65w-usb-c-charger" }, { "handle": "bridge-7-in-1-usb-c-hub" }] },
+        { "repeat": 2, "lines": [{ "handle": "aurora-anc-headphones", "sku": "DEMO-AURORA-GRAPHITE" }] }
+      ]
+    },
+    "jewelry": {
+      "baskets": [
+        { "repeat": 5, "lines": [{ "handle": "lumen-pendant-18k" }, { "handle": "tide-hoop-earrings" }] },
+        { "repeat": 5, "lines": [{ "handle": "solace-ring-14k" }, { "handle": "tide-hoop-earrings" }] },
+        { "repeat": 2, "lines": [{ "handle": "lumen-pendant-18k" }] }
+      ]
+    },
+    "grocery": {
+      "baskets": [
+        { "repeat": 5, "lines": [{ "handle": "cold-pressed-olive-oil-500ml" }, { "handle": "heirloom-tomatoes", "quantity": 2 }, { "handle": "sourdough-loaf" }] },
+        { "repeat": 2, "lines": [{ "handle": "heirloom-tomatoes" }, { "handle": "sourdough-loaf" }], "customerEmail": "demo-shopper@example.com" }
+      ]
+    }
+  }
+}

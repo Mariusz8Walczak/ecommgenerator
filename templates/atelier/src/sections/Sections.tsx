@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatMoney } from "@ecomm/storefront-kit";
 import { overridable, useStorefront } from "../context/StorefrontContext.js";
 import { Icon } from "../components/Icon.js";
@@ -79,11 +79,44 @@ function CategoryTiles({ s }: { s: S<"category-tiles"> }) {
   );
 }
 
+/**
+ * Horizontal product rail (FR-015-05/06): previous/next buttons as the alternative to swiping or dragging, no autoplay,
+ * smooth scrolling only without prefers-reduced-motion. Buttons are disabled at the ends (and when nothing overflows).
+ */
 function ProductCarousel({ s }: { s: S<"product-carousel"> }) {
+  const { t } = useStorefront();
+  const listRef = useRef<HTMLUListElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const update = () => setEdges({ start: el.scrollLeft <= 1, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  const page = (dir: 1 | -1) => {
+    const el = listRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: reduced ? "auto" : "smooth" });
+  };
   return (
     <section className={`${ui.container} ${ui.section}`}>
       <SectionHead title={s.title} eyebrow={s.eyebrow} viewAll={s.viewAll} />
-      <ul className={styles.carousel}>
+      <div className={styles.carouselNav}>
+        <button type="button" className={ui.iconButton} onClick={() => page(-1)} disabled={edges.start} aria-label={t("a11y.carouselPrev", { title: s.title })}>
+          <Icon name="chevronLeft" />
+        </button>
+        <button type="button" className={ui.iconButton} onClick={() => page(1)} disabled={edges.end} aria-label={t("a11y.carouselNext", { title: s.title })}>
+          <Icon name="chevronRight" />
+        </button>
+      </div>
+      <ul ref={listRef} className={styles.carousel}>
         {s.products.map((p) => (
           <li key={p.id}><ProductCard product={p} variant={s.cardVariant ?? "classic"} /></li>
         ))}
@@ -193,18 +226,43 @@ function BlogPosts({ s }: { s: S<"blog-posts"> }) {
 export function Newsletter() {
   const { t } = useStorefront();
   const [done, setDone] = useState(false);
+  const [invalid, setInvalid] = useState(false);
   return (
     <section className={`${ui.container} ${ui.section}`}>
       <div className={styles.newsletter}>
         <h2>{t("newsletter.title")}</h2>
         <p>{t("newsletter.body")}</p>
-        {done ? (
-          <p role="status">✓</p>
-        ) : (
-          <form onSubmit={(e) => { e.preventDefault(); setDone(true); }} className={styles.newsletterForm}>
-            <label htmlFor="newsletter-email" className="visually-hidden">{t("newsletter.placeholder")}</label>
-            <input id="newsletter-email" type="email" required placeholder={t("newsletter.placeholder")} className={ui.input} autoComplete="email" />
+        {/* FR-015-09: visible label, error as text tied to the field (aria-describedby), autocomplete; result in a status region. */}
+        <div role="status" className={done ? undefined : "visually-hidden"}>{done ? t("newsletter.thanks") : ""}</div>
+        {done ? null : (
+          <form
+            noValidate
+            onSubmit={(e) => {
+              e.preventDefault();
+              const input = e.currentTarget.elements.namedItem("email") as HTMLInputElement;
+              if (!input.validity.valid || input.value.trim() === "") {
+                setInvalid(true);
+                input.focus();
+                return;
+              }
+              setInvalid(false);
+              setDone(true);
+            }}
+            className={styles.newsletterForm}
+          >
+            <label htmlFor="newsletter-email" className={styles.newsletterLabel}>{t("newsletter.placeholder")}</label>
+            <input
+              id="newsletter-email"
+              name="email"
+              type="email"
+              required
+              className={ui.input}
+              autoComplete="email"
+              aria-invalid={invalid || undefined}
+              aria-describedby={invalid ? "newsletter-error" : undefined}
+            />
             <button type="submit" className={ui.button}>{t("newsletter.submit")}</button>
+            {invalid ? <p id="newsletter-error" className={styles.newsletterError}>{t("newsletter.invalid")}</p> : null}
           </form>
         )}
       </div>

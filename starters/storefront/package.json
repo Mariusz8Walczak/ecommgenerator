@@ -7,7 +7,9 @@
     "dev": "react-router dev --port 5180",
     "build": "react-router build",
     "start": "react-router-serve ./build/server/index.js",
-    "typecheck": "react-router typegen && tsc -p tsconfig.json"
+    "typecheck": "react-router typegen && tsc -p tsconfig.json",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test --grep @axe"
   },
   "dependencies": {
     "@ecomm/commerce-client-woocommerce": "workspace:*",
@@ -21,6 +23,8 @@
     "react-router": "7.18.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
     "@react-router/dev": "7.18.7",
     "@types/node": "22.20.7",
     "@types/react": "19.3.3",

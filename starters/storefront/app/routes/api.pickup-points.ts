@@ -2,7 +2,7 @@ import { data } from "react-router";
 import type { Route } from "./+types/api.pickup-points";
 import { commerce } from "../lib/commerce.server";
 
-/** GET /api/paczkomaty?method=<shipping method id>&q=<city, postcode or code> - parcel lockers for checkout. */
+/** GET urls.pickupPointsApi (/api/paczkomaty, /api/pickup-points)?method=<shipping method id>&q=<city, postcode or code> - parcel lockers for checkout. */
 export async function loader({ request }: Route.LoaderArgs) {
   const url = new URL(request.url);
   const methodId = url.searchParams.get("method") ?? "";

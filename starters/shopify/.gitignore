@@ -1,0 +1,6 @@
+# Dane klienta do importu nie trafiają do repo
+data/*
+!data/README.md
+.env
+# Token Storefront API zapisywany przez provision (wpisz go do .env)
+.storefront-token

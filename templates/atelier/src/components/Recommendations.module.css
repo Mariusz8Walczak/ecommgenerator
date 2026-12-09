@@ -1,0 +1,36 @@
+/* Recommendation widgets (PRD-013). Reserved height keeps below-the-fold slots from shifting the layout (NFR-013-01). */
+.slot { --rec-reserve: 26rem; }
+.reserved { min-height: var(--rec-reserve); }
+.placeholder { min-height: var(--rec-reserve); border-radius: var(--radius-card); background: var(--color-surface); }
+
+.widget { content-visibility: auto; contain-intrinsic-size: auto var(--rec-reserve, 26rem); }
+
+.controls { display: flex; gap: var(--space-2); }
+.scrollButton {
+  /* >= 24x24 px target (WCAG 2.2 2.5.8); 40 px for comfortable touch */
+  inline-size: 40px; block-size: 40px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-bg); color: var(--color-text);
+}
+.scrollButton:hover:not([disabled]) { background: var(--color-surface); }
+.scrollButton:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.scrollButton[disabled] { opacity: 0.4; cursor: default; }
+
+.track {
+  list-style: none; margin: 0; padding: 0 0 var(--space-2);
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(10rem, 46%); gap: var(--space-4);
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scroll-behavior: smooth;
+}
+@media (min-width: 900px) { .track { grid-auto-columns: calc((100% - 3 * var(--space-4)) / 4); } }
+@media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+.slide { scroll-snap-align: start; min-width: 0; }
+
+.bundle { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-4); max-width: 40rem; }
+.bundleList { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.bundleItem { display: flex; align-items: center; gap: var(--space-3); }
+.bundleItem label { cursor: pointer; }
+.check { inline-size: 24px; block-size: 24px; flex: none; accent-color: var(--color-primary); cursor: pointer; }
+.check:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.thisItem { font-weight: 600; }
+.price { color: var(--color-text-muted); white-space: nowrap; }
+.total { margin: 0; font-weight: 600; }
+.added { font-weight: 400; color: var(--color-text-muted); }

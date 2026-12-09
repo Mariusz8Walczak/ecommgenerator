@@ -5,6 +5,7 @@ import { Badges } from "./Badges.js";
 import { QuantityInput } from "./CartDrawer.js";
 import { Icon } from "./Icon.js";
 import { Price } from "./Price.js";
+import { MarketPriceNote } from "./Compliance.js";
 import { Rating } from "./Rating.js";
 import ui from "./ui.module.css";
 import styles from "./ProductDetail.module.css";
@@ -42,7 +43,6 @@ function ProductInfoImpl({ product }: { product: Product }) {
   const firstAvailable = product.variants.find((v) => v.inStock) ?? product.variants[0]!;
   const [selected, setSelected] = useState<Record<string, string>>(firstAvailable.options);
   const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
   const variant = useMemo(() => pickVariant(product, selected), [product, selected]);
 
   const isAvailable = (code: string, value: string) =>
@@ -51,7 +51,6 @@ function ProductInfoImpl({ product }: { product: Product }) {
   const add = async () => {
     if (!variant || !variant.inStock) return;
     await cartActions.add(variant.id, qty);
-    setAdded(true);
     setCartDrawerOpen(true);
   };
 
@@ -61,6 +60,7 @@ function ProductInfoImpl({ product }: { product: Product }) {
       <h1 className={styles.title}>{product.name}</h1>
       {product.rating ? <Rating average={product.rating.average} count={product.rating.count} /> : null}
       {variant ? <Price price={variant.price} compareAt={variant.compareAtPrice} lowest30d={variant.lowestPrice30d} size="lg" showOmnibus /> : null}
+      {variant ? <MarketPriceNote product={product} /> : null}
       {variant?.deposit ? <p className={styles.deposit}>{t("price.deposit", { amount: formatMoney(variant.deposit, locale) })}</p> : null}
       {variant?.unitPrice ? <p className={styles.deposit}>{t("price.unit", { price: formatMoney(variant.unitPrice.price, locale), unit: variant.unitPrice.unit })}</p> : null}
       <p className={styles.summary}>{product.summary}</p>
@@ -111,7 +111,7 @@ function ProductInfoImpl({ product }: { product: Product }) {
           {variant?.inStock ? t("product.addToCart") : t("product.outOfStock")}
         </button>
       </div>
-      <p className="visually-hidden" aria-live="polite">{added ? t("product.added") : ""}</p>
+      {/* "Added to cart" is announced by the layout's cart live region (CartAnnouncer, FR-015-08). */}
 
       {productUsps.length > 0 ? (
         <ul className={styles.usp}>
@@ -181,12 +181,17 @@ function FoodInformation({ info }: { info: NonNullable<Product["foodInfo"]> }) {
         <caption>{t("product.nutrition", { basis: info.nutritionBasis })}</caption>
         <tbody>
           {info.nutrition.map((n) => (
-            <tr key={n.label} className={n.label.startsWith("w tym") ? styles.sub : undefined}><th scope="row">{n.label}</th><td>{n.value}</td></tr>
+            <tr key={n.label} className={isSubRow(n.label) ? styles.sub : undefined}><th scope="row">{n.label}</th><td>{n.value}</td></tr>
           ))}
         </tbody>
       </table>
     </details>
   );
+}
+
+/** Nutrition sub-rows ("w tym cukry" / "of which sugars", "incl. added sugars") are indented. */
+function isSubRow(label: string): boolean {
+  return label.startsWith("w tym") || label.startsWith("of which") || label.startsWith("incl.");
 }
 
 /** JSON-LD Product (FR-011-10). */

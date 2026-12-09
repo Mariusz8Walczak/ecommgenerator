@@ -29,3 +29,8 @@
 .drawerHead h2 { font-size: var(--text-xl); margin: 0; }
 
 .pagination { display: flex; align-items: center; justify-content: space-between; margin-top: var(--space-7); font-size: var(--text-sm); }
+/* Forced colors (FR-015-14): swatches keep their colour, the selected filter keeps a visible fill. */
+@media (forced-colors: active) {
+  .swatchList .check { forced-color-adjust: none; }
+  .active .check { background: Highlight; border-color: Highlight; }
+}

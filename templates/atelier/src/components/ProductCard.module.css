@@ -7,6 +7,8 @@
 .card { display: flex; flex-direction: column; gap: var(--space-3); height: 100%; }
 .media { position: relative; aspect-ratio: var(--card-ratio); overflow: hidden; border-radius: var(--radius-card); background: var(--color-surface); }
 .mediaLink { display: block; width: 100%; height: 100%; }
+/* .media clips overflow: draw the focus ring inside the image so it stays visible (WCAG 2.4.7). */
+.mediaLink:focus-visible { outline-offset: -4px; }
 .img, .hoverImg { width: 100%; height: 100%; object-fit: cover; transition: opacity var(--transition), transform 600ms ease; }
 .hoverImg { position: absolute; inset: 0; opacity: 0; }
 @media (hover: hover) {
@@ -18,7 +20,7 @@
   position: absolute; top: var(--space-2); right: var(--space-2); width: 40px; height: 40px; display: grid; place-items: center;
   border: 0; border-radius: 50%; background: var(--color-bg); color: var(--color-text); cursor: pointer; opacity: 0.9;
 }
-.wish:hover { color: var(--color-accent); }
+.wish:hover { background: var(--color-surface-2); }
 .body { display: grid; gap: var(--space-1); }
 .title { font-family: var(--font-body); font-size: var(--text-md); font-weight: 500; letter-spacing: 0; margin: 0; }
 .title a { text-decoration: none; }
@@ -43,3 +45,4 @@
 }
 .quickAdd:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
 .quickAdd:disabled { opacity: 0.6; cursor: progress; }
+@media (forced-colors: active) { .swatch { forced-color-adjust: none; } }

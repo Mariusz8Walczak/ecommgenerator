@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./paths": "./src/routing/paths.ts",
     "./tokens/base.css": "./src/tokens/base.css",
     "./presets/*": "./src/presets/*"
   },

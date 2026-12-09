@@ -1,0 +1,6 @@
+# Profil rynku USA (PRD-014). Nie jest poradą prawną: źródła i status weryfikacji w docs/reference/compliance-us-eu.md.
+id: us
+label: "USA"
+countries: [US]
+priceDisplay: net-plus-tax
+textLanguage: en

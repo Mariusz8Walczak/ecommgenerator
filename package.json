@@ -12,7 +12,8 @@
     "ecomm": "tsx apps/cli/src/main.ts",
     "schema:export": "tsx apps/cli/src/main.ts schema --out manifest.schema.json",
     "storefront:dev": "pnpm --filter @ecomm/storefront-starter dev",
-    "storefront:build": "pnpm --filter @ecomm/storefront-starter build"
+    "storefront:build": "pnpm --filter @ecomm/storefront-starter build",
+    "storefront:e2e:showcase": "node scripts/e2e-showcase.mjs"
   },
   "devDependencies": {
     "@testing-library/react": "16.1.0",

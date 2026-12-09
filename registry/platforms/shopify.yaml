@@ -4,7 +4,7 @@ hosting: saas
 license: "Komercyjna (abonament SaaS)"
 costModel: "Abonament miesięczny + prowizje od płatności poza Shopify Payments + płatne aplikacje."
 automationLevel: high
-adapterStatus: planned
+adapterStatus: available
 capabilities: [reviews]
 strengths:
   - "SaaS bez utrzymania serwera — aktualizacje i bezpieczeństwo po stronie Shopify."

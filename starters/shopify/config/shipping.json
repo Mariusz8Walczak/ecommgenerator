@@ -1,0 +1,25 @@
+{
+  "_comment": "Plik zespołu sklepu (owner: user): strefy, metody i koszty wysyłki. Strefę łączymy z rynkiem po krajach, metody po nazwie (title) - zmiana tytułu doda nową metodę. type: flat_rate albo local_pickup (odbiór osobisty w głównej lokalizacji). currency: waluta kosztów strefy.",
+  "shippingZones": [
+    {
+      "name": "United States",
+      "countries": [
+        "US"
+      ],
+      "currency": "USD",
+      "methods": [
+        {
+          "type": "flat_rate",
+          "title": "Standard",
+          "cost": "7.99"
+        },
+        {
+          "type": "local_pickup",
+          "title": "Local pickup",
+          "cost": "0"
+        }
+      ],
+      "freeShippingFrom": "75.00"
+    }
+  ]
+}

@@ -120,6 +120,44 @@ const demoShops: Record<string, ShopConfig> = {
     mockCatalog: "herbal",
     origin: "https://example.com",
   },
+  // US showcase shops (PRD-012): en-US, USD, English paths and the English mock catalogues.
+  // STOREFRONT_PRESET=circuit-spec-us pnpm storefront:dev
+  "circuit-spec-us": {
+    name: "Voltaic Supply",
+    tagline: "Audio and remote-work gear for people who read spec sheets. A fictional demo store.",
+    announcement: "Ships within 24 hours · Free shipping over $50",
+    contactEmail: "hello@example.com",
+    contactPhone: "+1 555 010 0000",
+    locale: "en-US",
+    currency: "USD",
+    preset: "circuit-spec",
+    mockCatalog: "electronics",
+    origin: "https://example.com",
+  },
+  "lumen-editorial-us": {
+    name: "Maison Aurel",
+    tagline: "Fine jewelry and watches. A fictional demo store.",
+    announcement: "Free engraving · Free insured shipping",
+    contactEmail: "hello@example.com",
+    contactPhone: "+1 555 010 0000",
+    locale: "en-US",
+    currency: "USD",
+    preset: "lumen-editorial",
+    mockCatalog: "jewellery",
+    origin: "https://example.com",
+  },
+  "harvest-fresh-us": {
+    name: "Greenfold Market",
+    tagline: "Local produce and pantry, delivered in 2-hour windows. A fictional demo store.",
+    announcement: "Order by 8 p.m. for delivery tomorrow · Free delivery over $75",
+    contactEmail: "hello@example.com",
+    contactPhone: "+1 555 010 0000",
+    locale: "en-US",
+    currency: "USD",
+    preset: "harvest-fresh",
+    mockCatalog: "grocery",
+    origin: "https://example.com",
+  },
 };
 
 // Replaced at build time by Vite `define` (vite.config.ts) - a constant in both server and client bundles.

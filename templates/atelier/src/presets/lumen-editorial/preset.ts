@@ -1,6 +1,11 @@
 import type { PresetDefinition } from "../types.js";
+import { urlsFor } from "../../routing/paths.js";
 import type { HomeSectionConfig } from "../../sections/types.js";
 import home from "./home.json" with { type: "json" };
+import homeEn from "./home.en.json" with { type: "json" };
+
+const pl = urlsFor("pl-PL");
+const en = urlsFor("en-US");
 
 export const lumenEditorial: PresetDefinition = {
   id: "lumen-editorial",
@@ -13,8 +18,8 @@ export const lumenEditorial: PresetDefinition = {
   listingCardVariant: "classic",
   home: home as HomeSectionConfig[],
   headerLinks: [
-    { label: "Pierścionki zaręczynowe", href: "/kategoria/pierscionki" },
-    { label: "Grawer", href: "/strona/o-nas" },
+    { label: "Pierścionki zaręczynowe", href: pl.category("pierscionki") },
+    { label: "Grawer", href: pl.page(pl.pages.about) },
   ],
   productUsps: [
     { icon: "shield", text: "Certyfikat próby i 24 miesiące gwarancji" },
@@ -26,6 +31,29 @@ export const lumenEditorial: PresetDefinition = {
     "product.shippingBody": "Wysyłamy ubezpieczonym kurierem w pudełku prezentowym. Biżuteria z grawerem jest wykonywana na zamówienie i nie podlega zwrotowi.",
     "product.leadTime": "Wykonujemy na zamówienie: wysyłka za {days} dni roboczych",
     "newsletter.body": "Nowe kolekcje, porady o pielęgnacji i zaproszenia do pracowni.",
+    // same source (complementary), jewelry wording (ADR-011: label still follows the source)
+    "recommendations.complementary": "Dopełnij komplet",
+  },
+  localized: {
+    en: {
+      home: homeEn as HomeSectionConfig[],
+      messages: {
+        "product.specs": "Piece details",
+        "product.shippingBody": "We ship fully insured, in a gift box. Engraved pieces are made to order and can't be returned.",
+        "product.leadTime": "Made to order: ships in {days} business days",
+        "newsletter.body": "New collections, jewelry care tips and invitations to our studio.",
+        "recommendations.complementary": "Complete the set",
+      },
+      productUsps: [
+        { icon: "shield", text: "Hallmarked, with a 24-month warranty" },
+        { icon: "truck", text: "Insured shipping in a gift box" },
+        { icon: "return", text: "30-day returns (non-engraved pieces)" },
+      ],
+      headerLinks: [
+        { label: "Engagement rings", href: en.category("rings") },
+        { label: "Engraving", href: en.page(en.pages.about) },
+      ],
+    },
   },
   referenceDemos: ["woodmart:jewellery", "wokiee:jewelry", "wokiee:watches"],
 };

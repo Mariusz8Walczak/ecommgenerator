@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../manifest.schema.json
+# SHOWCASE — publiczny sklep pokazowy (PRD-012). Marka fikcyjna, dane syntetyczne.
+schemaVersion: 1
+
+project:
+  slug: voltaic-supply
+  name: Voltaic Supply
+  client: { legalName: Voltaic Supply (demo), nip: unknown, address: unknown }
+  owner: unknown
+  budgetTier: m
+  goal: Showcase store for audio and remote-work accessories, US and EU markets side by side with market-aware compliance.
+
+catalog:
+  niche: consumer-electronics
+  productTypes: [physical]
+  categories:
+    - name: Audio
+      children: [{ name: Headphones }, { name: Speakers }]
+    - name: Power
+      children: [{ name: Chargers }, { name: Cables }]
+    - name: Desk
+      children: [{ name: Monitors }, { name: Webcams }, { name: Hubs }]
+  skuCount: "<50"
+  variants: { enabled: true, attributes: [color] }
+  attributes: [anc, battery-life, charger-wattage, connectors]
+  pricing: { display: net, vatRates: [], perCustomer: false, b2bPriceLists: false }
+  productData: { source: csv, sampleFile: unknown }
+
+market:
+  segments: [b2c]
+  countries: [US, DE]
+  languages: [en]
+  currencies: [USD, EUR]
+
+features: [payment.shopify-payments, tax.shopify-tax, legal.omnibus, catalog.filters]
+
+brand:
+  logo: unknown
+  colors: { primary: "#0F172A", accent: "#22D3EE" }
+  tone: [precise, technical, honest]
+  tagline: Specs first. Gear that earns its place on your desk.
+  announcement: "Demo store — synthetic data, no real orders"
+
+template:
+  choice: atelier
+  preset: circuit-spec
+  pages: [home, category, product, cart, checkout, about, faq]
+
+legal:
+  terms: draft-for-lawyer
+  privacyPolicy: draft-for-lawyer
+  returns: draft-for-lawyer
+  omnibus: true
+  consentMode: true
+
+integrations:
+  analytics: { ga4: unknown, gtm: unknown }
+  email: unknown
+
+infra:
+  domain: unknown
+  environments: [production, local]
+
+platform:
+  choice: shopify
+  constraints: [saas-preferred]

@@ -1,0 +1,121 @@
+# Kanoniczny manifest sklepu — źródło prawdy dla ecommgenerator v0.6.0. Edytuj, potem: ecomm generate … --force
+schemaVersion: 1
+project:
+  slug: voltaic-supply
+  name: Voltaic Supply
+  client:
+    legalName: Voltaic Supply (demo)
+    nip: unknown
+    address: unknown
+  owner: unknown
+  budgetTier: m
+  goal: Showcase store for audio and remote-work accessories, US and EU markets side by side with market-aware compliance.
+catalog:
+  niche: consumer-electronics
+  productTypes:
+    - physical
+  categories:
+    - name: Audio
+      children:
+        - name: Headphones
+        - name: Speakers
+    - name: Power
+      children:
+        - name: Chargers
+        - name: Cables
+    - name: Desk
+      children:
+        - name: Monitors
+        - name: Webcams
+        - name: Hubs
+  skuCount: <50
+  variants:
+    enabled: true
+    attributes:
+      - color
+  attributes:
+    - anc
+    - battery-life
+    - charger-wattage
+    - connectors
+  pricing:
+    display: net
+    vatRates: []
+    perCustomer: false
+    b2bPriceLists: false
+  productData:
+    source: csv
+    sampleFile: unknown
+market:
+  segments:
+    - b2c
+  countries:
+    - DE
+    - US
+  languages:
+    - en
+  currencies:
+    - EUR
+    - USD
+features:
+  - catalog.filters
+  - legal.omnibus
+  - payment.shopify-payments
+  - tax.shopify-tax
+brand:
+  logo: unknown
+  colors:
+    primary: "#0f172a"
+    accent: "#22d3ee"
+  tone:
+    - honest
+    - precise
+    - technical
+  tagline: Specs first. Gear that earns its place on your desk.
+  announcement: Demo store — synthetic data, no real orders
+template:
+  choice: atelier
+  preset: circuit-spec
+  decidedBy: user
+  pages:
+    - about
+    - cart
+    - category
+    - checkout
+    - faq
+    - home
+    - product
+legal:
+  terms: draft-for-lawyer
+  privacyPolicy: draft-for-lawyer
+  returns: draft-for-lawyer
+  omnibus: true
+  consentMode: true
+  accessibility: unknown
+integrations:
+  analytics:
+    ga4: unknown
+    gtm: unknown
+  email: unknown
+infra:
+  domain: unknown
+  environments:
+    - local
+    - production
+platform:
+  choice: shopify
+  constraints:
+    - saas-preferred
+  decidedBy: user
+delivery:
+  docsLanguage: pl
+  taskManager:
+    projectSlug: voltaic-supply
+  phases:
+    - discovery
+    - setup
+    - catalog
+    - checkout
+    - content
+    - qa
+    - launch

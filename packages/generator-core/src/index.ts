@@ -2,14 +2,15 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { dirname, join } from "node:path";
 import { parseYaml, type Manifest } from "@ecomm/manifest";
 import { RECOMMENDER_VERSION } from "@ecomm/recommender";
-import { GenerateError, resolveShop, type GenerateOptions, type ShopContext } from "./context.js";
+import { contrastFailuresFor, GenerateError, resolveShop, type GenerateOptions, type ShopContext } from "./context.js";
 import { normalizeContent, sha256, text } from "./fsutil.js";
 import { plan, render, type Owner, type PlanEntry, type RenderedFile } from "./plan.js";
 import { adapterFor, GENERATOR_VERSION, LOCK_FILE, MANIFEST_FILE } from "./version.js";
 
-export { GenerateError, resolveShop, plan, render, GENERATOR_VERSION, LOCK_FILE, MANIFEST_FILE, adapterFor };
+export { contrastFailuresFor, GenerateError, resolveShop, plan, render, GENERATOR_VERSION, LOCK_FILE, MANIFEST_FILE, adapterFor };
 export type { GenerateOptions, ShopContext, PlanEntry, RenderedFile, Owner };
 export { primaryMarket, contrastRatio, onColor } from "./storefront.js";
+export { CONTRAST_PAIRS, brandColorTokens, checkContrast, formatContrastFailures, parseTokenCss, type ContrastFailure, type ContrastPair, type Tokens } from "./contrast.js";
 
 export interface LockFile {
   lockVersion: 1;
@@ -20,6 +21,8 @@ export interface LockFile {
   adapter: { id: string; version: string };
   platform: string;
   template: { id: string; version: string; preset: string };
+  /** Compliance profiles (market) and product categories selected from the manifest (PRD-014, FR-014-02). */
+  compliance: { profiles: { id: string; countries: string[] }[]; categories: string[] };
   files: { path: string; sha256: string; owner: Owner }[];
 }
 
@@ -41,6 +44,7 @@ export function buildLock(ctx: ShopContext, files: RenderedFile[]): LockFile {
     adapter: adapterFor(ctx.platform.id),
     platform: ctx.platform.id,
     template: { id: ctx.template.id, version: ctx.template.version, preset: ctx.preset.id },
+    compliance: { profiles: ctx.compliance.profiles.map((p) => ({ id: p.id, countries: p.countries })), categories: ctx.compliance.categories.map((c) => c.id) },
     files: files.map((f) => ({ path: f.path, sha256: f.sha256, owner: f.owner })),
   };
 }

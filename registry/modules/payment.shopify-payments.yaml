@@ -1,0 +1,17 @@
+id: payment.shopify-payments
+category: payment
+label: Shopify Payments (karty, Apple Pay, Google Pay, Shop Pay)
+brief: "Płatności w checkoucie Shopify przez Shopify Payments; w sklepie deweloperskim w trybie testowym (Bogus Gateway / test mode)."
+storefront: "Storefront przekierowuje koszyk do checkoutu Shopify (checkoutUrl); metody płatności wybiera klient po stronie Shopify."
+configKeys: []
+implementations:
+  medusa: { support: none, note: "Tylko na Shopify." }
+  shopify: { support: native, note: "Włączenie i tryb testowy w panelu: Settings → Payments (ręcznie, brak API)." }
+  shopware: { support: none, note: "Tylko na Shopify." }
+  woocommerce: { support: none, note: "Tylko na Shopify." }
+requirements:
+  - { area: checkout, text: "Klient płaci kartą lub portfelem w checkoucie Shopify; w środowisku demo działa tryb testowy bez prawdziwych obciążeń." }
+checklist:
+  - "Shopify Payments: zamówienie testowe kartą testową kończy się statusem opłaconym; tryb testowy wyłączony dopiero przy starcie produkcyjnym."
+tasks:
+  - { key: enable, phase: checkout, priority: high, title: "Enable Shopify Payments (test mode on dev stores)", description: "Settings -> Payments in the Shopify admin; place a test order with a test card." }

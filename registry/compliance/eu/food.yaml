@@ -1,0 +1,18 @@
+# UE — żywność: obowiązkowe informacje przed zakupem na odległość (rozp. 1169/2011 art. 14) w ecomm.food_info.
+category: food
+rules:
+  - id: eu.food-info.mandatory
+    label: "Skład z wyróżnionymi alergenami, ilość netto, warunki przechowywania, podmiot odpowiedzialny"
+    legalRef: eu.food-info
+    scope: product
+    severity: block
+    component: FoodInformation
+    fields: [food_info.ingredients, food_info.allergens, food_info.netQuantity, food_info.storage, food_info.producer]
+    allowEmpty: [food_info.allergens]
+  - id: eu.food-info.nutrition
+    label: "Wartość odżywcza (tabela)"
+    legalRef: eu.food-info
+    scope: product
+    severity: warn
+    component: FoodInformation
+    fields: [food_info.nutrition]

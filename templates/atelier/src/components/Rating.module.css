@@ -2,7 +2,9 @@
 .stars {
   --star: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='m12 3.6 2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85L12 3.6Z'/></svg>");
   width: 80px; height: 16px;
-  background: linear-gradient(90deg, var(--color-accent) var(--fill), var(--color-border) var(--fill));
+  /* --color-rating (default: text colour) keeps >= 3:1 against the unfilled stars for any brand accent (WCAG 1.4.11). */
+  background: linear-gradient(90deg, var(--color-rating, var(--color-text)) var(--fill), var(--color-border) var(--fill));
+  forced-color-adjust: none;
   -webkit-mask: var(--star) repeat-x left / 16px 16px; mask: var(--star) repeat-x left / 16px 16px;
 }
 .count { white-space: nowrap; }

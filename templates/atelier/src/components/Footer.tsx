@@ -1,4 +1,5 @@
 import { overridable, useStorefront } from "../context/StorefrontContext.js";
+import { PrivacyChoicesLink } from "./Compliance.js";
 import ui from "./ui.module.css";
 import styles from "./Footer.module.css";
 
@@ -20,16 +21,18 @@ function FooterImpl() {
         <nav aria-label={t("footer.help")}>
           <h2 className={styles.colTitle}>{t("footer.help")}</h2>
           <ul>
-            <li><Link to={urls.page("dostawa-i-zwroty")}>Dostawa i zwroty</Link></li>
-            <li><Link to={urls.page("kontakt")}>Kontakt</Link></li>
+            <li><Link to={urls.page(urls.pages.shippingReturns)}>{t("footer.shippingReturns")}</Link></li>
+            <li><Link to={urls.page(urls.pages.contact)}>{t("footer.contact")}</Link></li>
+            <li><Link to={urls.page(urls.pages.accessibility)}>{t("footer.accessibility")}</Link></li>
           </ul>
         </nav>
         <nav aria-label={t("footer.company")}>
           <h2 className={styles.colTitle}>{t("footer.company")}</h2>
           <ul>
-            <li><Link to={urls.page("o-nas")}>O nas</Link></li>
-            <li><Link to={urls.page("regulamin")}>{t("footer.legal")}</Link></li>
-            <li><Link to={urls.page("polityka-prywatnosci")}>{t("footer.privacy")}</Link></li>
+            <li><Link to={urls.page(urls.pages.about)}>{t("footer.about")}</Link></li>
+            <li><Link to={urls.page(urls.pages.terms)}>{t("footer.legal")}</Link></li>
+            <li><Link to={urls.page(urls.pages.privacy)}>{t("footer.privacy")}</Link></li>
+            <PrivacyChoicesLink />
           </ul>
         </nav>
       </div>

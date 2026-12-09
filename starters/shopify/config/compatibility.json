@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "usb-c-charger-for-device-without-charger",
+      "when": { "chargerIncluded": false },
+      "candidates": { "collection": "chargers", "where": { "type": "charger", "connector": "usb-c" } },
+      "match": [
+        { "field": "maxW", "op": "gte", "deviceField": "minW" },
+        { "field": "usbPd", "op": "eq", "value": true, "if": { "usbPd": true } }
+      ],
+      "sort": { "field": "maxW", "order": "asc" }
+    }
+  ]
+}

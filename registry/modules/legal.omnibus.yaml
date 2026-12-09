@@ -6,7 +6,7 @@ storefront: "Komponent ceny pokazuje „Najniższa cena z 30 dni” przy produkt
 configKeys: []
 implementations:
   medusa: { support: custom, note: "Historia cen jako moduł Medusa." }
-  shopify: { support: app, package: "Aplikacja Omnibus z App Store" }
+  shopify: { support: native, package: "backend price-history (job)", note: "Historia cen w metafieldzie ecomm.price_history, lowest_price_30d (JSON per waluta) w Storefront API; job npm run price-history uruchamiany codziennie." }
   shopware: { support: plugin, package: "Omnibus price history" }
   woocommerce: { support: native, package: "mu-plugin ecomm-headless", note: "Historia cen i lowest_price_30d w Store API (extensions.ecomm) z naszego mu-pluginu." }
 requirements:

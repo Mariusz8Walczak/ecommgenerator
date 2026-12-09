@@ -237,3 +237,5 @@ export function applyRecommendation(m: Manifest, rec: Recommendation): Manifest 
   }
   return canonicalize(next);
 }
+
+export { selectCompliance, selectedProfiles, type ComplianceSelection } from "./compliance.js";

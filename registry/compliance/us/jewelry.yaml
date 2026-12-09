@@ -1,0 +1,18 @@
+# USA — biżuteria: ujawnienia FTC Jewelry Guides (16 CFR 23) w metapolu ecomm.compliance.jewelry.
+category: jewelry
+rules:
+  - id: us.ftc-jewelry.metal
+    label: "Metal i próba (np. 14K gold, 925 sterling silver)"
+    legalRef: us.ftc-jewelry
+    scope: product
+    severity: block
+    component: JewelryDisclosure
+    fields: [compliance.jewelry.metal, compliance.jewelry.fineness]
+  - id: us.ftc-jewelry.stones
+    label: "Kamienie: rodzaj, pochodzenie (natural / lab-grown / simulant) i obróbka (także „none”)"
+    legalRef: us.ftc-jewelry
+    scope: product
+    severity: block
+    component: JewelryDisclosure
+    fields: [compliance.jewelry.stones, "compliance.jewelry.stones[].type", "compliance.jewelry.stones[].origin", "compliance.jewelry.stones[].treatment"]
+    allowEmpty: [compliance.jewelry.stones]

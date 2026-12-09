@@ -1,0 +1,75 @@
+# UE — elektronika: dane produktu w metapolu ecomm.compliance (json, ProductCompliance w storefront-kit).
+category: electronics
+rules:
+  - id: eu.gpsr.manufacturer
+    label: "Producent: nazwa, adres pocztowy i elektroniczny"
+    legalRef: eu.gpsr
+    scope: product
+    severity: block
+    component: ManufacturerInfo
+    fields: [compliance.manufacturer.name, compliance.manufacturer.postalAddress, compliance.manufacturer.email]
+    since: "2024-12-13"
+  - id: eu.gpsr.responsible-person
+    label: "Osoba odpowiedzialna w UE, gdy producent spoza UE"
+    legalRef: eu.gpsr
+    scope: product
+    severity: block
+    component: ManufacturerInfo
+    fields: [compliance.euResponsiblePerson.name, compliance.euResponsiblePerson.postalAddress, compliance.euResponsiblePerson.email]
+    when: { field: compliance.manufacturer.country, op: notIn, value: [AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK] }
+    since: "2024-12-13"
+  - id: eu.gpsr.safety-warnings
+    label: "Ostrzeżenia i informacje o bezpieczeństwie w języku rynku"
+    legalRef: eu.gpsr
+    scope: product
+    severity: block
+    component: SafetyWarnings
+    fields: [compliance.safetyWarnings]
+    since: "2024-12-13"
+  - id: eu.ce.declaration
+    label: "Oznakowanie CE i deklaracja zgodności UE (link)"
+    legalRef: eu.ce
+    scope: product
+    severity: block
+    component: CeDeclaration
+    fields: [compliance.ceDeclarationUrl]
+  - id: eu.energy-label.label
+    label: "Etykieta energetyczna: klasa (strzałka przy cenie), etykieta i karta informacyjna"
+    legalRef: eu.energy-label
+    scope: product
+    severity: block
+    component: EnergyLabelEU
+    fields: [compliance.energyLabelEu.class, compliance.energyLabelEu.labelUrl, compliance.energyLabelEu.sheetUrl]
+    productTypes: [monitor, phone, tablet, tv]
+  - id: eu.energy-label.eprel
+    label: "Numer rejestracji EPREL"
+    legalRef: eu.energy-label
+    scope: product
+    severity: warn
+    component: EnergyLabelEU
+    fields: [compliance.energyLabelEu.eprelId]
+    productTypes: [monitor, phone, tablet, tv]
+  - id: eu.common-charger.pictogram
+    label: "Piktogram ładowarki (w zestawie / nie) i etykieta: zakres mocy, USB PD"
+    legalRef: eu.common-charger
+    scope: product
+    severity: warn
+    component: ChargerPictogram
+    fields: [compliance.charger.included, compliance.charger.minW, compliance.charger.maxW, compliance.charger.usbPd]
+    productTypes: [earbuds, headphones, keyboard, laptop, mouse, phone, speaker, tablet]
+    note: "Obowiązek prezentacji online do weryfikacji (PRD-014, Otwarte) — dlatego warn."
+  - id: eu.weee.take-back
+    label: "Informacja o bezpłatnym odbiorze zużytego sprzętu (1:1)"
+    legalRef: eu.weee
+    scope: product
+    severity: warn
+    component: WeeeNotice
+    fields: [compliance.weee]
+  - id: eu.battery.info
+    label: "Baterie: chemia, pojemność, wymienność, informacja o zbiórce"
+    legalRef: eu.battery
+    scope: product
+    severity: warn
+    component: BatteryInfo
+    fields: [compliance.battery.chemistry, compliance.battery.wh, compliance.battery.removable]
+    productTypes: [earbuds, headphones, laptop, phone, power-bank, speaker, tablet]

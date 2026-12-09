@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
@@ -13,6 +13,15 @@ import {
   type Registry,
   type Rule,
 } from "./schema.js";
+import {
+  checkCompliance,
+  complianceCategoriesSchema,
+  complianceProfileMetaSchema,
+  complianceRuleFileSchema,
+  parseLegalRefs,
+  type ComplianceProfile,
+  type ComplianceRegistry,
+} from "./compliance.js";
 
 /** Root of the factory repo (this file lives in packages/registry/src). */
 export const FACTORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -62,6 +71,7 @@ export function loadRegistry(dir: string = DEFAULT_REGISTRY_DIR): Registry {
     const rf = parseWith(ruleFileSchema, f, problems);
     if (rf) rules[rf.target].push(...rf.rules);
   }
+  const compliance = loadCompliance(join(dir, "compliance"), problems);
   if (problems.length || !meta || !niches) throw new RegistryError(problems);
   const reg: Registry = {
     registryVersion: meta.registryVersion,
@@ -71,14 +81,52 @@ export function loadRegistry(dir: string = DEFAULT_REGISTRY_DIR): Registry {
     templates: templates.filter((t) => t !== undefined).sort((a, b) => byCodeUnit(a.id, b.id)),
     modules: modules.filter((m) => m !== undefined).sort((a, b) => byCodeUnit(a.id, b.id)),
     rules,
+    compliance,
   };
-  const issues = checkRegistry(reg);
+  const issues = checkRegistry(reg, legalRefsFor(dir));
   if (issues.length) throw new RegistryError(issues);
   return reg;
 }
 
-/** FR-002-04: no orphan references, unique ids, fragments present, file name = id. */
-export function checkRegistry(reg: Registry): string[] {
+/**
+ * registry/compliance/categories.yaml + one directory per profile: profile.yaml (market meta) and rule files
+ * (`category` + `rules`). Sorted iteration; rules ordered by category order, then id (FR-014-01).
+ */
+function loadCompliance(dir: string, problems: string[]): ComplianceRegistry {
+  if (!existsSync(dir)) return { categories: [], profiles: [] };
+  const cats = parseWith(complianceCategoriesSchema, join(dir, "categories.yaml"), problems);
+  const categories = cats?.categories ?? [];
+  const order = (c: string) => {
+    const i = categories.findIndex((x) => x.id === c);
+    return i < 0 ? categories.length : i;
+  };
+  const profiles: ComplianceProfile[] = [];
+  const subdirs = readdirSync(dir)
+    .filter((d) => statSync(join(dir, d)).isDirectory())
+    .sort(byCodeUnit);
+  for (const sub of subdirs) {
+    const meta = parseWith(complianceProfileMetaSchema, join(dir, sub, "profile.yaml"), problems);
+    if (!meta) continue;
+    if (meta.id !== sub) problems.push(`compliance/${sub}/profile.yaml: id "${meta.id}" musi być równe nazwie katalogu`);
+    const rules: ComplianceProfile["rules"] = [];
+    for (const f of yamlFiles(join(dir, sub)).filter((f) => !f.endsWith("profile.yaml"))) {
+      const rf = parseWith(complianceRuleFileSchema, f, problems);
+      if (rf) rules.push(...rf.rules.map((r) => ({ ...r, category: rf.category })));
+    }
+    rules.sort((a, b) => order(a.category) - order(b.category) || byCodeUnit(a.id, b.id));
+    profiles.push({ ...meta, countries: [...meta.countries].sort(byCodeUnit), rules });
+  }
+  return { categories, profiles };
+}
+
+/** Legal reference ids from docs/reference/compliance-us-eu.md next to the registry; undefined when absent. */
+export function legalRefsFor(registryDir: string): Set<string> | undefined {
+  const doc = join(registryDir, "..", "docs", "reference", "compliance-us-eu.md");
+  return existsSync(doc) ? parseLegalRefs(readFileSync(doc, "utf8")) : undefined;
+}
+
+/** FR-002-04: no orphan references, unique ids, fragments present, file name = id. FR-014-01: compliance profiles. */
+export function checkRegistry(reg: Registry, legalRefs?: Set<string>): string[] {
   const problems: string[] = [];
   const dup = (kind: string, ids: string[]) => {
     const seen = new Set<string>();
@@ -114,5 +162,6 @@ export function checkRegistry(reg: Registry): string[] {
   };
   checkTargets("platform", reg.rules.platform, platformIds);
   checkTargets("preset", reg.rules.preset, presetIds);
+  problems.push(...checkCompliance(reg.compliance, nicheIds, legalRefs));
   return problems;
 }

@@ -7,10 +7,14 @@ import * as electronics from "./fixtures-electronics.js";
 import * as grocery from "./fixtures-grocery.js";
 import * as soda from "./fixtures-soda.js";
 import * as herbal from "./fixtures-herbal.js";
+import * as electronicsEn from "./fixtures-electronics-en.js";
+import * as jewelleryEn from "./fixtures-jewellery-en.js";
+import * as groceryEn from "./fixtures-grocery-en.js";
+import type { PaymentMethod } from "../types.js";
 
 export { MockCommerceClient, toSummary, type MockCatalog } from "./mock-client.js";
 export { placeholderImage, type PlaceholderShape } from "./placeholder.js";
-export { buildFixtureProduct, slugify, type FixtureSpec } from "./fixture-builder.js";
+export { EN_VIEW_LABEL, buildFixtureProduct, slugify, type FixtureSpec, type ViewLabel } from "./fixture-builder.js";
 
 const PLN = "PLN";
 
@@ -129,8 +133,80 @@ export const mockCatalogs = {
 } as const;
 export type MockCatalogId = keyof typeof mockCatalogs;
 
-export function createMockClient(id: MockCatalogId): MockCommerceClient {
-  return new MockCommerceClient(mockCatalogs[id]);
+// ---- English (US) catalogues: the showcase shops (PRD-012, en-US, USD) ----
+
+const USD = "USD";
+const EN_CATALOG = {
+  language: "en",
+  availabilityFacet: { code: "availability", label: "Availability", value: "in-stock", valueLabel: "In stock" },
+  paymentMethods: [
+    { id: "card", label: "Credit or debit card", kind: "redirect" },
+    { id: "paypal", label: "PayPal", kind: "redirect" },
+  ] satisfies PaymentMethod[],
+} as const;
+
+export const electronicsCatalogEn: MockCatalog = {
+  ...EN_CATALOG,
+  currency: USD,
+  categories: electronicsEn.categories,
+  products: electronicsEn.products,
+  pages: electronicsEn.pages,
+  posts: electronicsEn.posts,
+  freeShippingFrom: 5000,
+  shippingMethods: [
+    { id: "ground", label: "Standard (UPS Ground)", price: { amount: 699, currency: USD }, requiresPickupPoint: false, etaDays: [3, 5] },
+    { id: "express", label: "Express (2-day)", price: { amount: 1999, currency: USD }, requiresPickupPoint: false, etaDays: [2, 2] },
+  ],
+  alwaysPaidShipping: ["express"],
+};
+
+export const jewelleryCatalogEn: MockCatalog = {
+  ...EN_CATALOG,
+  currency: USD,
+  categories: jewelleryEn.categories,
+  products: jewelleryEn.products,
+  pages: jewelleryEn.pages,
+  posts: jewelleryEn.posts,
+  shippingMethods: [
+    { id: "insured", label: "Insured shipping, signature required", price: { amount: 0, currency: USD }, requiresPickupPoint: false, etaDays: [2, 4] },
+    { id: "overnight", label: "Insured overnight", price: { amount: 3500, currency: USD }, requiresPickupPoint: false, etaDays: [1, 1] },
+  ],
+  alwaysPaidShipping: ["overnight"],
+};
+
+/** Local delivery in 2-hour windows + pickup at the market, no carriers. */
+export const groceryCatalogEn: MockCatalog = {
+  ...EN_CATALOG,
+  currency: USD,
+  categories: groceryEn.categories,
+  products: groceryEn.products,
+  pages: groceryEn.pages,
+  posts: groceryEn.posts,
+  freeShippingFrom: 7500,
+  shippingMethods: [
+    { id: "local-delivery", label: "Local delivery, 2-hour window", price: { amount: 599, currency: USD }, requiresPickupPoint: false, etaDays: [1, 1] },
+    { id: "pickup", label: "Pickup at the market", price: { amount: 0, currency: USD }, requiresPickupPoint: false },
+  ],
+};
+
+/**
+ * Catalogues in other languages, by catalogue id and language subtag. A shop whose locale has an entry here gets it
+ * from createMockClient(id, locale); every other locale gets the Polish catalogue (mockCatalogs).
+ */
+export const localizedMockCatalogs: Partial<Record<MockCatalogId, Partial<Record<string, MockCatalog>>>> = {
+  electronics: { en: electronicsCatalogEn },
+  grocery: { en: groceryCatalogEn },
+  jewellery: { en: jewelleryCatalogEn },
+};
+
+/** The catalogue for a shop: its locale's language version when one exists ("en-US" -> en), else the Polish one. */
+export function mockCatalogFor(id: MockCatalogId, locale?: string): MockCatalog {
+  const lang = locale === undefined ? "pl" : (locale.split("-")[0] ?? "").toLowerCase();
+  return localizedMockCatalogs[id]?.[lang] ?? mockCatalogs[id];
+}
+
+export function createMockClient(id: MockCatalogId, locale?: string): MockCommerceClient {
+  return new MockCommerceClient(mockCatalogFor(id, locale));
 }
 
 export function createFurnitureMockClient(): MockCommerceClient {

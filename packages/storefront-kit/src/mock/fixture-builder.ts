@@ -1,4 +1,4 @@
-import type { FoodInfo, Product, ProductBadge, ProductOption, Variant } from "../types.js";
+import type { FoodInfo, Product, ProductBadge, ProductCompliance, ProductOption, Variant } from "../types.js";
 import { placeholderImage, type PlaceholderShape } from "./placeholder.js";
 
 /** Compact, deterministic product spec for mock catalogues. Prices in whole PLN (or other major unit). */
@@ -30,6 +30,8 @@ export interface FixtureSpec {
   measure?: { size: number; unit: string };
   leadTimeDays?: number;
   foodInfo?: FoodInfo;
+  /** Market-specific legal data (PRD-014), as the Shopify metafield ecomm.compliance would hold it. */
+  compliance?: ProductCompliance;
   /** Returnable container deposit in major units, per variant (function) or flat. */
   deposit?: number | ((opts: Record<string, string>) => number);
 }
@@ -51,7 +53,12 @@ function cartesian(options: ProductOption[]): Record<string, string>[] {
   );
 }
 
-export function buildFixtureProduct(s: FixtureSpec, currency: string): Product {
+/** Alt text of gallery image n (0-based, n >= 1). Default Polish ("— ujęcie 2"). */
+export type ViewLabel = (name: string, n: number) => string;
+const PL_VIEW: ViewLabel = (name, n) => `${name} — ujęcie ${n + 1}`;
+export const EN_VIEW_LABEL: ViewLabel = (name, n) => `${name} — view ${n + 1}`;
+
+export function buildFixtureProduct(s: FixtureSpec, currency: string, viewLabel: ViewLabel = PL_VIEW): Product {
   const options = s.options ?? [];
   const combos = cartesian(options);
   const variants: Variant[] = combos.map((opts, i) => {
@@ -74,7 +81,7 @@ export function buildFixtureProduct(s: FixtureSpec, currency: string): Product {
   });
   const shapes = [s.shape, ...(s.extraShapes ?? ["scene", s.shape])];
   const images = shapes.map((shape, n) =>
-    placeholderImage(n === 0 ? s.name : `${s.name} — ujęcie ${n + 1}`, (s.hue + n * 12) % 360, shape, 800, 1000, s.vivid ?? false),
+    placeholderImage(n === 0 ? s.name : viewLabel(s.name, n), (s.hue + n * 12) % 360, shape, 800, 1000, s.vivid ?? false),
   );
   const p: Product = {
     id: s.id,
@@ -93,6 +100,7 @@ export function buildFixtureProduct(s: FixtureSpec, currency: string): Product {
   if (s.rating) p.rating = { average: s.rating[0], count: s.rating[1] };
   if (s.attributes) p.attributes = s.attributes.map(([code, label, value, valueLabel]) => ({ code, label, value, valueLabel }));
   if (s.foodInfo) p.foodInfo = s.foodInfo;
+  if (s.compliance) p.compliance = s.compliance;
   return p;
 }
 

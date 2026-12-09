@@ -3,7 +3,7 @@
     "path": ".env.example",
     "owner": "generated",
     "source": "gen:env-example",
-    "sha256": "e32589597ec9a201bfdecfac642c553204bb4dbfa37d34e1cc4bff7823389891"
+    "sha256": "858cfbda314308b96e4c5db2b478479256374de5aaf325bb6908107424e09790"
   },
   {
     "path": ".gitattributes",
@@ -12,10 +12,22 @@
     "sha256": "cf418e3fac386cce47a7bd859783edf0473cb7ba11addb01f1e9761c22126048"
   },
   {
+    "path": ".github/workflows/ci.yml",
+    "owner": "generated",
+    "source": "gen:ci-workflow",
+    "sha256": "e82a826161358151834b1e1c1747cd743eee08fb490766717d9f5f5ba98d49a6"
+  },
+  {
     "path": ".gitignore",
     "owner": "generated",
     "source": "gen:gitignore",
-    "sha256": "a3469271af24712b37791268beabcc9039e4bb0acfb203d6fca5a1fbf601134b"
+    "sha256": "ad512fef2b67761078287e4e736b089d1c66963aa683794983931e64e0ee1ae6"
+  },
+  {
+    "path": ".gitleaks.toml",
+    "owner": "generated",
+    "source": "gen:gitleaks",
+    "sha256": "126bd9806a7a6e52d7c995066d32a63244b249730529dd282728541a848a99bc"
   },
   {
     "path": ".nvmrc",
@@ -24,16 +36,22 @@
     "sha256": "(vendored)"
   },
   {
+    "path": ".pre-commit-config.yaml",
+    "owner": "generated",
+    "source": "gen:pre-commit",
+    "sha256": "ab175323f071a2d326b12c3eadb0d13daa981c52211237f3c2877b152302b8e2"
+  },
+  {
     "path": "CLAUDE.md",
     "owner": "generated",
     "source": "docs-gen:shop-claude",
-    "sha256": "68636119fc3a36ccc37cea1edb12ccaff01cdeb1b1c542354394c706517eb74b"
+    "sha256": "587171b348cbb1c79fa216dfc1d04a378bb6b9c05f12f6c64026fa6944dd229c"
   },
   {
     "path": "README.md",
     "owner": "generated",
     "source": "docs-gen:shop-readme",
-    "sha256": "2ae11f31bf9e414c6ca855c93846c56d80e606b3211d40d22e0d739173c7f132"
+    "sha256": "5c09e9846f37b1aebb31b8608804ad5f46597ec257d0eab63578f7732f7dcffb"
   },
   {
     "path": "backend/.env.example",
@@ -159,37 +177,43 @@
     "path": "docs/00-brief.md",
     "owner": "generated",
     "source": "docs-gen:brief",
-    "sha256": "e6eba4840c181bbfe593d26117732c5258240eb675f7004f3a8b3fb9747ae277"
+    "sha256": "a4605db7c9112a6d5159ce71a91e1c67d913d3359321efd1b9083198a851d1ca"
   },
   {
     "path": "docs/01-prd.md",
     "owner": "generated",
     "source": "docs-gen:prd",
-    "sha256": "d442f3d04b7b4eb72060ffb0c058baa38bbf099d8b2ab37648a7e46bb23d93e0"
+    "sha256": "5523a54959e7ea7aaacac244b4e5d1300a5fc20317a88b2e1f88fef08ec1e5b0"
   },
   {
     "path": "docs/02-architecture.md",
     "owner": "generated",
     "source": "docs-gen:architecture",
-    "sha256": "64f3638f59b59dc693fafc1765cbb5b51669bdeb001dfc13077f7edc75a1d32b"
+    "sha256": "671545d6bf911ac966e1c2a6af275fdba0afb2ff5744d23a54932fd536404993"
   },
   {
     "path": "docs/03-data-migration.md",
     "owner": "generated",
     "source": "docs-gen:data-migration",
-    "sha256": "3f4e1e60263d36fccb2b2817c8e0ca99e4470cec09350fe0ec68b8b035b99718"
+    "sha256": "c12fba06f69863ac224ea534a2cc2e3af6300100da0424f662e5e3ac714e6b4a"
   },
   {
     "path": "docs/04-content-plan.md",
     "owner": "generated",
     "source": "docs-gen:content-plan",
-    "sha256": "481b0462266bfbc371429de1b945b85e0923ae6f2afbd92c39ca5bd66a98ffac"
+    "sha256": "beea99bbf427b948b84131ddd7a6ba6a54141dce990f0616466b78e1863c38bd"
   },
   {
     "path": "docs/05-launch-checklist.md",
     "owner": "generated",
     "source": "docs-gen:launch-checklist",
-    "sha256": "7d702aca65096c4023213300892db09fde238c82985dfef87a0c895fb74e6f08"
+    "sha256": "8a79f213453c7af2fc7522b24eec9cd9a4d9fb456021a44eea821b987ed3207b"
+  },
+  {
+    "path": "docs/compliance/matrix.md",
+    "owner": "generated",
+    "source": "docs-gen:compliance-matrix",
+    "sha256": "245b6b3e9ea5151b4e103034dc8eedb2ec941629b506b509a51c5fb2b94ac572"
   },
   {
     "path": "docs/notes/README.md",
@@ -201,13 +225,13 @@
     "path": "ecomm.manifest.yaml",
     "owner": "generated",
     "source": "gen:manifest",
-    "sha256": "17c4b8683cf31d23122c6fa9206b08f6ccd6a27ecf20ed5f02cc6002a431a686"
+    "sha256": "1dd5bcbc2846ef4d649df4f81dd79f0a204e5a7ca3c65b773499f1835a58ea08"
   },
   {
     "path": "package.json",
     "owner": "generated",
     "source": "gen:root-package-json",
-    "sha256": "5f72e88aa9356bf7a3984479b41ba894d802149ed2583e539cd0644a1090f28d"
+    "sha256": "5ca22255159133a5a29b1759337ae3454e05b8805ba86d5c795a06debe3953cf"
   },
   {
     "path": "packages/commerce-clients/woocommerce/README.md",
@@ -276,6 +300,12 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "packages/storefront-kit/src/mock/fixtures-electronics-en.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "packages/storefront-kit/src/mock/fixtures-electronics.ts",
     "owner": "generated",
     "source": "copy",
@@ -294,6 +324,12 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "packages/storefront-kit/src/mock/fixtures-grocery-en.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "packages/storefront-kit/src/mock/fixtures-grocery.ts",
     "owner": "generated",
     "source": "copy",
@@ -301,6 +337,12 @@
   },
   {
     "path": "packages/storefront-kit/src/mock/fixtures-herbal.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/storefront-kit/src/mock/fixtures-jewellery-en.ts",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -354,6 +396,12 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "packages/storefront-kit/src/recommendations.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "packages/storefront-kit/src/types.ts",
     "owner": "generated",
     "source": "copy",
@@ -396,6 +444,12 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "packages/template-atelier/src/components/CartAnnouncer.tsx",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "packages/template-atelier/src/components/CartDrawer.module.css",
     "owner": "generated",
     "source": "copy",
@@ -403,6 +457,18 @@
   },
   {
     "path": "packages/template-atelier/src/components/CartDrawer.tsx",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/components/Compliance.module.css",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/components/Compliance.tsx",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -522,7 +588,31 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "packages/template-atelier/src/components/Recommendations.module.css",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/components/Recommendations.tsx",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/components/compliance-messages.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "packages/template-atelier/src/components/ui.module.css",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/components/useDialog.ts",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -535,6 +625,12 @@
   },
   {
     "path": "packages/template-atelier/src/css.d.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/i18n/en.ts",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -558,6 +654,12 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "packages/template-atelier/src/pages/AccessibilityPage.tsx",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "packages/template-atelier/src/pages/Pages.module.css",
     "owner": "generated",
     "source": "copy",
@@ -565,6 +667,12 @@
   },
   {
     "path": "packages/template-atelier/src/pages/Pages.tsx",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/presets/circuit-spec/home.en.json",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -583,6 +691,12 @@
   },
   {
     "path": "packages/template-atelier/src/presets/circuit-spec/tokens.css",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/presets/harvest-fresh/home.en.json",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -625,6 +739,12 @@
   },
   {
     "path": "packages/template-atelier/src/presets/index.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "packages/template-atelier/src/presets/lumen-editorial/home.en.json",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -726,6 +846,12 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "packages/template-atelier/src/routing/paths.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "packages/template-atelier/src/sections/Sections.module.css",
     "owner": "generated",
     "source": "copy",
@@ -771,16 +897,34 @@
     "path": "pnpm-workspace.yaml",
     "owner": "generated",
     "source": "gen:pnpm-workspace",
-    "sha256": "dcfed7a60ad6c3eb0b0cecc7cedc93a55f94404e422e8ece6c7db30cc8427bbb"
+    "sha256": "7205d153223f41fcd612e22e5843fddd48d5cf151f89c19f08cfdb72f97a6ffa"
+  },
+  {
+    "path": "scripts/verify-lock.mjs",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
   },
   {
     "path": "storefront/app/brand-tokens.css",
     "owner": "generated",
     "source": "gen:brand-tokens",
-    "sha256": "13c977ae892acbbbacdc0616f4c70b9ad4791ccf3b205ea2083b6379df51ac96"
+    "sha256": "e8917800cc3d74aabb4e6beb99d31661b97792317499eb8d3a7af17cc5b59ae3"
   },
   {
     "path": "storefront/app/lib/commerce.server.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "storefront/app/lib/compliance.config.ts",
+    "owner": "generated",
+    "source": "gen:compliance-config",
+    "sha256": "2871ce464eaee77d6d074f65977ed70bea8c1d22eadc4e6fdced84b688c2bc51"
+  },
+  {
+    "path": "storefront/app/lib/i18n.ts",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -792,16 +936,28 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "storefront/app/lib/paths.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "storefront/app/lib/preset-styles.ts",
     "owner": "generated",
     "source": "gen:preset-styles",
-    "sha256": "954615bce8668395c3847fc4acc37f277832efa0db355790b44cc2770d44ee34"
+    "sha256": "86d87b1758e9096c5cc705c620d91b904b8d7b463614d94d9cd05119abe455fe"
+  },
+  {
+    "path": "storefront/app/lib/recommendations.server.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
   },
   {
     "path": "storefront/app/lib/shop.config.ts",
     "owner": "generated",
     "source": "gen:shop-config",
-    "sha256": "efe78346df9d588678e69d456c2cc23215dffc0562f1c567067ef36770b72a76"
+    "sha256": "bb1086c63ddd97c5309e79219afd95d8efdb18b4138c7c8c2f791511eab2df7a"
   },
   {
     "path": "storefront/app/overrides/components.ts",
@@ -870,6 +1026,12 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "storefront/app/routes/post.tsx",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "storefront/app/routes/product.tsx",
     "owner": "generated",
     "source": "copy",
@@ -885,7 +1047,13 @@
     "path": "storefront/package.json",
     "owner": "generated",
     "source": "gen:storefront-package-json",
-    "sha256": "63a1256f35bf18b444397cc7f95e3d7096785f5d4d55eb6d6c86f7855e60c7b7"
+    "sha256": "8d18d7ef3d1561fcec28ed4ea6e601def2439e77c09499ad214d5f661918fa6f"
+  },
+  {
+    "path": "storefront/playwright.config.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
   },
   {
     "path": "storefront/react-router.config.ts",
@@ -894,16 +1062,40 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "storefront/tests/e2e/a11y.spec.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "storefront/tests/e2e/helpers.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "storefront/tests/e2e/keyboard.spec.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "storefront/tests/e2e/layout.spec.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "storefront/tsconfig.json",
     "owner": "generated",
     "source": "gen:storefront-tsconfig",
-    "sha256": "0615a9c381cddc4c876088cc1831e1081765c243bde46ba89397c4ed9b77b59f"
+    "sha256": "6851c8c8ad3f2a5b58d16bc8d2022ede94a8baf4947b421f4626c407dbec4aa1"
   },
   {
     "path": "storefront/vite.config.ts",
     "owner": "generated",
     "source": "gen:vite-config",
-    "sha256": "c585f11790e956e1447443069bb6a62f0eaf74b5f92a60fe3fcb770693c212bd"
+    "sha256": "3c7ece92c9ec9c98f654223ad297a3293e1a4f8d3798f3654fcb13d630e37d69"
   },
   {
     "path": "taskplan.json",

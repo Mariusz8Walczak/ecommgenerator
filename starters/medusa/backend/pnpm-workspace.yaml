@@ -1,0 +1,4 @@
+# Standalone pnpm root: the backend has its own lockfile and is not part of the storefront workspace
+# (nor of the factory workspace when it sits in starters/medusa/backend).
+packages:
+  - "."

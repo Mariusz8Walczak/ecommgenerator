@@ -1,0 +1,15 @@
+# Kategorie zgodności (PRD-014, ADR-010). Sklep należy do kategorii, gdy jego `catalog.niche` (id po rozwiązaniu
+# aliasu) jest na liście `niches`. Kategoria `all` obowiązuje zawsze. Kolejność = kolejność reguł w profilach i w macierzy.
+categories:
+  - id: all
+    label: "Wszystkie sklepy"
+    niches: []
+  - id: electronics
+    label: "Elektronika"
+    niches: [audio, computers, consumer-electronics, electronics, home-appliances, lighting, phones]
+  - id: jewelry
+    label: "Biżuteria"
+    niches: [engagement-rings, jewellery, silversmith, watches]
+  - id: food
+    label: "Żywność"
+    niches: [bakery, cold-pressed-juice, craft-soda, delicatessen, farm-shop, fresh-produce, grocery, herbal-tea, juice, lemonade, mocktails, non-alcoholic-beverages, orchard-direct, organic-food, smoothie-bar, syrups, tea-shop]

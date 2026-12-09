@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Facet, ProductPage, SortKey } from "@ecomm/storefront-kit";
 import { useStorefront } from "../context/StorefrontContext.js";
 import { Icon } from "./Icon.js";
+import { useDialog } from "./useDialog.js";
 import ui from "./ui.module.css";
 import styles from "./Listing.module.css";
 
@@ -39,7 +40,7 @@ function FacetList({ facets, state, hrefFor }: { facets: Facet[]; state: Listing
                   <Link
                     to={hrefFor({ filters: toggleFilter(state.filters, f.code, v.value), page: 1 })}
                     className={`${styles.facetValue} ${active ? styles.active : ""}`}
-                    aria-current={active ? "page" : undefined}
+                    aria-current={active ? "true" : undefined}
                   >
                     <span className={styles.check} aria-hidden="true" style={v.swatch ? { background: v.swatch } : undefined} />
                     <span>{v.label}</span>
@@ -60,19 +61,23 @@ const SORTS: SortKey[] = ["featured", "price-asc", "price-desc", "newest", "name
 export function ListingToolbar({ facets, state, hrefFor, total }: { facets: Facet[]; state: ListingState; hrefFor: HrefFor; total: number }) {
   const { t, Link } = useStorefront();
   const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  // Mobile filter drawer = modal dialog (FR-015-07): focus inside, Tab trapped, Esc closes, focus back on "Filters".
+  const dialogRef = useDialog<HTMLDivElement>(open, () => setOpen(false), closeRef);
   const activeCount = Object.values(state.filters).reduce((n, v) => n + v.length, 0);
   return (
     <div className={styles.toolbar}>
       <button type="button" className={`${ui.buttonGhost} ${styles.filterButton}`} onClick={() => setOpen(true)}>
         <Icon name="filter" size={18} /> {t("listing.filters")} {activeCount ? `(${activeCount})` : ""}
       </button>
-      <p className={styles.results} aria-live="polite">{t("listing.results", { count: total })}</p>
+      {/* FR-015-07: the result count is announced politely after every filter/sort change; focus stays on the control. */}
+      <p className={styles.results} role="status" aria-live="polite" aria-atomic="true">{t("listing.results", { count: total })}</p>
       <details className={styles.sort}>
         <summary>{t("listing.sort")}: {t(`listing.sort.${state.sort}`)}</summary>
         <ul>
           {SORTS.map((s) => (
             <li key={s}>
-              <Link to={hrefFor({ sort: s, page: 1 })} aria-current={s === state.sort ? "page" : undefined}>{t(`listing.sort.${s}`)}</Link>
+              <Link to={hrefFor({ sort: s, page: 1 })} aria-current={s === state.sort ? "true" : undefined}>{t(`listing.sort.${s}`)}</Link>
             </li>
           ))}
         </ul>
@@ -80,10 +85,10 @@ export function ListingToolbar({ facets, state, hrefFor, total }: { facets: Face
       {open ? (
         <div className={styles.drawerRoot}>
           <div className={styles.overlay} onClick={() => setOpen(false)} />
-          <div className={styles.drawer} role="dialog" aria-modal="true" aria-label={t("listing.filters")}>
+          <div ref={dialogRef} className={styles.drawer} role="dialog" aria-modal="true" aria-label={t("listing.filters")}>
             <div className={styles.drawerHead}>
               <h2>{t("listing.filters")}</h2>
-              <button type="button" className={ui.iconButton} onClick={() => setOpen(false)} aria-label={t("header.close")}><Icon name="close" /></button>
+              <button ref={closeRef} type="button" className={ui.iconButton} onClick={() => setOpen(false)} aria-label={t("header.close")}><Icon name="close" /></button>
             </div>
             <FacetList facets={facets} state={state} hrefFor={hrefFor} />
             <button type="button" className={`${ui.button} ${ui.buttonBlock}`} onClick={() => setOpen(false)}>

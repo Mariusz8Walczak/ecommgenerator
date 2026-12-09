@@ -43,10 +43,12 @@ describe("woocommerce backend adapter (PRD-006)", () => {
     expect(env).toMatch(/^DB_PASSWORD=$/m);
   });
 
-  it("non-woocommerce shops get no backend directory", () => {
-    const fashion = generateShop(raw("fashion-campaign.yaml"));
-    expect(fashion.ctx.platform.id).not.toBe("woocommerce");
-    expect(fashion.files.some((f) => f.path.startsWith("backend/"))).toBe(false);
+  it("shops on a platform without an adapter get no backend directory", () => {
+    const m = raw("fashion-campaign.yaml");
+    m["platform"] = { choice: "shopware", constraints: [] };
+    const shop = generateShop(m);
+    expect(shop.ctx.platform.id).toBe("shopware");
+    expect(shop.files.some((f) => f.path.startsWith("backend/"))).toBe(false);
   });
 
   it("ships the product importer; mapping is user-owned, client data stays out of git", () => {

@@ -1,0 +1,25 @@
+{
+  "_comment": "Mapowanie kolumn CSV na pola produktu Shopify (ten sam format co importer WooCommerce). Plik zespołu sklepu (owner: user) - dopasuj do eksportu klienta. Wymagane: sku, name. Zdjęcia: publiczne URL-e + alt w tej samej kolejności (zdjęcie bez alt jest pomijane). Atrybuty z variation: true to opcje wariantów, pozostałe trafiają do tagów.",
+  "delimiter": ",",
+  "decimalComma": false,
+  "listSeparator": "|",
+  "categoryPathSeparator": ">",
+  "columns": {
+    "sku": "SKU",
+    "parent_sku": "Parent SKU",
+    "name": "Name",
+    "slug": "Handle",
+    "description": "Description",
+    "regular_price": "Price",
+    "sale_price": "Sale price",
+    "categories": "Collections",
+    "images": "Images",
+    "image_alt": "Image alt",
+    "stock": "Stock",
+    "weight": "Weight (kg)"
+  },
+  "attributes": [
+    { "column": "Color", "name": "Color", "variation": true },
+    { "column": "Brand", "name": "Brand", "variation": false }
+  ]
+}

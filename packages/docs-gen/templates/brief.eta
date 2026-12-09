@@ -98,6 +98,27 @@ Nowy sklep — brak migracji danych.
 - Regulamin: <%= h.label(L.legalDoc, m.legal.terms) %> · polityka prywatności: <%= h.label(L.legalDoc, m.legal.privacyPolicy) %> · zwroty: <%= h.label(L.legalDoc, m.legal.returns) %>
 - Omnibus: <%= h.yn(m.legal.omnibus) %> · zgody cookies (Consent Mode v2): <%= h.yn(m.legal.consentMode) %> · EAA: <%= h.v(m.legal.accessibility) %>
 
+## Zgodność z przepisami (Compliance)
+
+<% const cs = it.compliance -%>
+<% if (!cs || cs.profiles.length === 0) { -%>
+Brak profili zgodności dla krajów sprzedaży (<%= h.list(m.market.countries) %>) — wymagania prawne rynku do ustalenia osobno.
+<% } else { -%>
+Sklep pokazuje kupującym informacje wymagane na każdym rynku i nie wpuszcza do sprzedaży produktów bez obowiązkowych danych (PRD-014). Profile wynikają z reguł:
+
+<% for (const p of cs.profiles) { -%>
+- **<%= p.label %>** (`<%= p.id %>`): <%= p.reason %> Ceny: <%= p.priceDisplay === "gross" ? "brutto, z najniższą ceną z 30 dni przy promocji" : "netto z dopiskiem „plus applicable tax” (podatek liczy checkout)" %>. Reguły: <%= cs.rules.filter((r) => r.profile === p.id).length %> (blokujących: <%= cs.rules.filter((r) => r.profile === p.id && r.severity === "block").length %>).
+<% } -%>
+<% for (const x of cs.categories.filter((y) => y.id !== "all")) { -%>
+- Kategoria **<%= x.label %>**: <%= x.reason %>
+<% } -%>
+<% if (cs.uncoveredCountries.length) { -%>
+- ❓ Do ustalenia: kraje bez profilu: <%= cs.uncoveredCountries.join(", ") %>.
+<% } -%>
+
+Co to oznacza dla Ciebie: do każdego produktu trzeba dostarczyć dane wymienione w macierzy ([compliance/matrix.md](compliance/matrix.md)), np. dane producenta, ostrzeżenia czy gwarancję. To nie jest porada prawna — przed startem sprzedaży macierz sprawdza prawnik.
+<% } -%>
+
 ## Otwarte pytania
 
 <% if (it.openQuestions.length === 0) { -%>

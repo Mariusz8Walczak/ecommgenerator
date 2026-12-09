@@ -22,7 +22,9 @@ export function listFiles(root: string, skip: (rel: string) => boolean = () => f
       if (e.isDirectory()) {
         if (!EXCLUDED_DIRS.has(e.name) && !skip(child)) walk(child);
       } else if (e.isFile()) {
-        if (!EXCLUDED_FILES.has(e.name) && !TEST_FILE.test(e.name) && !skip(child)) out.push(child);
+        // Playwright e2e specs ship with the shop (its CI runs them); unit tests stay in the factory.
+        const shippedSpec = child.startsWith("tests/e2e/") || child.includes("/tests/e2e/");
+        if (!EXCLUDED_FILES.has(e.name) && (shippedSpec || !TEST_FILE.test(e.name)) && !skip(child)) out.push(child);
       }
     }
   };

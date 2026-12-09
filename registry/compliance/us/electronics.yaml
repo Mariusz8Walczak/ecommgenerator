@@ -1,0 +1,49 @@
+# USA — elektronika: dane produktu w metapolu ecomm.compliance (json, ProductCompliance w storefront-kit).
+category: electronics
+rules:
+  - id: us.fcc.authorization
+    label: "Autoryzacja sprzętu FCC: FCC ID albo SDoC"
+    legalRef: us.fcc
+    scope: product
+    severity: block
+    component: FccInfo
+    fields: [compliance.fcc.type, compliance.fcc.value]
+    exceptProductTypes: [cable, headphones-wired]
+  - id: us.prop65.assessment
+    label: "Ocena Prop 65: czy produkt wymaga ostrzeżenia (true/false)"
+    legalRef: us.prop65
+    scope: product
+    severity: block
+    component: Prop65Warning
+    fields: [compliance.prop65.required]
+  - id: us.prop65.warning
+    label: "Ostrzeżenie Prop 65 przed zakupem: substancje i treść ostrzeżenia"
+    legalRef: us.prop65
+    scope: product
+    severity: block
+    component: Prop65Warning
+    fields: [compliance.prop65.chemicals, compliance.prop65.warningText]
+    when: { field: compliance.prop65.required, op: eq, value: true }
+  - id: us.magnuson-moss.warranty
+    label: "Treść gwarancji dostępna przed zakupem (link)"
+    legalRef: us.magnuson-moss
+    scope: product
+    severity: block
+    component: WarrantyLink
+    fields: [compliance.warrantyUrl]
+  - id: us.energyguide.label
+    label: "Etykieta EnergyGuide dla objętych produktów (TV)"
+    legalRef: us.energyguide
+    scope: product
+    severity: block
+    component: EnergyGuideUS
+    fields: [compliance.energyGuideUs]
+    productTypes: [tv]
+  - id: us.lithium-shipping.battery
+    label: "Bateria litowa: chemia i Wh (ograniczenia wysyłki)"
+    legalRef: us.lithium-shipping
+    scope: product
+    severity: warn
+    component: BatteryInfo
+    fields: [compliance.battery.chemistry, compliance.battery.wh]
+    productTypes: [earbuds, headphones, laptop, phone, power-bank, speaker, tablet]

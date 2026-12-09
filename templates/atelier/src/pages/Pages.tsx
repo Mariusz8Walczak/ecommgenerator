@@ -2,7 +2,8 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { formatMoney, type Cart, type Category, type CheckoutInput, type ContentPage as ContentPageData, type Facet, type PaymentMethod, type PickupPoint, type Product, type ProductPage, type ProductSummary, type ShippingMethod } from "@ecomm/storefront-kit";
 import { useStorefront } from "../context/StorefrontContext.js";
 import { Breadcrumbs } from "../components/Breadcrumbs.js";
-import { CartDrawer, CartLines, FreeShippingBar } from "../components/CartDrawer.js";
+import { CartAnnouncer } from "../components/CartAnnouncer.js";
+import { CartDrawer, CartLines, CheckoutButton, CheckoutNotes, FreeShippingBar } from "../components/CartDrawer.js";
 import { ConsentBanner } from "../components/ConsentBanner.js";
 import { Footer } from "../components/Footer.js";
 import { Header, MobileBottomNav, type HeaderProps } from "../components/Header.js";
@@ -10,17 +11,23 @@ import { FacetSidebar, ListingToolbar, Pagination, type HrefFor, type ListingSta
 import { PickupPointPicker } from "../components/PickupPointPicker.js";
 import { ProductGrid, type ProductCardVariant } from "../components/ProductCard.js";
 import { ProductGallery, ProductInfo, ProductTabs } from "../components/ProductDetail.js";
+import { ComplianceSection } from "../components/Compliance.js";
+import { CartRecommendations, ProductRecommendations, type ProductRecommendationSlots, type RecommendationsInput } from "../components/Recommendations.js";
 import { HomeSections } from "../sections/Sections.js";
 import type { ResolvedSection } from "../sections/types.js";
 import ui from "../components/ui.module.css";
 import styles from "./Pages.module.css";
 
 export function Layout({ header, children }: { header?: HeaderProps; children: ReactNode }) {
+  const { t } = useStorefront();
   return (
     <>
-      <a href="#main" className={styles.skip}>Przejdź do treści</a>
+      <a href="#main" className={styles.skip}>{t("common.skipToContent")}</a>
       <Header {...header} />
-      <main id="main" className={styles.main}>{children}</main>
+      <main id="main" tabIndex={-1} className={styles.main}>
+        {children}
+        <CartAnnouncer />
+      </main>
       <Footer />
       <MobileBottomNav />
       <CartDrawer />
@@ -30,7 +37,14 @@ export function Layout({ header, children }: { header?: HeaderProps; children: R
 }
 
 export function HomePage({ sections }: { sections: ResolvedSection[] }) {
-  return <HomeSections sections={sections} />;
+  const { shop } = useStorefront();
+  // One h1 per page (FR-015-01): the first hero renders it; a home page that starts with another section gets a hidden one.
+  return (
+    <>
+      {sections[0]?.type === "hero" ? null : <h1 className="visually-hidden">{shop.name}</h1>}
+      <HomeSections sections={sections} />
+    </>
+  );
 }
 
 export interface CategoryPageProps {
@@ -56,6 +70,7 @@ export function CategoryPage({ category, title, page, facets, state, hrefFor, ca
         <FacetSidebar facets={facets} state={state} hrefFor={hrefFor} />
         <div>
           <ListingToolbar facets={facets} state={state} hrefFor={hrefFor} total={page.total} />
+          <h2 className="visually-hidden">{t("a11y.productsHeading")}</h2>
           {page.items.length === 0 ? <p>{t("listing.empty")}</p> : <ProductGrid products={page.items} variant={cardVariant ?? "classic"} columns={3} priorityCount={3} />}
           <Pagination page={page} hrefFor={hrefFor} />
         </div>
@@ -64,7 +79,11 @@ export function CategoryPage({ category, title, page, facets, state, hrefFor, ca
   );
 }
 
-export function ProductDetailPage({ product, category, related }: { product: Product; category: Category | null; related: ProductSummary[] }) {
+/**
+ * `recommendations` (PRD-013): loader promises per intent; when given, the source-labelled widgets replace the
+ * legacy `related` grid (capabilities.recommendations gates them).
+ */
+export function ProductDetailPage({ product, category, related, recommendations }: { product: Product; category: Category | null; related: ProductSummary[]; recommendations?: ProductRecommendationSlots }) {
   const { t, urls } = useStorefront();
   const crumbs = [{ label: t("nav.home"), href: urls.home }, ...(category ? [{ label: category.name, href: urls.category(category.slug) }] : []), { label: product.name }];
   return (
@@ -75,9 +94,11 @@ export function ProductDetailPage({ product, category, related }: { product: Pro
         <div>
           <ProductInfo product={product} />
           <ProductTabs product={product} />
+          <ComplianceSection product={product} />
         </div>
       </div>
-      {related.length > 0 ? (
+      {recommendations ? <ProductRecommendations product={product} slots={recommendations} /> : null}
+      {!recommendations && related.length > 0 ? (
         <section className={ui.section}>
           <div className={ui.sectionHead}><h2>{t("product.related")}</h2></div>
           <ProductGrid products={related} />
@@ -100,7 +121,8 @@ function Totals({ cart }: { cart: Cart }) {
   );
 }
 
-export function CartPage() {
+/** `recommendations` (PRD-013, FR-012-05): one list for the cart, e.g. alsoBought with a related fallback. */
+export function CartPage({ recommendations }: { recommendations?: RecommendationsInput } = {}) {
   const { cart, t, Link, urls, cartActions, capabilities, cartBusy } = useStorefront();
   const [code, setCode] = useState("");
   return (
@@ -119,15 +141,17 @@ export function CartPage() {
             {capabilities.coupons ? (
               <form className={styles.coupon} onSubmit={(e) => { e.preventDefault(); void cartActions.applyCoupon(code); }}>
                 <label htmlFor="coupon" className="visually-hidden">{t("cart.coupon")}</label>
-                <input id="coupon" className={ui.input} placeholder={t("cart.coupon")} value={code} onChange={(e) => setCode(e.target.value)} />
+                <input id="coupon" className={ui.input} placeholder={t("cart.coupon")} value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" />
                 <button type="submit" className={ui.buttonGhost} disabled={cartBusy || !code}>{t("cart.applyCoupon")}</button>
               </form>
             ) : null}
             <Totals cart={cart} />
-            <Link to={urls.checkout} className={`${ui.button} ${ui.buttonBlock}`}>{t("cart.checkout")}</Link>
+            <CheckoutNotes />
+            <CheckoutButton cart={cart} />
           </aside>
         </div>
       )}
+      {cart && cart.lines.length > 0 ? <CartRecommendations load={recommendations} /> : null}
     </div>
   );
 }
@@ -172,7 +196,7 @@ export function CheckoutPage({ shippingMethods, paymentMethods, onSelectShipping
     try {
       await onSubmit({
         email: s("email"), firstName: s("firstName"), lastName: s("lastName"), phone: s("phone"),
-        address: { street: s("street"), postcode: s("postcode"), city: s("city"), country: "PL" },
+        address: { street: s("street"), postcode: s("postcode"), city: s("city"), country: countryOf(locale) },
         shippingMethodId: s("shipping"), paymentMethodId: s("payment"),
         ...(needsPoint && pickupPoint ? { pickupPointId: pickupPoint.id } : {}),
         consents: { terms: f.get("terms") === "on", marketing: f.get("marketing") === "on" },
@@ -221,7 +245,7 @@ export function CheckoutPage({ shippingMethods, paymentMethods, onSelectShipping
                 <input type="radio" name="shipping" value={m.id} required checked={shippingId === m.id} onChange={() => { setShippingId(m.id); setPickupPoint(null); setLocalError(null); void onSelectShipping(m.id); }} />
                 <span className={styles.radioLabel}>
                   {m.label}
-                  {m.etaDays ? <small>{m.etaDays[0]}–{m.etaDays[1]} dni rob.</small> : null}
+                  {m.etaDays ? <small>{t("checkout.etaDays", { min: m.etaDays[0], max: m.etaDays[1] })}</small> : null}
                   {m.requiresPickupPoint && shippingId === m.id ? <small>{t("checkout.pickupPoint")}</small> : null}
                 </span>
                 <strong>{formatMoney(m.price, locale)}</strong>
@@ -257,12 +281,18 @@ export function CheckoutPage({ shippingMethods, paymentMethods, onSelectShipping
   );
 }
 
+/** ISO country of the shop's locale region ("en-US" -> "US"); "PL" when the locale has no region. */
+function countryOf(locale: string): string {
+  return locale.split("-")[1]?.toUpperCase() ?? "PL";
+}
+
 export function ThankYouPage({ orderId }: { orderId: string }) {
-  const { t, Link, urls } = useStorefront();
+  const { t, Link, urls, capabilities } = useStorefront();
   return (
     <div className={`${ui.container} ${styles.empty}`}>
       <h1>{t("checkout.thanks")}</h1>
-      <p>{t("checkout.thanksBody", { id: orderId })}</p>
+      {/* Hosted checkout (Shopify) shows its own order status page; this page is only reached via a custom redirect. */}
+      <p>{capabilities.checkout === "hosted" ? t("checkout.thanksHosted") : t("checkout.thanksBody", { id: orderId })}</p>
       <Link to={urls.home} className={ui.button}>{t("cart.continue")}</Link>
     </div>
   );

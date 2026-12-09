@@ -1,0 +1,6 @@
+{
+  "windowDays": 180,
+  "minSupport": 5,
+  "minSupportShare": 0,
+  "topK": 8
+}

@@ -1,0 +1,81 @@
+{
+  "products": [
+    {
+      "id": "arcwave-quiet-700-anc-headphones",
+      "title": "Arcwave Quiet 700 ANC Headphones",
+      "type": "headphones",
+      "metafields": {
+        "compliance": {
+          "productType": "headphones",
+          "manufacturer": {
+            "name": "Arcwave Audio Inc. (fictional)",
+            "postalAddress": "100 Example Avenue, Portland, OR 97201, USA",
+            "country": "US",
+            "email": "safety@arcwave.example.com",
+            "url": "https://example.com"
+          },
+          "euResponsiblePerson": {
+            "name": "Voltaic Supply EU GmbH (fictional)",
+            "postalAddress": "Beispielstraße 1, 10115 Berlin, Germany",
+            "country": "DE",
+            "email": "gpsr@voltaic.example.com",
+            "url": "https://example.com"
+          },
+          "safetyWarnings": [
+            "Read the user manual before first use and keep it for future reference.",
+            "To prevent possible hearing damage, do not listen at high volume levels for long periods.",
+            "Contains a lithium-ion battery. Do not expose to heat above 45 °C, do not puncture, use only USB-C chargers that meet IEC 62368-1."
+          ],
+          "ceDeclarationUrl": "https://example.com/compliance/e01/eu-declaration-of-conformity.pdf",
+          "prop65": {
+            "required": false
+          },
+          "warrantyUrl": "https://example.com/warranty/arcwave",
+          "warrantySummary": "2-year limited warranty from the manufacturer.",
+          "weee": true,
+          "fcc": {
+            "type": "id",
+            "value": "2A9ZQ-ARC700 (demo)"
+          },
+          "battery": {
+            "chemistry": "Lithium-ion",
+            "wh": 2.6,
+            "removable": false,
+            "shippingClass": "UN3481"
+          },
+          "charger": {
+            "included": false,
+            "minW": 5,
+            "maxW": 18,
+            "usbPd": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ohmline-8-in-1-usb-c-hub",
+      "title": "Ohmline 8-in-1 USB-C Hub (manufacturer missing on purpose)",
+      "type": "hub",
+      "metafields": {
+        "compliance": {
+          "productType": "hub",
+          "safetyWarnings": [
+            "Read the user manual before first use and keep it for future reference.",
+            "The hub can become warm during use; do not cover it."
+          ],
+          "ceDeclarationUrl": "https://example.com/compliance/e09/eu-declaration-of-conformity.pdf",
+          "prop65": {
+            "required": false
+          },
+          "warrantyUrl": "https://example.com/warranty/ohmline",
+          "warrantySummary": "2-year limited warranty from the manufacturer.",
+          "weee": true,
+          "fcc": {
+            "type": "sdoc",
+            "value": "Ohmline US office, 100 Example Avenue, Portland, OR 97201 (demo)"
+          }
+        }
+      }
+    }
+  ]
+}

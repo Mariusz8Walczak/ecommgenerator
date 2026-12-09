@@ -1,0 +1,48 @@
+# USA — wszystkie sklepy: zachowanie szablonu (scope: shop), bez danych produktu.
+category: all
+rules:
+  - id: us.price.net-plus-tax
+    label: "Ceny netto z dopiskiem o podatku stanowym liczonym przy checkoutcie"
+    legalRef: us.sales-tax
+    scope: shop
+    severity: block
+    component: PriceTaxNote
+    fields: []
+  - id: us.price.all-in
+    label: "Cena pokazywana zawiera wszystkie obowiązkowe opłaty (poza podatkiem i wysyłką)"
+    legalRef: us.ca-sb478
+    scope: shop
+    severity: block
+    component: PriceTaxNote
+    fields: []
+    note: "Sklep nie dolicza opłat serwisowych poza ceną. Wyjątek dla sprzedawców żywności (SB 1524) nie jest wykorzystywany."
+  - id: us.mail-order.shipping-time
+    label: "Deklarowany czas wysyłki przed zakupem; powiadomienie o opóźnieniu z opcją anulowania"
+    legalRef: us.mail-order
+    scope: shop
+    severity: warn
+    component: ShippingInfo
+    fields: []
+  - id: us.privacy.choices-link
+    label: "Link „Your Privacy Choices” w stopce (opt-out ze sprzedaży/udostępniania danych)"
+    legalRef: us.ccpa
+    scope: shop
+    severity: block
+    component: PrivacyChoicesLink
+    fields: []
+  - id: us.privacy.gpc
+    label: "Sygnał Global Privacy Control (Sec-GPC / navigator.globalPrivacyControl) = sprzeciw; brak tagów reklamowych"
+    legalRef: us.ccpa
+    scope: shop
+    severity: block
+    component: GpcSignal
+    fields: []
+  - id: us.reviews.authentic
+    label: "Opinie bez filtrowania negatywnych, „Verified buyer” tylko przy zamówieniu, ujawnienie relacji"
+    legalRef: us.ftc-reviews
+    scope: shop
+    severity: warn
+    component: ReviewsPolicy
+    fields: []
+    implementation: planned
+    note: "Polityka opinii (FR-014-09) — docs/compliance/reviews-policy.md do przygotowania."

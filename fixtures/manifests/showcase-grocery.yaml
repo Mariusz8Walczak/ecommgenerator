@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=../../manifest.schema.json
+# SHOWCASE — publiczny sklep pokazowy (PRD-012). Marka fikcyjna, dane syntetyczne.
+schemaVersion: 1
+
+project:
+  slug: greenfold-market
+  name: Greenfold Market
+  client: { legalName: Greenfold Market (demo), nip: unknown, address: unknown }
+  owner: unknown
+  budgetTier: m
+  goal: Showcase local grocery with fresh and pantry products, allergen-aware filtering and delivery windows.
+
+catalog:
+  niche: grocery
+  productTypes: [physical]
+  categories:
+    - name: Produce
+      children: [{ name: Vegetables }, { name: Fruit }]
+    - name: Bakery
+    - name: Dairy
+    - name: Pantry
+  skuCount: 50-500
+  variants: { enabled: true, attributes: [weight] }
+  attributes: [free-from, diet]
+  pricing: { display: net, vatRates: [], perCustomer: false, b2bPriceLists: false }
+  productData: { source: csv, sampleFile: unknown }
+
+market:
+  segments: [b2c]
+  countries: [US]
+  languages: [en]
+  currencies: [USD]
+
+features: [payment.shopify-payments, tax.shopify-tax, catalog.filters, shipping.pickup]
+
+brand:
+  logo: unknown
+  colors: { primary: "#14532D", accent: "#F59E0B" }
+  tone: [fresh, friendly, clear]
+  tagline: Fresh from nearby farms, on your schedule.
+  announcement: "Demo store — synthetic data, no real orders"
+
+template:
+  choice: atelier
+  preset: harvest-fresh
+  pages: [home, category, product, cart, checkout, about, faq]
+
+legal:
+  terms: draft-for-lawyer
+  privacyPolicy: draft-for-lawyer
+  returns: draft-for-lawyer
+  omnibus: false
+  consentMode: true
+
+integrations:
+  analytics: { ga4: unknown, gtm: unknown }
+  email: unknown
+
+infra:
+  domain: unknown
+  environments: [production, local]
+
+platform:
+  choice: shopify
+  constraints: [saas-preferred]

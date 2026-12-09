@@ -43,6 +43,7 @@ function treeBytes(dir: string): Map<string, string> {
 describe.each([
   ["juice-press", "juice-press.yaml"],
   ["example-draft", "example-draft.yaml"],
+  ["showcase-electronics", "showcase-electronics.yaml"],
 ])("golden snapshots: %s", (name, file) => {
   const result = generateShop(raw(file), { registry: reg });
   const dir = join(SNAPSHOTS, name);
@@ -62,7 +63,7 @@ describe.each([
     "storefront/app/lib/preset-styles.ts",
     "storefront/app/brand-tokens.css",
     ".env.example",
-  ])("rendered %s", async (path) => {
+  ].filter((p) => byPath(result).has(p)).concat(["backend/config/store.json", "backend/config/shipping.json", "backend/README.md"].filter((p) => byPath(result).has(p))))("rendered %s", async (path) => {
     await expect(fileText(result, path)).toMatchFileSnapshot(join(dir, path.replace(/\//g, "__")));
   });
 });

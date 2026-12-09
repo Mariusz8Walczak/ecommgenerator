@@ -1,0 +1,13 @@
+/node_modules
+/.medusa
+/.cache
+/build
+/dist
+/uploads
+.env
+.env.*
+!.env.example
+# Written by `pnpm provision` - the storefront copies it into its own .env
+.publishable-key
+*.log
+.DS_Store

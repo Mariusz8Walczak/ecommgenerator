@@ -16,6 +16,7 @@ import type {
   PickupPointQuery,
   ShippingMethod,
 } from "./types.js";
+import type { RecommendationQuery, Recommendations } from "./recommendations.js";
 
 /** Features that differ between platforms. UI hides what the platform lacks (FR-011-03). */
 export interface Capabilities {
@@ -27,6 +28,13 @@ export interface Capabilities {
   b2bPrices: boolean;
   /** "hosted" = checkout on the platform (e.g. Shopify), "headless" = our own checkout. */
   checkout: "headless" | "hosted";
+  /**
+   * false = shelf prices are net and tax is added in checkout (US market): the UI shows "tax calculated at checkout".
+   * Unset or true = prices include tax (EU/PL gross prices).
+   */
+  pricesIncludeTax?: boolean;
+  /** true = the client implements getRecommendations (PRD-013). Unset/false: recommendation widgets are hidden. */
+  recommendations?: boolean;
 }
 
 /**
@@ -64,6 +72,17 @@ export interface CommerceClient {
 
   getPage(slug: string): Promise<ContentPage | null>;
   listPosts(limit?: number): Promise<Post[]>;
+
+  /**
+   * Optional (PRD-013 FR-013-01): present when `capabilities.recommendations` is true. Unknown product / empty cart
+   * -> `{ items: [], source }`, never an exception for missing data. `source` decides the widget label (ADR-011).
+   */
+  getRecommendations?(query: RecommendationQuery): Promise<Recommendations>;
+  /**
+   * Optional: several lines in one call (e.g. "Frequently bought together", FR-013-06). Same semantics as
+   * addToCart for each line; shells fall back to sequential addToCart when a client lacks it.
+   */
+  addLinesToCart?(cartId: string | undefined, lines: { variantId: string; quantity: number }[]): Promise<Cart>;
 }
 
 export interface CheckoutInput {

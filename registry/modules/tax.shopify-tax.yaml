@@ -1,0 +1,17 @@
+id: tax.shopify-tax
+category: tax
+label: Shopify Tax (podatek od sprzedaży w USA)
+brief: "Podatek od sprzedaży w USA liczy Shopify Tax w checkoucie; ceny w sklepie są netto z informacją, że podatek zostanie doliczony."
+storefront: "Ceny netto z dopiskiem „Taxes calculated at checkout”; kwota podatku pojawia się dopiero w checkoucie Shopify."
+configKeys: []
+implementations:
+  medusa: { support: none, note: "Tylko na Shopify." }
+  shopify: { support: native, note: "Settings → Taxes and duties: rejestracje podatkowe (nexus) ustawia właściciel sklepu ręcznie." }
+  shopware: { support: none, note: "Tylko na Shopify." }
+  woocommerce: { support: none, note: "Tylko na Shopify." }
+requirements:
+  - { area: checkout, text: "Podatek od sprzedaży jest liczony w checkoucie według adresu dostawy; storefront nie podaje kwoty podatku przed checkoutem." }
+checklist:
+  - "Shopify Tax: zamówienie testowe na adres w stanie z rejestracją podatkową nalicza podatek; bez rejestracji podatek wynosi 0."
+tasks:
+  - { key: configure, phase: checkout, priority: high, title: "Configure Shopify Tax registrations", description: "Settings -> Taxes and duties: add US state registrations (nexus) and verify tax on a test order." }

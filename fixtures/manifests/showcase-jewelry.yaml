@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../manifest.schema.json
+# SHOWCASE — publiczny sklep pokazowy (PRD-012). Marka fikcyjna, dane syntetyczne.
+schemaVersion: 1
+
+project:
+  slug: maison-aurel
+  name: Maison Aurel
+  client: { legalName: Maison Aurel (demo), nip: unknown, address: unknown }
+  owner: unknown
+  budgetTier: m
+  goal: Showcase store for premium jewelry and watches with an editorial lookbook and FTC Jewelry Guides disclosures.
+
+catalog:
+  niche: jewellery
+  productTypes: [physical]
+  categories:
+    - name: Rings
+    - name: Necklaces
+    - name: Earrings
+    - name: Watches
+  skuCount: "<50"
+  variants: { enabled: true, attributes: [metal, size] }
+  attributes: [metal, stone, stone-origin]
+  pricing: { display: net, vatRates: [], perCustomer: false, b2bPriceLists: false }
+  productData: { source: csv, sampleFile: unknown }
+
+market:
+  segments: [b2c]
+  countries: [US]
+  languages: [en]
+  currencies: [USD]
+
+features: [payment.shopify-payments, tax.shopify-tax, catalog.filters]
+
+brand:
+  logo: unknown
+  colors: { primary: "#1C1917", accent: "#B08D57" }
+  tone: [editorial, warm, assured]
+  tagline: Pieces made to be kept.
+  announcement: "Demo store — synthetic data, no real orders"
+
+template:
+  choice: atelier
+  preset: lumen-editorial
+  pages: [home, category, product, cart, checkout, about, faq]
+
+legal:
+  terms: draft-for-lawyer
+  privacyPolicy: draft-for-lawyer
+  returns: draft-for-lawyer
+  omnibus: false
+  consentMode: true
+
+integrations:
+  analytics: { ga4: unknown, gtm: unknown }
+  email: unknown
+
+infra:
+  domain: unknown
+  environments: [production, local]
+
+platform:
+  choice: shopify
+  constraints: [saas-preferred]

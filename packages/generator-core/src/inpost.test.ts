@@ -37,7 +37,8 @@ describe("generator: shipping.inpost on WooCommerce", () => {
 
   it("the storefront ships the pickup points route", () => {
     expect(files.has("storefront/app/routes/api.pickup-points.ts")).toBe(true);
-    expect(text("storefront/app/routes.ts")).toContain('route("api/paczkomaty"');
+    expect(text("storefront/app/routes.ts")).toContain('route(p.pickupPointsApi, "routes/api.pickup-points.ts")');
+    expect(text("packages/template-atelier/src/routing/paths.ts")).toContain('pickupPointsApi: "api/paczkomaty"');
   });
 
   it("shops without the module get no locker plugin or locker rate", () => {

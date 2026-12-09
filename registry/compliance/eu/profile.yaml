@@ -1,0 +1,6 @@
+# Profil rynku UE (PRD-014). Nie jest poradą prawną: źródła i status weryfikacji w docs/reference/compliance-us-eu.md.
+id: eu
+label: "Unia Europejska"
+countries: [AT, BE, BG, CY, CZ, DE, DK, EE, ES, FI, FR, GR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK]
+priceDisplay: gross
+textLanguage: "język rynku (kraj sprzedaży)"

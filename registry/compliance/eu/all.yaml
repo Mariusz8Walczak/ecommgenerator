@@ -1,0 +1,33 @@
+# UE — wszystkie sklepy: zachowanie szablonu (scope: shop), bez danych produktu.
+category: all
+rules:
+  - id: eu.omnibus.lowest-price
+    label: "Ceny brutto; przy obniżce najniższa cena z 30 dni"
+    legalRef: eu.omnibus
+    scope: shop
+    severity: block
+    component: OmnibusPrice
+    fields: []
+  - id: eu.eprivacy.consent
+    label: "Zgody cookies przed uruchomieniem tagów analitycznych i marketingowych"
+    legalRef: eu.eprivacy
+    scope: shop
+    severity: block
+    component: ConsentBanner
+    fields: []
+  - id: eu.odr-removed.no-link
+    label: "Brak linku do zlikwidowanej platformy ODR w stopce i regulaminie"
+    legalRef: eu.odr-removed
+    scope: shop
+    severity: block
+    component: FooterLegalLinks
+    fields: []
+  - id: eu.withdrawal-button.function
+    label: "Funkcja odstąpienia od umowy w interfejsie (CRD art. 11a)"
+    legalRef: eu.withdrawal-button
+    scope: shop
+    severity: warn
+    component: WithdrawalFunction
+    fields: []
+    since: "2026-06-19"
+    implementation: planned

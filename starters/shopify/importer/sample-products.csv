@@ -1,0 +1,7 @@
+SKU,Parent SKU,Name,Handle,Description,Price,Sale price,Collections,Images,Image alt,Stock,Weight (kg),Color,Brand
+IMP-ECHO,,Echo Wireless Earbuds,echo-wireless-earbuds,"True wireless earbuds with ANC, 8 h battery.",,,Audio > Headphones|New,https://cdn.example.com/echo.jpg,"Echo earbuds in an open charging case, graphite",,,,Halcyon Audio (demo)
+IMP-ECHO-GRA,IMP-ECHO,Echo Wireless Earbuds,,,129.00,,,,,15,0.1,Graphite,
+IMP-ECHO-SND,IMP-ECHO,Echo Wireless Earbuds,,,129.00,109.00,,,,6,0.1,Sand,
+IMP-ECHO-WHT,IMP-ECHO,Echo Wireless Earbuds,,,129.00,,,,,0,0.1,White,
+IMP-BRICK,,Brick 20000 mAh Power Bank,brick-power-bank,USB-C PD 30 W power bank.,49.00,,Power > Chargers,,,40,0.4,,Northvolt Labs (demo)
+IMP-CABLE,,"Loop USB-C Cable, 2 m",loop-usb-c-cable-2m,"USB-C to USB-C, 100 W, braided.",19.00,,Power > Cables,,,100,0.1,,Northvolt Labs (demo)

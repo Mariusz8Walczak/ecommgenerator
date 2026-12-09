@@ -8,7 +8,9 @@
  *   }));
  *
  * The suite asserts interface semantics, not catalogue content: any fixture that has at least one
- * category, one product reachable by slug and one in-stock variant must pass. Runs without network:
+ * category, one product reachable by slug and one in-stock variant must pass. Checkout cases branch on
+ * `capabilities.checkout`: "headless" clients are tested for shipping/payment/pickup points and order placement,
+ * "hosted" clients (Shopify) for a https redirect to the platform checkout built from the cart. Runs without network:
  * platform clients are wired to recorded/fake API responses.
  *
  * Named *.spec.ts on purpose: the generator does not vendor test files into shop repos (generator-core
@@ -16,8 +18,9 @@
  * never run on its own - only through describeCommerceClientContract() calls.
  */
 import { describe, expect, it } from "vitest";
-import type { CommerceClient } from "../client.js";
+import type { CheckoutInput, CommerceClient } from "../client.js";
 import type { Cart, Money, ProductSummary } from "../types.js";
+import { RECOMMENDATION_INTENTS } from "../recommendations.js";
 
 export interface CommerceClientContractFixture {
   client: CommerceClient;
@@ -34,6 +37,18 @@ export interface CommerceClientContractFixture {
 export type CommerceClientContractFactory = () => Promise<CommerceClientContractFixture>;
 
 const UNKNOWN = "__contract-unknown-slug__";
+
+/** What a storefront knows before a hosted checkout: contact data only (no shipping/payment ids). */
+const HOSTED_INPUT: CheckoutInput = {
+  email: "jan.kowalski@example.com",
+  firstName: "Jan",
+  lastName: "Kowalski",
+  phone: "+48500100200",
+  address: { street: "", postcode: "", city: "", country: "PL" },
+  shippingMethodId: "",
+  paymentMethodId: "",
+  consents: { terms: true, marketing: false },
+};
 
 function expectMoney(m: Money | undefined, label: string): asserts m is Money {
   expect(m, `${label} is Money`).toBeDefined();
@@ -248,6 +263,12 @@ export function describeCommerceClientContract(name: string, factory: CommerceCl
     it("shipping and payment methods; setShipping adds shipping to the total", async () => {
       const { client, knownVariantId } = await factory();
       const cart = await client.addToCart(undefined, knownVariantId, 1);
+      if (client.capabilities.checkout === "hosted") {
+        // Hosted checkout: shipping and payment are chosen on the platform's checkout page; lists may be empty.
+        expect(await client.getShippingMethods(cart.id)).toBeInstanceOf(Array);
+        expect(await client.getPaymentMethods(cart.id)).toBeInstanceOf(Array);
+        return;
+      }
       const methods = await client.getShippingMethods(cart.id);
       expect(methods.length).toBeGreaterThan(0);
       expect(new Set(methods.map((m) => m.id)).size).toBe(methods.length);
@@ -268,6 +289,17 @@ export function describeCommerceClientContract(name: string, factory: CommerceCl
     it("startCheckout returns a redirect or the next step with an order id", async () => {
       const { client, knownVariantId } = await factory();
       const cart = await client.addToCart(undefined, knownVariantId, 1);
+      if (client.capabilities.checkout === "hosted") {
+        // Hosted: no shipping/payment ids - the input only prefills the platform checkout.
+        const res = await client.startCheckout(cart.id, { ...HOSTED_INPUT });
+        expect(res.kind, "hosted checkout redirects to the platform").toBe("redirect");
+        if (res.kind === "redirect") expect(res.url).toMatch(/^https:\/\//);
+        if (cart.checkoutUrl !== undefined) expect(cart.checkoutUrl, "cart.checkoutUrl is https").toMatch(/^https:\/\//);
+        const empty = await client.getCart("__contract-unknown-cart__");
+        await expect(client.startCheckout(empty.id, { ...HOSTED_INPUT }), "empty cart cannot be checked out").rejects.toThrow();
+        return;
+      }
+      expect(cart.checkoutUrl, "headless carts have no platform checkoutUrl").toBeUndefined();
       const shipping = (await client.getShippingMethods(cart.id)).find((m) => !m.requiresPickupPoint)!;
       const payment = (await client.getPaymentMethods(cart.id))[0]!;
       await client.setShipping(cart.id, shipping.id);
@@ -288,6 +320,11 @@ export function describeCommerceClientContract(name: string, factory: CommerceCl
     it("pickup points: well-formed results for locker methods, none for others, checkout needs a point", async () => {
       const { client, knownVariantId } = await factory();
       const cart = await client.addToCart(undefined, knownVariantId, 1);
+      if (client.capabilities.checkout === "hosted") {
+        // Hosted: lockers are picked inside the platform checkout (e.g. a Shopify checkout app).
+        expect(await client.searchPickupPoints({ methodId: "any", text: "Kraków" })).toBeInstanceOf(Array);
+        return;
+      }
       const methods = await client.getShippingMethods(cart.id);
       const plain = methods.find((m) => !m.requiresPickupPoint);
       if (plain) expect(await client.searchPickupPoints({ methodId: plain.id, text: "Kraków" })).toEqual([]);
@@ -312,6 +349,54 @@ export function describeCommerceClientContract(name: string, factory: CommerceCl
       const res = await client.startCheckout(cart.id, { ...input, pickupPointId: points[0]!.id });
       if (res.kind === "redirect") expect(res.url).toMatch(/^https?:\/\//);
       else expect(res.orderId).not.toBe("");
+    });
+
+    it("recommendations (PRD-013): capability gates the method; honest source, filtered, bounded results", async () => {
+      const { client, knownProductSlug, knownVariantId } = await factory();
+      if (!client.capabilities.recommendations) {
+        // Optional capability: without it the UI hides the widgets; a client may still expose a harmless method.
+        if (client.getRecommendations) {
+          const r = await client.getRecommendations({ intent: "related", productId: "__contract-unknown-product__" });
+          expect(r.items).toEqual([]);
+        }
+        return;
+      }
+      expect(typeof client.getRecommendations, "recommendations: true requires getRecommendations").toBe("function");
+      const get = client.getRecommendations!.bind(client);
+      const product = (await client.getProduct(knownProductSlug))!;
+      for (const intent of RECOMMENDATION_INTENTS) {
+        const r = await get({ intent, productId: product.id, limit: 3 });
+        expect(r.source, `source of ${intent} follows the intent (FR-013-02)`).toBe(intent);
+        expect(r.items.length).toBeLessThanOrEqual(3);
+        expect(new Set(r.items.map((s) => s.id)).size).toBe(r.items.length);
+        for (const s of r.items) {
+          expectSummary(s);
+          expect(s.id, "never recommends the product itself").not.toBe(product.id);
+          expect(s.inStock, "never recommends unavailable products").toBe(true);
+        }
+        const unknown = await get({ intent, productId: "__contract-unknown-product__" });
+        expect(unknown).toEqual({ items: [], source: intent });
+      }
+      const cart = await client.addToCart(undefined, knownVariantId, 1);
+      const inCart = new Set(cart.lines.map((l) => l.productId));
+      for (const intent of ["related", "complementary", "alsoBought"] as const) {
+        const fromCart = await get({ intent, cartId: cart.id });
+        for (const s of fromCart.items) expect(inCart.has(s.id), `${intent}: cart contents are excluded`).toBe(false);
+        const onPdp = await get({ intent, productId: product.id, cartId: cart.id });
+        for (const s of onPdp.items) expect(inCart.has(s.id), `${intent}: cart contents are excluded on the product page`).toBe(false);
+      }
+      expect((await get({ intent: "related", cartId: "__contract-unknown-cart__" })).items).toEqual([]);
+    });
+
+    it("addLinesToCart (optional) adds several lines in one call", async () => {
+      const { client, knownVariantId } = await factory();
+      if (!client.addLinesToCart) return;
+      const cart = await client.addLinesToCart(undefined, [{ variantId: knownVariantId, quantity: 2 }]);
+      expect(cart.lines.map((l) => [l.variantId, l.quantity])).toEqual([[knownVariantId, 2]]);
+      const again = await client.addLinesToCart(cart.id, [{ variantId: knownVariantId, quantity: 1 }]);
+      expect(again.id).toBe(cart.id);
+      expect(again.lines[0]!.quantity).toBe(3);
+      expectCartMath(again);
     });
 
     it("customer and content reads never throw", async () => {

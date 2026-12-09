@@ -15,5 +15,10 @@ Każdy PRD ma ten sam układ: Cel · Użytkownicy · Zakres · Wymagania (FR/NFR
 | [PRD-008](PRD-008-adapter-medusa.md) | Adapter Medusa | 7 | draft |
 | [PRD-009](PRD-009-adapter-shopify.md) | Adapter Shopify | 8 | draft |
 | [PRD-010](PRD-010-adapter-shopware.md) | Adapter Shopware 6 (zamiast Salesforce, ADR-007) | 9 | draft |
+| [PRD-012](PRD-012-shopify-showcase.md) | Trzy publiczne sklepy pokazowe Shopify, rynek US (ADR-009) | 8b | draft |
+| [PRD-013](PRD-013-recommendations.md) | Rekomendacje produktów, uczciwe etykiety (ADR-011) | 8b | draft |
+| [PRD-014](PRD-014-compliance-us-eu.md) | Zgodność z przepisami US/UE jako dane (ADR-010) | 8b | draft |
+| [PRD-016](PRD-016-live-store-medusa-aws.md) | Sklep na żywo: Medusa + Stripe + AWS, `dispute-sentinel` w Pythonie (ADR-013) | 8c | draft |
+| [PRD-015](PRD-015-accessibility.md) | Dostępność WCAG 2.2 AA, bramka CI, ACR (ADR-012) | 3b/8b | draft |
 
 Szablon nowego PRD: skopiuj dowolny i zachowaj sekcje. Skill: `ecomm-prd-writer`.

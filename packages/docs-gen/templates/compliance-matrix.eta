@@ -1,0 +1,50 @@
+<%~ it.header %>
+
+<% const m = it.manifest, h = it.h, c = it.compliance -%>
+<% const SEV = { block: "**block** — produkt nie trafi do sprzedaży", warn: "warn — ostrzeżenie w raporcie" } -%>
+<% const COMP = { ManufacturerInfo: "dane producenta", SafetyWarnings: "ostrzeżenia bezpieczeństwa", CeDeclaration: "CE i deklaracja zgodności", EnergyLabelEU: "etykieta energetyczna (strzałka przy cenie)", EnergyGuideUS: "etykieta EnergyGuide", ChargerPictogram: "piktogram ładowarki", FccInfo: "FCC ID / SDoC", Prop65Warning: "ostrzeżenie Prop 65", WarrantyLink: "gwarancja przed zakupem", BatteryInfo: "informacja o baterii", WeeeNotice: "odbiór zużytego sprzętu (WEEE)", JewelryDisclosure: "ujawnienia FTC (metal, kamienie)", AllergenStatement: "alergeny („Contains:”)", FoodInformation: "skład i wartości odżywcze", PerishableNotice: "produkt łatwo psujący się", PriceTaxNote: "cena netto + „plus applicable tax”", OmnibusPrice: "cena brutto + Omnibus", PrivacyChoicesLink: "„Your Privacy Choices” w stopce", GpcSignal: "obsługa sygnału GPC", ConsentBanner: "baner zgód przed tagami", FooterLegalLinks: "linki prawne w stopce (bez ODR)", ShippingInfo: "czas wysyłki na karcie produktu", ReviewsPolicy: "polityka opinii", WithdrawalFunction: "funkcja odstąpienia od umowy" } -%>
+# <%= m.project.name %> — macierz zgodności z przepisami
+
+> Generowane z profili `registry/compliance/` (rejestr <%= c ? c.registryVersion : it.registry.registryVersion %>), PRD-014, ADR-010. **To nie jest porada prawna.** Źródła i status ich weryfikacji: `docs/reference/compliance-us-eu.md` w repo fabryki (kolumna `legalRef`). Przed uruchomieniem sprzedaży wszystkie pozycje weryfikuje prawnik.
+
+<% if (!c || c.profiles.length === 0) { -%>
+Brak profili zgodności dla krajów sprzedaży (<%= h.list(m.market.countries) %>). Profile istnieją dla rynków: <%= it.registry.compliance.profiles.map((p) => p.label + " (`" + p.id + "`)").join(", ") || "—" %>.
+<% } else { -%>
+## Rynki i kategorie
+
+| Profil | Kraje sklepu | Prezentacja ceny | Dlaczego |
+|---|---|---|---|
+<% for (const p of c.profiles) { -%>
+| <%= p.label %> (`<%= p.id %>`) | <%= p.countries.join(", ") %> | <%= p.priceDisplay === "gross" ? "brutto (z VAT)" : "netto + podatek przy checkoutcie" %> | <%= h.cell(p.reason) %> |
+<% } -%>
+
+Kategorie produktów: <%= c.categories.map((x) => x.label + " (`" + x.id + "`)").join(", ") %>.
+<% for (const x of c.categories.filter((y) => y.id !== "all")) { -%>
+- <%= x.reason %>
+<% } -%>
+<% if (c.uncoveredCountries.length) { -%>
+
+> ❓ Do ustalenia: kraje bez profilu zgodności: <%= c.uncoveredCountries.join(", ") %>. Fabryka nie ma dla nich reguł — wymagania trzeba ustalić osobno.
+<% } -%>
+
+<% for (const p of c.profiles) { -%>
+<% const rules = c.rules.filter((r) => r.profile === p.id) -%>
+## Rynek: <%= p.label %> (`<%= p.id %>`)
+
+| Kategoria | Reguła | Wymóg | Komponent storefrontu | Dane / status | Waga | Podstawa |
+|---|---|---|---|---|---|---|
+<% for (const r of rules) { -%>
+<% const cat = c.categories.find((x) => x.id === r.category) -%>
+<% const scopeNote = r.productTypes ? " (typy: " + r.productTypes.join(", ") + ")" : r.exceptProductTypes ? " (bez typów: " + r.exceptProductTypes.join(", ") + ")" : "" -%>
+<% const cond = r.when ? "; gdy `" + r.when.field + "` " + r.when.op + (r.when.value !== undefined ? " " + (Array.isArray(r.when.value) ? (r.when.value.length > 4 ? "[UE]" : r.when.value.join(", ")) : String(r.when.value)) : "") : "" -%>
+<% const status = r.implementation === "planned" ? "⚠ komponent do zrobienia" : r.scope === "shop" ? "szablon (bez danych produktu)" : "metapola: " + r.fields.map((f) => "`ecomm." + f + "`").join(", ") + scopeNote + cond -%>
+| <%= cat ? cat.label : r.category %> | `<%= r.id %>` | <%= h.cell(r.label) %><%= r.since ? " (od " + r.since + ")" : "" %> | `<%= r.component %>` — <%= COMP[r.component] || r.component %> | <%= h.cell(status) %> | <%= r.scope === "shop" ? (r.severity === "block" ? "**block** — wymagane przed startem sprzedaży" : "warn — zalecane") : SEV[r.severity] %> | `<%= r.legalRef %>` |
+<% } -%>
+
+<% } -%>
+## Jak sprawdzić dane produktów
+
+- Reguły `block` zatrzymują produkt przy imporcie (`backend/`: `npm run import:products -- <plik.csv>`, raport w `out/import-report.json`). Reguły `warn` trafiają do raportu, produkt jest importowany.
+- Dane zgodności produktu to metapole `ecomm.compliance` (JSON) i `ecomm.food_info` (żywność) w Shopify. Storefront pokazuje sekcje według profilu **aktywnego rynku**.
+- W fabryce: `pnpm ecomm compliance-check <katalog.json> --manifest ecomm.manifest.yaml` (kod wyjścia ≠ 0 przy brakach `block`).
+<% } -%>

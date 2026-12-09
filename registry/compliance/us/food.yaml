@@ -1,0 +1,32 @@
+# USA — żywność: skład i wartości odżywcze w ecomm.food_info (FoodInfo), dane dostawy w ecomm.compliance.food.
+category: food
+rules:
+  - id: us.food-allergens.major
+    label: "Alergeny: 9 głównych według FALCPA + FASTER Act (pusta lista = brak głównych alergenów)"
+    legalRef: us.food-allergens
+    scope: product
+    severity: block
+    component: AllergenStatement
+    fields: [food_info.allergens]
+    allowEmpty: [food_info.allergens]
+  - id: us.food-allergens.ingredients
+    label: "Skład przed zakupem (dobra praktyka online)"
+    legalRef: us.food-allergens
+    scope: product
+    severity: warn
+    component: FoodInformation
+    fields: [food_info.ingredients]
+  - id: us.food-allergens.nutrition
+    label: "Wartości odżywcze jako tekst (tabela HTML)"
+    legalRef: us.food-allergens
+    scope: product
+    severity: warn
+    component: FoodInformation
+    fields: [food_info.nutrition]
+  - id: us.mail-order.perishable
+    label: "Produkt łatwo psujący się: oznaczenie i warunki przechowywania (okna i ograniczenia dostawy)"
+    legalRef: us.mail-order
+    scope: product
+    severity: warn
+    component: PerishableNotice
+    fields: [compliance.food.perishable, compliance.food.storage]

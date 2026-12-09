@@ -3,7 +3,10 @@
 Pliki workspace'u pnpm repo sklepu, które generator kopiuje bez zmian.
 
 - `pnpm-lock.yaml` — lockfile workspace'u sklepu (`.`, `packages/storefront-kit`, `packages/template-atelier`, `packages/commerce-clients/woocommerce`, `storefront`).
-  Nie zależy od sluga sklepu, więc jest wspólny dla wszystkich sklepów. Kontrakt powtarzalności
+  Nie zależy od sluga sklepu, więc jest wspólny dla wszystkich sklepów.
+- `shopify/pnpm-lock.yaml` — lockfile sklepów Shopify: zamiast klienta WooCommerce jest `packages/commerce-clients/shopify`
+  (`vendoredFor` / `lockfileFor` w `packages/generator-core/src/plan.ts`). Odświeżasz go tak samo, generując
+  `fixtures/manifests/showcase-electronics.yaml`. Kontrakt powtarzalności
   (docs/02-determinism.md) wymaga lockfile'a w starterach.
 
 Odświeżenie po zmianie zależności w `starters/storefront`, `templates/atelier`, `packages/storefront-kit`

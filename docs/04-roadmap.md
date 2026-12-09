@@ -14,6 +14,8 @@ Kolejność wynika z zależności: **wszystko zależy od manifestu**, a dokument
 | **6. Bootstrap lokalny** | repo sklepu | `ecomm publish` (lokalnie, `D:/projekty/ecomm-shops/`), `ecomm list`, `pnpm check` w sklepie | 3 |
 | **7. Adapter Medusa** | druga platforma | backend Medusa + klient + ten sam `atelier` | 5 |
 | **8. Adapter Shopify** | SaaS | Storefront API + checkout Shopify + import Admin API | 5 |
+| **8b. Showcase Shopify (US)** | 3 publiczne sklepy na rekrutację | PRD-012–015: rynek US + profil UE dla elektroniki, compliance jako dane, rekomendacje, WCAG 2.2 AA w CI, 3 repa publiczne z demo (`docs/showcase/`) | 8, 3b |
+| **8c. Sklep na żywo (Medusa + AWS)** | Voltaic Supply publicznie, płatności i spory | PRD-016: Medusa v2 + Stripe (test) na AWS (CDK, ECS, RDS), usługa `dispute-sentinel` (Python, Lambda, SQS), widżet sporów w adminie | 7, 8b |
 | **9. Adapter Shopware** | mid-market/B2B | Shopware 6 w Dockerze + Store API + B2B | 5 |
 | **10. Enrichment** (opcja) | teksty | `ecomm enrich` z zapisem do `content/` | 3 |
 | **11. Pilot** | realny sklep | Q1 rozstrzygnięte, wkład wg `03-intake-data-spec.md`, sklep wygenerowany i odebrany | 5 (+ platforma pilota) |

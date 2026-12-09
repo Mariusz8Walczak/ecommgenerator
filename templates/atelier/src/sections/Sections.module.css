@@ -30,7 +30,7 @@
 .tileLabel { position: absolute; left: var(--space-3); bottom: var(--space-3); background: var(--color-bg); padding: var(--space-2) var(--space-4); border-radius: var(--radius-button); display: grid; font-size: var(--text-sm); }
 .tileLabel span { font-size: var(--text-xs); color: var(--color-text-muted); }
 
-.carousel { list-style: none; margin: 0; padding: 0 0 var(--space-3); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, calc((100% - 3 * var(--space-4)) / var(--grid-columns))); gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.carousel { list-style: none; margin: 0 -4px; padding: 4px 4px var(--space-3); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, calc((100% - 3 * var(--space-4)) / var(--grid-columns))); gap: var(--space-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 @media (max-width: 899px) { .carousel { grid-auto-columns: 68%; } }
 .carousel > li { scroll-snap-align: start; }
 
@@ -73,4 +73,9 @@
 
 .newsletter { text-align: center; padding: var(--space-7) var(--space-5); background: var(--color-surface); border-radius: var(--radius-card); display: grid; justify-items: center; gap: var(--space-2); }
 .newsletter p { color: var(--color-text-muted); max-width: 52ch; }
-.newsletterForm { display: flex; gap: var(--space-2); width: min(480px, 100%); }
+.newsletterForm { display: flex; flex-wrap: wrap; gap: var(--space-2); width: min(480px, 100%); text-align: left; }
+.newsletterForm .newsletterLabel { flex-basis: 100%; font-size: var(--text-sm); font-weight: 500; }
+.newsletterForm input { flex: 1 1 12rem; min-width: 0; }
+.newsletterForm .newsletterError { flex-basis: 100%; margin: 0; color: var(--color-sale); font-size: var(--text-sm); }
+.carouselNav { display: flex; justify-content: flex-end; gap: var(--space-1); margin: calc(var(--space-3) * -1) 0 var(--space-2); }
+.carouselNav button:disabled { opacity: 0.35; cursor: default; }

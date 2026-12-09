@@ -1,0 +1,30 @@
+{
+  "currency": "PLN",
+  "baseCountry": "PL",
+  "sellingCountries": [
+    "PL"
+  ],
+  "pricesIncludeTax": true,
+  "taxRates": [
+    {
+      "country": "PL",
+      "rate": "23.0000",
+      "name": "VAT 23%",
+      "class": ""
+    }
+  ],
+  "pages": [
+    {
+      "slug": "regulamin",
+      "title": "Regulamin"
+    },
+    {
+      "slug": "polityka-prywatnosci",
+      "title": "Polityka prywatności"
+    }
+  ],
+  "payments": [
+    "bacs",
+    "ecomm_p24"
+  ]
+}

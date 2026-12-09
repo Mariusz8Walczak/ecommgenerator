@@ -1,6 +1,9 @@
 import type { PresetDefinition } from "../types.js";
+import { urlsFor } from "../../routing/paths.js";
 import type { HomeSectionConfig } from "../../sections/types.js";
 import home from "./home.json" with { type: "json" };
+
+const pl = urlsFor("pl-PL");
 
 export const pressSoda: PresetDefinition = {
   id: "press-soda",
@@ -13,8 +16,8 @@ export const pressSoda: PresetDefinition = {
   listingCardVariant: "classic",
   home: home as HomeSectionConfig[],
   headerLinks: [
-    { label: "Zestawy", href: "/kategoria/zestawy" },
-    { label: "Kaucja", href: "/strona/dostawa-i-zwroty" },
+    { label: "Zestawy", href: pl.category("zestawy") },
+    { label: "Kaucja", href: pl.page(pl.pages.shippingReturns) },
   ],
   productUsps: [
     { icon: "return", text: "Butelki w systemie kaucyjnym — 0,50 zł" },

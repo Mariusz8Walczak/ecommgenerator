@@ -1,5 +1,6 @@
 export * from "./schema.js";
-export { loadRegistry, checkRegistry, RegistryError, FACTORY_ROOT, DEFAULT_REGISTRY_DIR } from "./load.js";
+export { loadRegistry, checkRegistry, legalRefsFor, RegistryError, FACTORY_ROOT, DEFAULT_REGISTRY_DIR } from "./load.js";
+export * from "./compliance.js";
 
 import type { Module, Preset, Registry, Template } from "./schema.js";
 

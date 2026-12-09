@@ -6,7 +6,7 @@ import { shopConfig } from "./shop.config";
 
 /** This platform has no adapter yet: the storefront runs on the preset's mock catalogue. Server-only. */
 const g = globalThis as unknown as { __commerce?: CommerceClient };
-export const commerce: CommerceClient = (g.__commerce ??= createMockClient(shopConfig.mockCatalog));
+export const commerce: CommerceClient = (g.__commerce ??= createMockClient(shopConfig.mockCatalog, shopConfig.locale));
 
 export const cartCookie = createCookie("cart", { path: "/", httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 30 });
 

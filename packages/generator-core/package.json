@@ -5,5 +5,5 @@
   "type": "module",
   "exports": { ".": "./src/index.ts" },
   "scripts": { "typecheck": "tsc -p tsconfig.json" },
-  "dependencies": { "@ecomm/manifest": "workspace:*", "@ecomm/registry": "workspace:*", "@ecomm/recommender": "workspace:*", "@ecomm/docs-gen": "workspace:*", "@ecomm/taskplan": "workspace:*", "yaml": "2.9.1" }
+  "dependencies": { "@ecomm/manifest": "workspace:*", "@ecomm/registry": "workspace:*", "@ecomm/recommender": "workspace:*", "@ecomm/docs-gen": "workspace:*", "@ecomm/taskplan": "workspace:*", "@ecomm/storefront-kit": "workspace:*", "@ecomm/template-atelier": "workspace:*", "yaml": "2.9.1" }
 }

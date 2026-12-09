@@ -20,6 +20,7 @@ import type {
   ShippingMethod,
 } from "../types.js";
 import { MOCK_PICKUP_POINTS, searchMockPickupPoints } from "./pickup-points.js";
+import { emptyRecommendations, filterRecommendations, mergeRanked, recommendationLimit, type RecommendationQuery, type Recommendations } from "../recommendations.js";
 
 export interface MockCatalog {
   currency: string;
@@ -32,7 +33,21 @@ export interface MockCatalog {
   shippingMethods: ShippingMethod[];
   /** Shipping methods that never become free (e.g. own furniture transport). */
   alwaysPaidShipping?: string[];
+  /** Language of the catalogue copy (names, facets, payment methods). Default Polish; drives name collation. */
+  language?: string;
+  /** "In stock" facet (code/value appear in listing URLs). Default Polish: dostepnosc=w-magazynie. */
+  availabilityFacet?: { code: string; label: string; value: string; valueLabel: string };
+  /** Payment methods offered at checkout. Default: Polish methods (Przelewy24, bank transfer). */
+  paymentMethods?: PaymentMethod[];
 }
+
+const PL_AVAILABILITY = { code: "dostepnosc", label: "Dostępność", value: "w-magazynie", valueLabel: "Dostępne od ręki" };
+const PL_PAYMENTS: PaymentMethod[] = [
+  { id: "przelewy24", label: "Przelewy24 (BLIK, szybki przelew)", kind: "redirect" },
+  { id: "bank-transfer", label: "Przelew tradycyjny", kind: "offline" },
+];
+/** Attribute codes shown as the product card subtitle (brand), per catalogue language. */
+const BRAND_CODES = ["marka", "brand"];
 
 const DEFAULT_CAPABILITIES: Capabilities = {
   wishlist: true,
@@ -42,6 +57,7 @@ const DEFAULT_CAPABILITIES: Capabilities = {
   customerAccounts: true,
   b2bPrices: false,
   checkout: "headless",
+  recommendations: true,
 };
 
 interface CartState {
@@ -68,6 +84,14 @@ export class MockCommerceClient implements CommerceClient {
     capabilities: Partial<Capabilities> = {},
   ) {
     this.capabilities = { ...DEFAULT_CAPABILITIES, ...capabilities };
+  }
+
+  private get availability() {
+    return this.catalog.availabilityFacet ?? PL_AVAILABILITY;
+  }
+
+  private get collation(): string {
+    return this.catalog.language ?? "pl";
   }
 
   async listCategories(): Promise<Category[]> {
@@ -101,7 +125,7 @@ export class MockCommerceClient implements CommerceClient {
     }
     for (const [code, values] of Object.entries(query.filters ?? {})) {
       if (code === ignoreFacet || values.length === 0) continue;
-      if (code === "dostepnosc") {
+      if (code === this.availability.code) {
         list = list.filter((p) => p.variants.some((v) => v.inStock));
         continue;
       }
@@ -128,7 +152,7 @@ export class MockCommerceClient implements CommerceClient {
         list.sort((a, b) => Number(b.badges.includes("new")) - Number(a.badges.includes("new")) || b.id.localeCompare(a.id));
         break;
       case "name":
-        list.sort((a, b) => a.name.localeCompare(b.name, "pl"));
+        list.sort((a, b) => a.name.localeCompare(b.name, this.collation));
         break;
       default:
         break;
@@ -175,14 +199,15 @@ export class MockCommerceClient implements CommerceClient {
     for (const [code, def] of [...attrDefs].sort((x, y) => x[0].localeCompare(y[0]))) {
       const scoped = this.filterProducts(query, code);
       const values = [...def.values]
-        .sort((x, y) => x[1].localeCompare(y[1], "pl"))
+        .sort((x, y) => x[1].localeCompare(y[1], this.collation))
         .map(([value, label]) => ({ value, label, count: scoped.filter((p) => p.attributes?.some((a) => a.code === code && a.value === value)).length }))
         .filter((v) => v.count > 0);
       if (values.length > 0) attrFacets.push({ code, label: def.label, type: "list", values });
     }
     facets.unshift(...attrFacets);
-    const inStock = this.filterProducts(query, "dostepnosc").filter((p) => p.variants.some((v) => v.inStock)).length;
-    facets.push({ code: "dostepnosc", label: "Dostępność", type: "list", values: [{ value: "w-magazynie", label: "Dostępne od ręki", count: inStock }] });
+    const av = this.availability;
+    const inStock = this.filterProducts(query, av.code).filter((p) => p.variants.some((v) => v.inStock)).length;
+    facets.push({ code: av.code, label: av.label, type: "list", values: [{ value: av.value, label: av.valueLabel, count: inStock }] });
     return facets;
   }
 
@@ -311,10 +336,7 @@ export class MockCommerceClient implements CommerceClient {
   }
 
   async getPaymentMethods(_cartId?: string): Promise<PaymentMethod[]> {
-    return [
-      { id: "przelewy24", label: "Przelewy24 (BLIK, szybki przelew)", kind: "redirect" },
-      { id: "bank-transfer", label: "Przelew tradycyjny", kind: "offline" },
-    ];
+    return this.catalog.paymentMethods ?? PL_PAYMENTS;
   }
 
   async startCheckout(cartId: string, input: CheckoutInput): Promise<CheckoutStart> {
@@ -328,6 +350,55 @@ export class MockCommerceClient implements CommerceClient {
     const orderId = `order-${s.id}`;
     this.carts.delete(s.id);
     return { kind: "next-step", step: "confirmation", orderId };
+  }
+
+  async addLinesToCart(cartId: string | undefined, lines: { variantId: string; quantity: number }[]): Promise<Cart> {
+    for (const l of lines) if (!this.findVariant(l.variantId)) throw new Error(`Unknown variant ${l.variantId}`);
+    let id = cartId;
+    let cart: Cart | null = null;
+    for (const l of lines) {
+      cart = await this.addToCart(id, l.variantId, l.quantity);
+      id = cart.id;
+    }
+    return cart ?? this.getCart(cartId);
+  }
+
+  // ---- recommendations (PRD-013 FR-013-08) ----
+
+  /**
+   * Deterministic rules over the fixture catalogue, honest sources only:
+   * - related: products sharing a category with the seed(s), ranked by the number of shared tags (attribute
+   *   code=value pairs) and then by slug -> source "related" ("You may also like");
+   * - complementary: the hand-curated `relatedIds` of the fixture (same data as Shopify ecomm.related) -> "complementary";
+   * - alsoBought / buyAgain / compatible: the mock has no orders, customers or compatibility data -> empty, so the
+   *   UI hides those widgets instead of faking social proof (ADR-011).
+   * Excludes the seeds, cart contents and out-of-stock products (FR-013-05).
+   */
+  async getRecommendations(query: RecommendationQuery): Promise<Recommendations> {
+    const limit = recommendationLimit(query.limit);
+    const cart = query.cartId ? this.carts.get(query.cartId) : undefined;
+    const cartProducts = (cart?.lines ?? []).map((l) => ({ lineId: l.id, productId: this.findVariant(l.variantId)?.product.id })).filter((l): l is { lineId: string; productId: string } => !!l.productId);
+    const seedIds = query.productId
+      ? [query.productId]
+      : cartProducts.filter((l) => !query.cartLineIds || query.cartLineIds.includes(l.lineId)).map((l) => l.productId);
+    const seeds = [...new Set(seedIds)].map((id) => this.catalog.products.find((p) => p.id === id)).filter((p): p is Product => !!p);
+    const empty = emptyRecommendations(query.intent);
+    if (seeds.length === 0) return empty;
+    const exclude = [...seeds.map((s) => s.id), ...cartProducts.map((l) => l.productId)];
+    let ranked: string[];
+    if (query.intent === "related") ranked = mergeRanked(seeds.map((s) => this.relatedByRule(s)));
+    else if (query.intent === "complementary") ranked = mergeRanked(seeds.map((s) => s.relatedIds));
+    else return empty;
+    return { items: filterRecommendations(await this.getProductsByIds(ranked), exclude, limit), source: empty.source };
+  }
+
+  private relatedByRule(seed: Product): string[] {
+    const tags = new Set((seed.attributes ?? []).map((a) => `${a.code}=${a.value}`));
+    return this.catalog.products
+      .filter((p) => p.id !== seed.id && p.categoryIds.some((c) => seed.categoryIds.includes(c)))
+      .map((p) => ({ p, shared: (p.attributes ?? []).filter((a) => tags.has(`${a.code}=${a.value}`)).length }))
+      .sort((a, b) => b.shared - a.shared || (a.p.slug < b.p.slug ? -1 : a.p.slug > b.p.slug ? 1 : 0))
+      .map((x) => x.p.id);
   }
 
   // ---- customer ----
@@ -380,7 +451,7 @@ export function toSummary(p: Product): ProductSummary {
   if (cheapest.lowestPrice30d) s.lowestPrice30d = cheapest.lowestPrice30d;
   if (cheapest.unitPrice) s.unitPrice = cheapest.unitPrice;
   if (p.variants.length === 1 && p.variants[0]!.inStock) s.quickAddVariantId = p.variants[0]!.id;
-  const brand = p.attributes?.find((a) => a.code === "marka");
+  const brand = p.attributes?.find((a) => BRAND_CODES.includes(a.code));
   if (brand) s.subtitle = brand.valueLabel;
   if (p.rating) s.rating = p.rating;
   return s;

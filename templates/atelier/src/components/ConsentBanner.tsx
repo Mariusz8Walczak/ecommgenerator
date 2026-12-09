@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useStorefront } from "../context/StorefrontContext.js";
+import { gpcEnabled } from "./Compliance.js";
 import ui from "./ui.module.css";
 import styles from "./ConsentBanner.module.css";
 
@@ -18,7 +19,9 @@ export function ConsentBanner({ onChange }: { onChange?: (s: ConsentState) => vo
     setVisible(window.localStorage.getItem(KEY) === null);
   }, []);
   if (!visible) return null;
-  const decide = (s: ConsentState) => {
+  const decide = (choice: ConsentState) => {
+    // GPC (FR-014-07): a Global Privacy Control signal is an opt-out of sale/sharing - marketing stays off.
+    const s = gpcEnabled() ? { ...choice, marketing: false } : choice;
     window.localStorage.setItem(KEY, JSON.stringify(s));
     onChange?.(s);
     setVisible(false);
@@ -28,7 +31,7 @@ export function ConsentBanner({ onChange }: { onChange?: (s: ConsentState) => vo
       <div>
         <h2 className={styles.title}>{t("consent.title")}</h2>
         <p className={styles.body}>
-          {t("consent.body")} <Link to={urls.page("polityka-prywatnosci")}>{t("footer.privacy")}</Link>
+          {t("consent.body")} <Link to={urls.page(urls.pages.privacy)}>{t("footer.privacy")}</Link>
         </p>
       </div>
       <div className={styles.actions}>

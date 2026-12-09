@@ -1,0 +1,332 @@
+{
+  "taskplanVersion": 1,
+  "project": {
+    "slug": "voltaic-supply",
+    "name": "Voltaic Supply",
+    "description": "E-commerce shop Voltaic Supply on Shopify with the atelier storefront (preset circuit-spec)."
+  },
+  "anchor": {
+    "title": "Voltaic Supply - shop v1",
+    "description": "Generated from ecomm.manifest.yaml by Ecommgenerator. Epics follow delivery phases; issues come from registry modules, the platform and open questions."
+  },
+  "epics": [
+    {
+      "key": "epic.discovery",
+      "title": "Discovery",
+      "description": "Close every open question from the manifest (fields marked unknown) and confirm scope with the client.",
+      "issues": [
+        {
+          "key": "issue.discovery.clarify-project-client-nip",
+          "type": "task",
+          "title": "Clarify manifest field project.client.nip",
+          "description": "The field `project.client.nip` (wizard step A, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-project-client-address",
+          "type": "task",
+          "title": "Clarify manifest field project.client.address",
+          "description": "The field `project.client.address` (wizard step A, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-project-owner",
+          "type": "task",
+          "title": "Clarify manifest field project.owner",
+          "description": "The field `project.owner` (wizard step A, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-catalog-productdata-samplefile",
+          "type": "task",
+          "title": "Clarify manifest field catalog.productData.sampleFile",
+          "description": "The field `catalog.productData.sampleFile` (wizard step B, recommended) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "medium",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-brand-logo",
+          "type": "task",
+          "title": "Clarify manifest field brand.logo",
+          "description": "The field `brand.logo` (wizard step F, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-legal-accessibility",
+          "type": "task",
+          "title": "Clarify manifest field legal.accessibility",
+          "description": "The field `legal.accessibility` (wizard step H, recommended) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "medium",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-integrations-analytics-ga4",
+          "type": "task",
+          "title": "Clarify manifest field integrations.analytics.ga4",
+          "description": "The field `integrations.analytics.ga4` (wizard step I, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-integrations-analytics-gtm",
+          "type": "task",
+          "title": "Clarify manifest field integrations.analytics.gtm",
+          "description": "The field `integrations.analytics.gtm` (wizard step I, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-integrations-email",
+          "type": "task",
+          "title": "Clarify manifest field integrations.email",
+          "description": "The field `integrations.email` (wizard step I, recommended) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "medium",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.discovery.clarify-infra-domain",
+          "type": "task",
+          "title": "Clarify manifest field infra.domain",
+          "description": "The field `infra.domain` (wizard step J, required) is \"unknown\" in ecomm.manifest.yaml. Get the answer from the client, update the manifest and regenerate.",
+          "priority": "high",
+          "tags": [
+            "discovery",
+            "open-question"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.setup",
+      "title": "Setup",
+      "description": "Repository, environments, platform backend and storefront wiring.",
+      "issues": [
+        {
+          "key": "issue.setup.init-repo",
+          "type": "task",
+          "title": "Initialize the shop repository",
+          "description": "git init, first commit of the generated files, `pnpm install` and `pnpm ecomm verify` = 0.",
+          "priority": "high",
+          "tags": [
+            "repo",
+            "setup"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.setup.provision-shopify",
+          "type": "task",
+          "title": "Provision the Shopify backend",
+          "description": "Local Shopify environment for this shop (store and API credentials). The factory adapter is available; until then the storefront runs on the mock CommerceClient.",
+          "priority": "high",
+          "tags": [
+            "platform",
+            "setup",
+            "shopify"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.setup.storefront-client",
+          "type": "task",
+          "title": "Connect the storefront to Shopify",
+          "description": "Replace the mock CommerceClient in storefront/app/lib/commerce.server.ts with the Shopify client and keep capabilities in sync.",
+          "priority": "high",
+          "tags": [
+            "setup",
+            "shopify",
+            "storefront"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.catalog",
+      "title": "Catalog",
+      "description": "Categories, products, attributes, prices and media on the platform.",
+      "issues": [
+        {
+          "key": "issue.catalog.categories",
+          "type": "task",
+          "title": "Create the category tree",
+          "description": "Create 3 top-level categories from catalog.categories with slugs and SEO descriptions.",
+          "priority": "medium",
+          "tags": [
+            "catalog"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.catalog.import-products",
+          "type": "task",
+          "title": "Import products",
+          "description": "Import products from source \"csv\" (SKU range <50); validate variants, prices and media against the sample.",
+          "priority": "high",
+          "tags": [
+            "catalog",
+            "migration"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.catalog.catalog-filters-attributes",
+          "type": "task",
+          "title": "Map filterable attributes",
+          "description": "Map catalog.attributes to platform attributes, check value coverage across products and configure facets.",
+          "priority": "medium",
+          "tags": [
+            "catalog",
+            "module"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.catalog.legal-omnibus-price-history",
+          "type": "task",
+          "title": "Enable Omnibus 30-day lowest price",
+          "description": "Record price history on the backend and expose the lowest 30-day price to the storefront Price component.",
+          "priority": "high",
+          "tags": [
+            "catalog",
+            "legal",
+            "module"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.checkout",
+      "title": "Checkout",
+      "description": "Payments, shipping, invoicing and the headless checkout flow.",
+      "issues": [
+        {
+          "key": "issue.checkout.payment-shopify-payments-enable",
+          "type": "task",
+          "title": "Enable Shopify Payments (test mode on dev stores)",
+          "description": "Settings -> Payments in the Shopify admin; place a test order with a test card.",
+          "priority": "high",
+          "tags": [
+            "checkout",
+            "module",
+            "payment"
+          ],
+          "blockedBy": []
+        },
+        {
+          "key": "issue.checkout.tax-shopify-tax-configure",
+          "type": "task",
+          "title": "Configure Shopify Tax registrations",
+          "description": "Settings -> Taxes and duties: add US state registrations (nexus) and verify tax on a test order.",
+          "priority": "high",
+          "tags": [
+            "checkout",
+            "module",
+            "tax"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.content",
+      "title": "Content",
+      "description": "Pages, legal documents, consent and marketing content.",
+      "issues": [
+        {
+          "key": "issue.content.legal-documents",
+          "type": "task",
+          "title": "Publish legal documents",
+          "description": "Terms (draft-for-lawyer), privacy policy (draft-for-lawyer) and returns (draft-for-lawyer) pages, linked in the footer and checkout.",
+          "priority": "high",
+          "tags": [
+            "content",
+            "legal"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.qa",
+      "title": "QA",
+      "description": "End-to-end tests of every requirement and order path.",
+      "issues": [
+        {
+          "key": "issue.qa.e2e-order-paths",
+          "type": "task",
+          "title": "Test all order paths end to end",
+          "description": "Every payment x shipping combination, emails, invoices; each REQ-* from docs/01-prd.md checked.",
+          "priority": "high",
+          "tags": [
+            "qa",
+            "test"
+          ],
+          "blockedBy": []
+        }
+      ]
+    },
+    {
+      "key": "epic.launch",
+      "title": "Launch",
+      "description": "Domain, analytics, monitoring and go-live.",
+      "issues": [
+        {
+          "key": "issue.launch.go-live",
+          "type": "task",
+          "title": "Go live",
+          "description": "Point the production domain to production, enable analytics after consent, monitoring and backups (docs/05-launch-checklist.md).",
+          "priority": "high",
+          "tags": [
+            "launch"
+          ],
+          "blockedBy": [
+            "issue.qa.e2e-order-paths"
+          ]
+        }
+      ]
+    }
+  ]
+}

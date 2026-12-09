@@ -1,6 +1,9 @@
 import type { PresetDefinition } from "../types.js";
+import { urlsFor } from "../../routing/paths.js";
 import type { HomeSectionConfig } from "../../sections/types.js";
 import home from "./home.json" with { type: "json" };
+
+const pl = urlsFor("pl-PL");
 
 export const remedyHerbal: PresetDefinition = {
   id: "remedy-herbal",
@@ -13,8 +16,8 @@ export const remedyHerbal: PresetDefinition = {
   listingCardVariant: "classic",
   home: home as HomeSectionConfig[],
   headerLinks: [
-    { label: "Jak parzyć", href: "/blog/jak-parzyc-ziola" },
-    { label: "O zielarni", href: "/strona/o-nas" },
+    { label: "Jak parzyć", href: pl.post("jak-parzyc-ziola") },
+    { label: "O zielarni", href: pl.page(pl.pages.about) },
   ],
   productUsps: [
     { icon: "leaf", text: "Susz z polskich upraw, partia na etykiecie" },

@@ -1,0 +1,58 @@
+{
+  "storeName": "Voltaic Supply",
+  "currency": "USD",
+  "baseCountry": "US",
+  "sellingCountries": [
+    "DE",
+    "US"
+  ],
+  "pricesIncludeTax": false,
+  "locale": "en-US",
+  "weightUnit": "POUNDS",
+  "markets": [
+    {
+      "handle": "us",
+      "name": "United States",
+      "countries": [
+        "US"
+      ],
+      "currency": "USD"
+    },
+    {
+      "handle": "de",
+      "name": "Germany",
+      "countries": [
+        "DE"
+      ],
+      "currency": "EUR"
+    }
+  ],
+  "pages": [
+    {
+      "handle": "terms-of-service",
+      "title": "Terms of Service",
+      "body": "<p>Terms of Service: placeholder for the client's text (draft for legal review).</p>"
+    },
+    {
+      "handle": "privacy-policy",
+      "title": "Privacy Policy",
+      "body": "<p>Privacy Policy: placeholder for the client's text (draft for legal review).</p>"
+    },
+    {
+      "handle": "returns",
+      "title": "Returns",
+      "body": "<p>Returns and refunds: placeholder for the client's text (draft for legal review).</p>"
+    }
+  ],
+  "discounts": [
+    {
+      "code": "WELCOME10",
+      "title": "Welcome: 10% off the first order",
+      "percentage": 10
+    }
+  ],
+  "storefrontToken": {
+    "title": "ecomm-storefront"
+  },
+  "demo": "electronics"
+}

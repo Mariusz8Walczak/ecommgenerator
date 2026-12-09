@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ComplianceRegistry } from "./compliance.js";
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const exactVersion = z.string().regex(/^\d+\.\d+\.\d+$/, "Wersja musi być przypięta (x.y.z), bez ^, ~ i latest");
@@ -142,4 +143,6 @@ export interface Registry {
   modules: Module[];
   niches: Niches;
   rules: { platform: Rule[]; preset: Rule[] };
+  /** registry/compliance (ADR-010, PRD-014). Empty when the directory is absent. */
+  compliance: ComplianceRegistry;
 }

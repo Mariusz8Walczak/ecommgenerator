@@ -1,0 +1,23 @@
+{
+  "_comment": "Plik zespołu sklepu (owner: user): strefy, metody i koszty wysyłki. Generator go nie nadpisuje. Metoda z \"pickupPoint\": \"inpost\" wymaga wyboru paczkomatu w checkoucie (mu-plugin ecomm-inpost.php). Metody dopasowujemy po typie i tytule - zmiana tytułu doda nową metodę.",
+  "shippingZones": [
+    {
+      "name": "Polska",
+      "countries": [
+        "PL"
+      ],
+      "methods": [
+        {
+          "type": "flat_rate",
+          "title": "Kurier",
+          "cost": "19.99"
+        },
+        {
+          "type": "local_pickup",
+          "title": "Odbiór osobisty",
+          "cost": "0"
+        }
+      ]
+    }
+  ]
+}

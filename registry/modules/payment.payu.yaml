@@ -1,0 +1,21 @@
+id: payment.payu
+category: payment
+label: PayU
+brief: "Płatności online przez PayU: szybkie przelewy, BLIK, karty, Google Pay / Apple Pay i raty. Klient po złożeniu zamówienia przechodzi na stronę płatności PayU i wraca do sklepu."
+storefront: "Checkout headless: po złożeniu zamówienia przekierowanie na stronę płatności PayU (redirectUri), powrót na stronę podziękowania; status płatności wyłącznie z podpisanego powiadomienia PayU."
+configKeys: [PAYU_CLIENT_ID, PAYU_CLIENT_SECRET, PAYU_MD5_KEY, PAYU_POS_ID]
+implementations:
+  medusa: { support: custom, note: "Provider płatności Medusa dla PayU do napisania (REST API 2.1, OAuth + powiadomienia z podpisem)." }
+  shopify: { support: app, package: "PayU (dostawca płatności w Shopify)", note: "PayU wymienia integrację z Shopify na developers.payu.com/europe/plugins; instalacja i konfiguracja ręcznie w panelu Shopify." }
+  shopware: { support: custom, note: "PayU nie wymienia wtyczki Shopware 6 na developers.payu.com/europe/plugins (sprawdzone 2026-12-09) — integracja własna albo wtyczka społeczności do weryfikacji." }
+  woocommerce: { support: package, package: "mu-plugin ecomm-payu (fabryka)", note: "Własna bramka fabryki (REST API PayU 2.1) w backend/mu-plugins/ecomm-payu.php: powrót na storefront headless, dane dostępowe z .env (PAYU_POS_ID, PAYU_CLIENT_ID, PAYU_CLIENT_SECRET, PAYU_MD5_KEY, PAYU_SANDBOX). Oficjalna wtyczka „PayU GPO Payment for WooCommerce” (woo-payu-payment-gateway 2.12.3, wordpress.org, 2026-12-09) istnieje, ale wraca na stronę zamówienia WordPressa i trzyma klucze w bazie." }
+requirements:
+  - { area: checkout, text: "Klient może zapłacić przez PayU (przelew, BLIK, karta); po płatności wraca na stronę podziękowania ze statusem zamówienia." }
+  - { area: checkout, text: "Status zamówienia zmienia się na opłacone wyłącznie po powiadomieniu PayU COMPLETED z poprawnym podpisem (OpenPayu-Signature) oraz zgodną kwotą i walutą — nie z przekierowania." }
+  - { area: checkout, text: "Anulowana płatność PayU (CANCELED) oznacza nieopłacone zamówienie jako nieudane i pozwala zapłacić ponownie; powtórzone powiadomienia nie zmieniają już opłaconego zamówienia." }
+checklist:
+  - "PayU: transakcja testowa w sandboxie (secure.snd.payu.com) i jedna transakcja produkcyjna na małą kwotę (zwrócona)."
+  - "PayU: produkcyjne POS ID, client_id, client_secret i drugi klucz (MD5) w sekretach; PAYU_SANDBOX=0; adres powiadomień osiągalny z internetu."
+tasks:
+  - { key: configure, phase: checkout, priority: high, title: "Configure PayU payments", description: "Create sandbox and production POS credentials (PAYU_POS_ID, PAYU_CLIENT_ID, PAYU_CLIENT_SECRET, PAYU_MD5_KEY as secrets), enable the gateway and verify notification-based order status." }
+  - { key: test-payment, phase: qa, priority: high, title: "Test PayU payment flow end to end", description: "Sandbox payment, cancelled payment, abandoned payment, repeated notification and return to the thank-you page." }

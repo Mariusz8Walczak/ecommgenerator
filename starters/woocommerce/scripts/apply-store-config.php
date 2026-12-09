@@ -120,13 +120,13 @@ if ($terms) { ecomm_set_option('woocommerce_terms_page_id', (string) $terms->ID)
 $privacy = get_page_by_path('polityka-prywatnosci');
 if ($privacy) { ecomm_set_option('wp_page_for_privacy_policy', (string) $privacy->ID); }
 
-// Gateways enabled by modules (store.json "payments"): native ones and our mu-plugin gateways (ecomm_p24 is
-// offered at checkout only when its P24_* credentials are set). Plugin gateways are configured by their modules.
+// Gateways enabled by modules (store.json "payments"): native ones and our mu-plugin gateways (ecomm_p24 / ecomm_payu are
+// offered at checkout only when their P24_* / PAYU_* credentials are set). Plugin gateways are configured by their modules.
 foreach (($cfg['payments'] ?? ['bacs']) as $gateway) {
     $key = "woocommerce_{$gateway}_settings";
     $settings = get_option($key, []);
     if (($settings['enabled'] ?? 'no') !== 'yes') {
-        $titles = ['bacs' => 'Przelew tradycyjny', 'cod' => 'Płatność przy odbiorze', 'ecomm_p24' => 'Przelewy24'];
+        $titles = ['bacs' => 'Przelew tradycyjny', 'cod' => 'Płatność przy odbiorze', 'ecomm_p24' => 'Przelewy24', 'ecomm_payu' => 'PayU'];
         update_option($key, array_merge(is_array($settings) ? $settings : [], ['enabled' => 'yes', 'title' => $titles[$gateway] ?? $gateway]));
         WP_CLI::log("payment $gateway");
     }

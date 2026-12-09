@@ -1,4 +1,4 @@
-# Kanoniczny manifest sklepu — źródło prawdy dla ecommgenerator v0.4.1. Edytuj, potem: ecomm generate … --force
+# Kanoniczny manifest sklepu — źródło prawdy dla ecommgenerator v0.5.0. Edytuj, potem: ecomm generate … --force
 schemaVersion: 1
 project:
   slug: tlocznia-sad

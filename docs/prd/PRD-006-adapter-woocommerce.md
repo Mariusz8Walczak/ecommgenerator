@@ -61,6 +61,12 @@ Przelewy24 (FR-006-07, generator v0.3.0, rejestr 2026.12.2):
 - zamówienie jest opłacone wyłącznie po powiadomieniu `urlStatus` z poprawnym podpisem, zgodną kwotą/walutą/sessionId i udanym `transaction/verify`; powtórne powiadomienia są idempotentne, odrzucone trafiają do notatek zamówienia;
 - sprawdzone E2E na atrapie P24 (`starters/woocommerce/dev/fake-p24`, poza sklepami): koszyk → checkout przez storefront → strona P24 → powiadomienie → status `processing`; zły podpis lub kwota → zamówienie zostaje `pending` z notatką.
 
+PayU (FR-006-07, generator v0.5.0, rejestr 2026.12.4):
+- moduł `payment.payu` → własna bramka `mu-plugins/ecomm-payu.php` (id `ecomm_payu`, REST API PayU 2.1 — ściąga: `docs/reference/payu-api.md`); generator kopiuje ją i dopisuje `ecomm_payu` do `config/store.json` tylko przy tym module; oficjalna wtyczka `woo-payu-payment-gateway` 2.12.3 istnieje, ale wraca na stronę zamówienia WordPressa i trzyma klucze w bazie;
+- OAuth `client_credentials` (token w transiencie do wygaśnięcia), `POST /api/v2_1/orders` bez podążania za 302, `extOrderId = {id}-{losowe}`, `continueUrl` na storefront, `notifyUrl = /wp-json/ecomm/v1/payu/notify`;
+- zamówienie jest opłacone wyłącznie po powiadomieniu `COMPLETED` z poprawnym `OpenPayu-Signature` (hash surowej treści + drugi klucz, algorytm z nagłówka), zgodnym POS, `extOrderId`, `orderId` PayU, kwotą i walutą; `CANCELED` → `failed` (gdy ostatnia próba i nieopłacone); powtórzenia idempotentne; odrzucone → 400 + notatka;
+- sprawdzone E2E 2026-12-09 na atrapie (`starters/woocommerce/dev/fake-payu`, poza sklepami): Store API i storefront (`/zamowienie` pokazuje „PayU”) → strona PayU → powiadomienie → `processing`; zły podpis i zła kwota → `pending` z notatką; anulowanie → `failed`; powtórne powiadomienie → 200 bez zmian; Przelewy24 działa bez zmian.
+
 Import produktów (FR-006-05, generator v0.3.0):
 - `backend/importer/` + `scripts/import-products.sh`: źródło CSV (mapowanie kolumn w `config/product-mapping.json`, plik zespołu sklepu) albo obecny sklep WooCommerce (REST v3, klucz tylko do odczytu `CURRENT_WC_KEY`/`CURRENT_WC_SECRET`);
 - idempotentny po SKU (hash rekordu w `_ecomm_import_hash`): drugi przebieg = 0 zmian; zmiana ceny w CSV = 1 aktualizacja; `--dry-run` pokazuje plan bez zapisu;

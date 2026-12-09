@@ -3,7 +3,7 @@
     "path": ".env.example",
     "owner": "generated",
     "source": "gen:env-example",
-    "sha256": "9d1c06fd156dccbd57f2c6b160700b85dd4e7be050ff77a812ac83b429903023"
+    "sha256": "8eb84e391771090f84f3c0e7e5a94a9e1c8cf9e108c4b929e0fddaa650449ff5"
   },
   {
     "path": ".gitattributes",
@@ -27,13 +27,13 @@
     "path": "CLAUDE.md",
     "owner": "generated",
     "source": "docs-gen:shop-claude",
-    "sha256": "3438f9096d4f3f1f7c0ff4c5ad48b866967653ecbf86831c5828541d359ed68b"
+    "sha256": "3675d1a5a93f12dc993fff4d282c7181a7106c5f9df41706237b54f277d21042"
   },
   {
     "path": "README.md",
     "owner": "generated",
     "source": "docs-gen:shop-readme",
-    "sha256": "562e1f003f5bb350e341a1d1e2c8d27f509b6622d95ee36636668d5beb47ae48"
+    "sha256": "049ec374e068e2d694de535249042ba201e74a39e092a1da9b8ce675f89e4614"
   },
   {
     "path": "backend/.env.example",
@@ -159,37 +159,37 @@
     "path": "docs/00-brief.md",
     "owner": "generated",
     "source": "docs-gen:brief",
-    "sha256": "356fd429d0786c8123231b3bb3040988c79e974e69ac7c0514b8e700d83f406a"
+    "sha256": "80da9e8be7c112628cdef41f820728f43e8ed284ace6feacc3c35da4466c8469"
   },
   {
     "path": "docs/01-prd.md",
     "owner": "generated",
     "source": "docs-gen:prd",
-    "sha256": "5ad6b5cbb9c5a339a3e85165dbcd482d9fef92ae78877b7c74a3c64d8610d2c0"
+    "sha256": "9165caa5f46845c63a99b9061752dd22542070177adc5cccbefdcf56e4c2002b"
   },
   {
     "path": "docs/02-architecture.md",
     "owner": "generated",
     "source": "docs-gen:architecture",
-    "sha256": "35c2b17f76e6ac41fc7f38ab4ee2199a2869d4c8472b08908b5e070dcce01bdd"
+    "sha256": "de1e432873e8188889ce773c66fcc1e66cbf58724d3ce4203351c7afff953d09"
   },
   {
     "path": "docs/03-data-migration.md",
     "owner": "generated",
     "source": "docs-gen:data-migration",
-    "sha256": "019732be187eabf12404d2209bd530c948604eb91f00a39d0a057d9ced7319f9"
+    "sha256": "d3f506d7e287444ebd370a6b1079ef5161240db33200deafc49926e5a34dc099"
   },
   {
     "path": "docs/04-content-plan.md",
     "owner": "generated",
     "source": "docs-gen:content-plan",
-    "sha256": "fa0ff4adfd759b659561d9ff09955d3e85ab60b4dae6a29e328d709c712f3968"
+    "sha256": "cb0aa5a66172717412579eb91d39cc13945d12b2fd96dbf7f0d88d20606f7498"
   },
   {
     "path": "docs/05-launch-checklist.md",
     "owner": "generated",
     "source": "docs-gen:launch-checklist",
-    "sha256": "db80afdc617547719a1c3e23eb2b8488e73d725a8b29615133aedb694f1c739d"
+    "sha256": "b95bb739c52d6ded6a49e5b89e1968609491226b9c1d9ef3a6db1794e08469ae"
   },
   {
     "path": "docs/notes/README.md",
@@ -201,7 +201,7 @@
     "path": "ecomm.manifest.yaml",
     "owner": "generated",
     "source": "gen:manifest",
-    "sha256": "4ade93751c1ee5bfc078b344080dca6ad5aa1778dc4d9363be724b2d62ee0a5e"
+    "sha256": "ba1f2f4cec5ca8b059d3c0ace8f1a3d8e60be9a9390c6e8858aaa3a444f8dc03"
   },
   {
     "path": "package.json",
@@ -771,13 +771,13 @@
     "path": "pnpm-workspace.yaml",
     "owner": "generated",
     "source": "gen:pnpm-workspace",
-    "sha256": "7581e37a9195f4c3e13866f4dcd8b928162c6aa7cf79bf1637b26527f18c6723"
+    "sha256": "dcfed7a60ad6c3eb0b0cecc7cedc93a55f94404e422e8ece6c7db30cc8427bbb"
   },
   {
     "path": "storefront/app/brand-tokens.css",
     "owner": "generated",
     "source": "gen:brand-tokens",
-    "sha256": "1995ee66ba6afa244824adb51d764b634ace4b3174cf398f775b21da9116e53a"
+    "sha256": "d42fd2c655f6d417486a3c44c404ea0337ce4a8f2d81340d5b48837641533cc0"
   },
   {
     "path": "storefront/app/lib/commerce.server.ts",
@@ -795,13 +795,13 @@
     "path": "storefront/app/lib/preset-styles.ts",
     "owner": "generated",
     "source": "gen:preset-styles",
-    "sha256": "cab8e5ad01420ea8a72963c85c7a16e0a358d78643c5bfea10389db3905769f1"
+    "sha256": "c4c467ddf31d06882e816c9c0acf83e58fccd86de58f4200e97bc13551f0b8f1"
   },
   {
     "path": "storefront/app/lib/shop.config.ts",
     "owner": "generated",
     "source": "gen:shop-config",
-    "sha256": "79abc7efd8c5f6e101f7fc318b9c68994a470b99f7a5a9c28f10d41d04c99cb2"
+    "sha256": "f48d54f37a45aeb4fa2c0d58304cc83075a7ebc9271dc429dc02b3ec41bc667b"
   },
   {
     "path": "storefront/app/overrides/components.ts",
@@ -903,7 +903,7 @@
     "path": "storefront/vite.config.ts",
     "owner": "generated",
     "source": "gen:vite-config",
-    "sha256": "b4f36fdbe1b6664bec70077a54d81979d788bf19c582856918332cfec370ea5f"
+    "sha256": "c585f11790e956e1447443069bb6a62f0eaf74b5f92a60fe3fcb770693c212bd"
   },
   {
     "path": "taskplan.json",

@@ -420,6 +420,8 @@ const PAYMENT_DEFAULTS: Record<string, { kind: PaymentMethod["kind"]; pl: string
   cod: { kind: "on-delivery", pl: "Płatność przy odbiorze", en: "Cash on delivery" },
   // Factory mu-plugin gateway (backend/mu-plugins/ecomm-p24.php): Store API returns a P24 trnRequest redirect.
   ecomm_p24: { kind: "redirect", pl: "Przelewy24", en: "Przelewy24" },
+  // Factory mu-plugin gateway (backend/mu-plugins/ecomm-payu.php): Store API returns the PayU redirectUri.
+  ecomm_payu: { kind: "redirect", pl: "PayU", en: "PayU" },
 };
 
 export function toPaymentMethod(id: string, e: EcommCartExtension, cfg: MappingConfig = DEFAULT_MAPPING): PaymentMethod {

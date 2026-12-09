@@ -33,6 +33,7 @@ export const WOO_USER_COPIED: ReadonlyArray<{ from: string; to: string }> = [
 
 /** Starter files copied only when the shop has the module (mu-plugins written by the factory, not wordpress.org). */
 export const WOO_MODULE_FILES: Readonly<Record<string, readonly string[]>> = {
+  "payment.payu": ["mu-plugins/ecomm-payu.php"],
   "payment.przelewy24": ["mu-plugins/ecomm-p24.php"],
   "shipping.inpost": ["mu-plugins/ecomm-inpost.php"],
 };
@@ -91,6 +92,7 @@ export function wooStoreConfig(ctx: ShopContext): Record<string, unknown> {
   const payments: string[] = [];
   if (ctx.modules.some((x) => x.id === "payment.bank-transfer")) payments.push("bacs");
   if (ctx.modules.some((x) => x.id === "payment.przelewy24")) payments.push("ecomm_p24");
+  if (ctx.modules.some((x) => x.id === "payment.payu")) payments.push("ecomm_payu");
   return {
     currency,
     baseCountry: base,
@@ -149,6 +151,8 @@ export function wooReadme(ctx: ShopContext): string {
   ];
   const hasP24 = ctx.modules.some((x) => x.id === "payment.przelewy24");
   if (hasP24) lines.push("| `mu-plugins/ecomm-p24.php` | generator | bramka Przelewy24 (REST API v1): rejestracja transakcji, przekierowanie, opłacenie zamówienia tylko po zweryfikowanym powiadomieniu |");
+  const hasPayu = ctx.modules.some((x) => x.id === "payment.payu");
+  if (hasPayu) lines.push("| `mu-plugins/ecomm-payu.php` | generator | bramka PayU (REST API 2.1): utworzenie płatności, przekierowanie, opłacenie zamówienia tylko po podpisanym powiadomieniu COMPLETED |");
   const hasInpost = ctx.modules.some((x) => x.id === "shipping.inpost");
   if (hasInpost) lines.push("| `mu-plugins/ecomm-inpost.php` | generator | paczkomaty InPost: wyszukiwarka punktów dla storefrontu, wymagany wybór w checkoucie, paczkomat zapisany w zamówieniu |");
   lines.push("");
@@ -175,6 +179,19 @@ export function wooReadme(ctx: ShopContext): string {
       "- Adres powiadomień (urlStatus): `<WP_URL>/wp-json/ecomm/v1/p24/status` — musi być osiągalny z internetu (produkcja i sandbox).",
       "- Powrót klienta (urlReturn): `<STOREFRONT_ORIGIN>/dziekujemy/<id zamówienia>`.",
       "- Zamówienie zmienia status na opłacone wyłącznie po powiadomieniu z poprawnym podpisem i udanym `transaction/verify`; odrzucone powiadomienia trafiają do notatek zamówienia.",
+      "",
+    );
+  }
+  if (hasPayu) {
+    lines.push(
+      "## PayU",
+      "",
+      "Bramka `ecomm_payu` jest widoczna w checkoucie dopiero, gdy w `.env` są `PAYU_POS_ID`, `PAYU_CLIENT_SECRET` i `PAYU_MD5_KEY` (drugi klucz; `PAYU_CLIENT_ID` domyślnie = POS ID; `PAYU_SANDBOX=1` to sandbox `secure.snd.payu.com`, `0` produkcja). Wartości tylko w `.env` / menedżerze sekretów.",
+      "",
+      "- Adres powiadomień (notifyUrl): `<WP_URL>/wp-json/ecomm/v1/payu/notify` — musi być osiągalny z internetu (produkcja i sandbox).",
+      "- Powrót klienta (continueUrl): `<STOREFRONT_ORIGIN>/dziekujemy/<id zamówienia>`.",
+      "- Zamówienie zmienia status na opłacone wyłącznie po powiadomieniu `COMPLETED` z poprawnym podpisem `OpenPayu-Signature` (drugi klucz) i zgodną kwotą/walutą; `CANCELED` oznacza nieopłacone zamówienie jako nieudane. Odrzucone powiadomienia trafiają do notatek zamówienia.",
+      "- W punkcie płatności PayU zostaw włączony automatyczny odbiór płatności — inaczej płatność czeka w statusie `WAITING_FOR_CONFIRMATION`.",
       "",
     );
   }

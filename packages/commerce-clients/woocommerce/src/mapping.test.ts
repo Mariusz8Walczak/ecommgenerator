@@ -110,6 +110,7 @@ describe("shipping and payment", () => {
   it("known gateways get a kind, unknown default to redirect", () => {
     expect(toPaymentMethod("cod", {})).toEqual({ id: "cod", label: "Płatność przy odbiorze", kind: "on-delivery" });
     expect(toPaymentMethod("ecomm_p24", {})).toEqual({ id: "ecomm_p24", label: "Przelewy24", kind: "redirect" });
+    expect(toPaymentMethod("ecomm_payu", {})).toEqual({ id: "ecomm_payu", label: "PayU", kind: "redirect" });
     expect(toPaymentMethod("payu", {}).kind).toBe("redirect");
     expect(toPaymentMethod("payu", { payment_methods: { payu: { label: "PayU" } } }).label).toBe("PayU");
   });

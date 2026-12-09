@@ -1,5 +1,5 @@
 # Wersja rejestru (data + licznik). Każda zmiana w registry/ zmieniająca output = nowa wersja (docs/02-determinism.md).
-registryVersion: "2026.12.3"
+registryVersion: "2026.12.4"
 
 # Stała kolejność kategorii modułów przy składaniu dokumentów (FR-004-03), potem id.
 moduleCategories: [catalog, payment, shipping, invoicing, marketing, legal]

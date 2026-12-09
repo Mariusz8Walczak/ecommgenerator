@@ -1,0 +1,28 @@
+# Fake PayU for local E2E (TEST ONLY, never shipped to shops). Run with the shop's backend .env:
+#   docker compose -p ecomm-fake-payu -f <factory>/starters/woocommerce/dev/fake-payu/compose.yml --env-file <shop>/backend/.env --profile dev-payu up -d
+# (-p is required: the .env sets COMPOSE_PROJECT_NAME, which would put the fake into the shop project)
+# and in the shop's .env: PAYU_API_BASE=http://host.docker.internal:8097, FAKE_PAYU_PUBLIC_BASE=http://localhost:8097,
+# FAKE_PAYU_NOTIFY_REWRITE=<WP_URL>=>http://host.docker.internal:<WP_PORT>.
+name: ecomm-fake-payu
+
+services:
+  fake-payu:
+    image: node:24.21.0-alpine
+    profiles: ["dev-payu"]
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    environment:
+      PAYU_POS_ID: ${PAYU_POS_ID:?set PAYU_POS_ID}
+      PAYU_CLIENT_ID: ${PAYU_CLIENT_ID:-}
+      PAYU_CLIENT_SECRET: ${PAYU_CLIENT_SECRET:?set PAYU_CLIENT_SECRET}
+      PAYU_MD5_KEY: ${PAYU_MD5_KEY:?set PAYU_MD5_KEY}
+      FAKE_PAYU_PORT: "8080"
+      FAKE_PAYU_PUBLIC_BASE: ${FAKE_PAYU_PUBLIC_BASE:-http://localhost:8097}
+      FAKE_PAYU_NOTIFY_REWRITE: ${FAKE_PAYU_NOTIFY_REWRITE:-}
+    ports:
+      - "${FAKE_PAYU_PORT:-8097}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./:/app:ro

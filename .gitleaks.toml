@@ -1,0 +1,34 @@
+# gitleaks config for the factory repo (hand-written, not generated).
+# Default rule set + allowlists for known false positives. Every entry says why it is not a credential.
+title = "ecommgenerator gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Content hashes in generated lock files and package integrity checksums (snapshots and starters)"
+paths = [
+  '''(^|/)ecomm\.lock\.json$''',
+  '''(^|/)pnpm-lock\.yaml$''',
+]
+
+[[allowlists]]
+description = "Shopify metafield key names (key: \"lowest_price_30d\"), not credentials"
+targetRules = ["generic-api-key"]
+regexTarget = "match"
+regexes = [
+  '''^key:\s*"[a-z][a-z0-9]*(?:_[a-z0-9]+)+"$''',
+]
+
+[[allowlists]]
+description = "Tests that assert on the metafield key name lowest_price_30d (string literals inside expect calls)"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^packages/generator-core/src/ci\.test\.ts$''',
+  '''^starters/shopify/test/backend\.test\.ts$''',
+]
+
+[[allowlists]]
+description = "PayU public sandbox POS second key, published in the PayU developer docs; used only as a signature test vector"
+targetRules = ["generic-api-key"]
+paths = ['''^packages/generator-core/src/payu\.test\.ts$''']

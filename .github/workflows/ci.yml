@@ -1,0 +1,77 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Unit tests + golden snapshots (fixtures/snapshots), typecheck, registry and schema consistency.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: registry is valid
+        run: pnpm ecomm registry-check
+      - name: manifest.schema.json is up to date
+        run: |
+          pnpm schema:export
+          git diff --exit-code -- manifest.schema.json
+
+  determinism:
+    # Same manifest + generator version must give byte-identical output regardless of host time zone and locale
+    # (docs/02-determinism.md). Generates every fixture twice under different TZ/LANG and diffs the trees.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: generate twice and compare
+        run: |
+          set -eu
+          # Fixtures in out-of-scope niches must be refused (alcohol, tobacco and CBD are unsupported by design).
+          refused=" alcohol-wine "
+          for m in fixtures/manifests/*.yaml; do
+            name=$(basename "$m" .yaml)
+            case "$refused" in
+              *" $name "*)
+                if pnpm -s ecomm generate "$m" --out "$RUNNER_TEMP/r/$name" --force >/dev/null 2>&1; then
+                  echo "::error::$name should be refused but was generated"; exit 1
+                fi
+                echo "ok $name (refused as expected)"; continue ;;
+            esac
+            TZ=UTC LANG=C.UTF-8 LC_ALL=C.UTF-8 pnpm -s ecomm generate "$m" --out "$RUNNER_TEMP/a/$name" --force >/dev/null
+            TZ=Pacific/Kiritimati LANG=pl_PL.UTF-8 LC_ALL=pl_PL.UTF-8 pnpm -s ecomm generate "$m" --out "$RUNNER_TEMP/b/$name" --force >/dev/null
+            diff -r "$RUNNER_TEMP/a/$name" "$RUNNER_TEMP/b/$name"
+            pnpm -s ecomm verify "$RUNNER_TEMP/a/$name"
+            echo "ok $name"
+          done
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: gitleaks (full history, .gitleaks.toml)
+        run: docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/repo" zricethezav/gitleaks:v8.30.1 git /repo --config /repo/.gitleaks.toml --redact --verbose --exit-code 1

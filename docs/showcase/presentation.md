@@ -131,9 +131,9 @@ WCAG 2.2 AA is a **CI gate**, not a promise.
 
 | Check | Result |
 |---|---|
-| axe-core — 11 page types × 3 stores × 2 viewports, serious/critical | `[MEASURE]` (target: 0) |
-| Lighthouse Accessibility | `[MEASURE]` (target: 100) |
-| Keyboard-only journey: home → checkout | `[MEASURE]` (e2e) |
+| axe-core — Voltaic Supply: home, listing, product, cart × 375 / 1280 px, all impacts | **0 violations** (local measurement, 2026-12-10) · other stores and page types `[MEASURE]` (target: 0 serious/critical) |
+| Lighthouse Accessibility — Voltaic Supply home / listing / product | **100 / 100 / 100** (local measurement, 2026-12-10) |
+| Keyboard-only journey: home → category → filter → product → cart | **pass** at 375 and 1280 px, 0 console errors (local measurement, 2026-12-10) |
 | Manual: NVDA, VoiceOver macOS/iOS, TalkBack, 400 % zoom, forced colors | `[MEASURE: date]` |
 | Accessibility Conformance Report (VPAT 2.5 INT) | `[MEASURE: link]` |
 
@@ -187,14 +187,16 @@ Stripe ──webhook──► API Gateway ──► SQS (+DLQ) ──► Lambda 
 
 | Metric (mobile, lab) | Target | Measured |
 |---|---|---|
-| Lighthouse Performance — home / listing / product | ≥ 95 | `[MEASURE]` |
-| LCP — product page | < 2.0 s | `[MEASURE]` |
-| CLS — product page | < 0.05 | `[MEASURE]` |
+| Lighthouse Performance — home / listing / product | ≥ 95 | **98 / 98 / 98** (local measurement, 2026-12-10) |
+| LCP — product page | < 2.0 s | **2.0 s** — target not met yet (local measurement, 2026-12-10) |
+| CLS — product page | < 0.05 | **0** (local measurement, 2026-12-10) |
 | INP — product page | < 200 ms | `[MEASURE]` |
 | JavaScript — product page (gzip) | < 120 kB | `[MEASURE]` |
 | `git clone` → running store (mock mode) | < 5 min | `[MEASURE]` |
 
-<!-- NFR-012-01…04. Wszystkie liczby z Lighthouse CI, z linkiem do raportu. -->
+Measured locally on Voltaic Supply (Docker image + Caddy, HTTPS on localhost, CSP on, mock mode), Lighthouse 12.8.2 mobile emulation, headless Chrome, 2026-12-10 — not yet on the public URL. Raw reports: `shop-voltaic-supply/docs/reports/2026-12-10/`.
+
+<!-- NFR-012-01…04. Liczby lokalne (generator 0.6.1, ECOMMGEN-185); po wdrożeniu (VOLTAIC-SHOPIFY-5) zmierzyć na publicznym URL i podmienić. INP i rozmiar JS nie były mierzone. -->
 
 ---
 

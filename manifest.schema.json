@@ -914,6 +914,25 @@
           "x-level": "optional",
           "x-step": "J"
         },
+        "deploy": {
+          "anyOf": [
+            {
+              "const": "unknown",
+              "type": "string"
+            },
+            {
+              "enum": [
+                "docker-caddy",
+                "none"
+              ],
+              "type": "string"
+            }
+          ],
+          "description": "docker-caddy = Dockerfile + docker compose z Caddy (automatyczny HTTPS); pliki użytkownika, tworzone raz.",
+          "title": "Wdrożenie na własny serwer",
+          "x-level": "recommended",
+          "x-step": "J"
+        },
         "dnsManagedBy": {
           "anyOf": [
             {
@@ -1851,6 +1870,72 @@
           "title": "Cel sklepu",
           "type": "string",
           "x-level": "required",
+          "x-step": "A"
+        },
+        "license": {
+          "additionalProperties": false,
+          "description": "Generator tworzy plik LICENSE (plik użytkownika) tylko gdy wszystkie trzy pola są znane.",
+          "properties": {
+            "holder": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ],
+              "title": "Właściciel praw autorskich",
+              "x-level": "optional",
+              "x-step": "A"
+            },
+            "spdx": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "enum": [
+                    "MIT",
+                    "proprietary"
+                  ],
+                  "type": "string"
+                }
+              ],
+              "description": "MIT dla repozytoriów publicznych, proprietary dla klientów.",
+              "title": "Licencja kodu sklepu",
+              "x-level": "optional",
+              "x-step": "A"
+            },
+            "year": {
+              "anyOf": [
+                {
+                  "const": "unknown",
+                  "type": "string"
+                },
+                {
+                  "maximum": 2100,
+                  "minimum": 2000,
+                  "type": "integer"
+                }
+              ],
+              "description": "Podawany jawnie — generator nie czyta zegara.",
+              "title": "Rok praw autorskich",
+              "x-level": "optional",
+              "x-step": "A"
+            }
+          },
+          "required": [
+            "spdx",
+            "holder",
+            "year"
+          ],
+          "title": "Licencja repozytorium",
+          "type": "object",
+          "x-level": "optional",
           "x-step": "A"
         },
         "name": {

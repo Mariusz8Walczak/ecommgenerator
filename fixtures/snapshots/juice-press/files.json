@@ -3,7 +3,7 @@
     "path": ".env.example",
     "owner": "generated",
     "source": "gen:env-example",
-    "sha256": "52dc14dce0661db5178f50bc5538b7210a5ba6cc903922f89b0af9d1ffd59871"
+    "sha256": "ad3148a29370fa6ace69d7a8f79ff0e143d4376ce2347eb582af793315e38519"
   },
   {
     "path": ".gitattributes",
@@ -15,7 +15,7 @@
     "path": ".github/workflows/ci.yml",
     "owner": "generated",
     "source": "gen:ci-workflow",
-    "sha256": "861a443f4bc659f4397e7ce25b6dbf7cddb2816fc2921a63efbf0e903cca6905"
+    "sha256": "6ca322db341ef2e3517781475477c504774d52d19c506a9361ee56cd7d95ee74"
   },
   {
     "path": ".gitignore",
@@ -27,7 +27,7 @@
     "path": ".gitleaks.toml",
     "owner": "generated",
     "source": "gen:gitleaks",
-    "sha256": "d1eead2e24c9de6c5fdb3382fc7dd32ca01c0d16d5023af9b6e5b9209a986aeb"
+    "sha256": "19b75b77dbad8e6b0e886c37f5c7ad41e2052d6563404875413dcbfe5a034212"
   },
   {
     "path": ".nvmrc",
@@ -39,19 +39,19 @@
     "path": ".pre-commit-config.yaml",
     "owner": "generated",
     "source": "gen:pre-commit",
-    "sha256": "42305e10ff5a1b65e3ed71bcf0c770559e192e63f9725a35f055304d0e47f710"
+    "sha256": "a998d0bac8bcbbc84155f79610b64e378882e66a83edc9e867c06ef9c5a165fd"
   },
   {
     "path": "CLAUDE.md",
     "owner": "generated",
     "source": "docs-gen:shop-claude",
-    "sha256": "fe445eea56ca7f971e629084ed67fb0b30564b369bfbea90bb5c10e0a9540018"
+    "sha256": "5f34ad12d5076235f2702da5485fb333527ed240063b9178e41fad45ba5239dd"
   },
   {
     "path": "README.md",
     "owner": "generated",
     "source": "docs-gen:shop-readme",
-    "sha256": "b75963bca3fcddbdb7b3ece9bf3c41a72746168d80619d6c68d1248384dbeeaf"
+    "sha256": "59d2ad4096e83d978a41bffd1844dcb90126a0a9d4aeb451fd85aed06a57df49"
   },
   {
     "path": "backend/.env.example",
@@ -177,43 +177,43 @@
     "path": "docs/00-brief.md",
     "owner": "generated",
     "source": "docs-gen:brief",
-    "sha256": "d03d1d4979f26a67ee3ea0149360abbaaf3b9ed038bc4a8aa68dc71f089426de"
+    "sha256": "975dff57dd5b4727ed794620652dd8a6971f40c37a667c8e26061f158f23a243"
   },
   {
     "path": "docs/01-prd.md",
     "owner": "generated",
     "source": "docs-gen:prd",
-    "sha256": "93cacd78de5b45bdccc944eccee10a30cd3dc8452246eb45a1f6149cabcebb9f"
+    "sha256": "0b4a1e76c076672bc974e44d31fbddabb51c83737b0a75332f4c99ccab32695f"
   },
   {
     "path": "docs/02-architecture.md",
     "owner": "generated",
     "source": "docs-gen:architecture",
-    "sha256": "c9c430e058f9bc18d511db68124d17f612af580ab6b8cf3b91d733af7980da5e"
+    "sha256": "49e4f416f27b9b293218cf3c39da998d0b33670142990d8d778cd4715027767a"
   },
   {
     "path": "docs/03-data-migration.md",
     "owner": "generated",
     "source": "docs-gen:data-migration",
-    "sha256": "14fd1f12dc7bcb190d4fd10793a70d4d975af491ccc614a1950784a7aa6b441e"
+    "sha256": "d71b2ba59a2d9eb92322d2fbcf60c4d892de699df603c5b45dd9c28e81fd4fe6"
   },
   {
     "path": "docs/04-content-plan.md",
     "owner": "generated",
     "source": "docs-gen:content-plan",
-    "sha256": "53e7875a2327de411d60048443272ba4ea7a93f1a1e3d83fa18bf2ff1e329bbf"
+    "sha256": "899db1e867b993298b75f46b16ef4b1b8805737b437d411cc1a7508974e8a2a3"
   },
   {
     "path": "docs/05-launch-checklist.md",
     "owner": "generated",
     "source": "docs-gen:launch-checklist",
-    "sha256": "ac5e849d7b886009e0915e10a43acfe3108d7b1cbf77e0abc5a273586870d964"
+    "sha256": "ceac26ed1e121f97f17cde8cf0c64e22381c3e44b37f4c6dfb26332962c11626"
   },
   {
     "path": "docs/compliance/matrix.md",
     "owner": "generated",
     "source": "docs-gen:compliance-matrix",
-    "sha256": "0c7528b20af54f3e7aecb696ece2470d649e1bb804f75add0280d6a11c619a09"
+    "sha256": "a6a6a71152b5e2ae08937c2429911bd177a2dbc14131332210567feec6498dab"
   },
   {
     "path": "docs/notes/README.md",
@@ -225,7 +225,7 @@
     "path": "ecomm.manifest.yaml",
     "owner": "generated",
     "source": "gen:manifest",
-    "sha256": "f1a393f7c5b22035416266659a954be1b82d5c540a33830079b32c46667aa2e2"
+    "sha256": "7ef370ca6b533af890c7d2c5ca7632a6871556e6e5b5270fcd523dafe12cd2ab"
   },
   {
     "path": "package.json",
@@ -897,7 +897,7 @@
     "path": "pnpm-workspace.yaml",
     "owner": "generated",
     "source": "gen:pnpm-workspace",
-    "sha256": "ac581e88cdddafa3228e4cbb58fb037b9d6643ccf7b91ccf1868c8e4cf49f50f"
+    "sha256": "b45d5d0612160e52735b2054fa8e6ef066bc0a61eb452a194f07960c05746f89"
   },
   {
     "path": "scripts/verify-lock.mjs",
@@ -909,7 +909,7 @@
     "path": "storefront/app/brand-tokens.css",
     "owner": "generated",
     "source": "gen:brand-tokens",
-    "sha256": "6785c594c1f334fddca1c89077cd576cddec6028e5af585243dceddf34c9ea54"
+    "sha256": "e2f123dffc899bee2bae8b25c45874b4a1cdaba225b526239edd175596fd86ef"
   },
   {
     "path": "storefront/app/lib/commerce.server.ts",
@@ -921,7 +921,7 @@
     "path": "storefront/app/lib/compliance.config.ts",
     "owner": "generated",
     "source": "gen:compliance-config",
-    "sha256": "61da28f42d30e297faa1bbd5c7a01e0f219491c371eac45cc9a015b82a748385"
+    "sha256": "361e4e9218e80d0ad4fdf5c62a8a41b28d9cda04493802398a98d25884a60733"
   },
   {
     "path": "storefront/app/lib/i18n.ts",
@@ -945,7 +945,7 @@
     "path": "storefront/app/lib/preset-styles.ts",
     "owner": "generated",
     "source": "gen:preset-styles",
-    "sha256": "f392b89b90e42a03708ef1d5c33d0fd840cce8ae142fc0e143ba4317ede3ad09"
+    "sha256": "3910a77fb1c3a072456ebd24de3afeff86194554a0258705baa68c3e1119765e"
   },
   {
     "path": "storefront/app/lib/recommendations.server.ts",
@@ -957,7 +957,7 @@
     "path": "storefront/app/lib/shop.config.ts",
     "owner": "generated",
     "source": "gen:shop-config",
-    "sha256": "f8f5d38061782f7f394ee02052dcedaae16d87b2958b47967521208ac1fe0168"
+    "sha256": "1de4d4c03d9f65f06c263dbdce117c38fdf728ac208148ef6bb4a481c9846c35"
   },
   {
     "path": "storefront/app/overrides/components.ts",
@@ -1047,7 +1047,7 @@
     "path": "storefront/package.json",
     "owner": "generated",
     "source": "gen:storefront-package-json",
-    "sha256": "8d18d7ef3d1561fcec28ed4ea6e601def2439e77c09499ad214d5f661918fa6f"
+    "sha256": "3847eeb347435a2c664ef71cce72095738809571476809ccb87d9aac8842b9fe"
   },
   {
     "path": "storefront/playwright.config.ts",
@@ -1057,6 +1057,12 @@
   },
   {
     "path": "storefront/react-router.config.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
+    "path": "storefront/server.mjs",
     "owner": "generated",
     "source": "copy",
     "sha256": "(vendored)"
@@ -1086,6 +1092,12 @@
     "sha256": "(vendored)"
   },
   {
+    "path": "storefront/tests/e2e/proxy.spec.ts",
+    "owner": "generated",
+    "source": "copy",
+    "sha256": "(vendored)"
+  },
+  {
     "path": "storefront/tsconfig.json",
     "owner": "generated",
     "source": "gen:storefront-tsconfig",
@@ -1095,7 +1107,7 @@
     "path": "storefront/vite.config.ts",
     "owner": "generated",
     "source": "gen:vite-config",
-    "sha256": "c99c3025a104d3c222917eca10974699d6dd85e3aaebc903839ca296bcfc0034"
+    "sha256": "3610e2d7d84567f9a3ae3bf7a2df046d30e9e311e1e887696cd1f3e110840ef8"
   },
   {
     "path": "taskplan.json",

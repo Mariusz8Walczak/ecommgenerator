@@ -1,4 +1,4 @@
-# Kanoniczny manifest sklepu — źródło prawdy dla ecommgenerator v0.6.1. Edytuj, potem: ecomm generate … --force
+# Kanoniczny manifest sklepu — źródło prawdy dla ecommgenerator v0.7.0. Edytuj, potem: ecomm generate … --force
 schemaVersion: 1
 project:
   slug: voltaic-supply
@@ -10,6 +10,10 @@ project:
   owner: unknown
   budgetTier: m
   goal: Showcase store for audio and remote-work accessories, US and EU markets side by side with market-aware compliance.
+  license:
+    spdx: MIT
+    holder: Mariusz Walczak
+    year: 2026
 catalog:
   niche: consumer-electronics
   productTypes:
@@ -99,6 +103,7 @@ integrations:
   email: unknown
 infra:
   domain: unknown
+  deploy: docker-caddy
   environments:
     - local
     - production

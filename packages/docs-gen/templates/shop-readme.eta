@@ -34,7 +34,7 @@ Każda strona pokazuje pasek „<%= m.brand.announcement %>” (manifest `brand.
 <% } -%>
 ![gitleaks](https://img.shields.io/badge/protected%20by-gitleaks-blue)
 <% if (r.files.license) { -%>
-![license](https://img.shields.io/badge/license-see%20LICENSE-lightgrey)
+![license](https://img.shields.io/badge/license-<%= r.licenseName %>-lightgrey)
 <% } -%>
 
 Badge CI obejmuje wszystkie joby z `.github/workflows/ci.yml`: `verify`<%= r.mockMode ? ", `e2e`, `a11y`, `lighthouse`" : "" %>, `check` (typecheck, testy jednostkowe, build) i `gitleaks`. Badge'e Lighthouse i axe podają progi bramki, nie zmierzony wynik.
@@ -92,7 +92,10 @@ Wyliczone z manifestu, rejestru fabryki i listy plików generowanych. Nic w tej 
 - Raport zgodności dostępności (ACR) i deklaracja w `docs/accessibility/` (PRD-015): jeszcze nie generowane.
 <% } -%>
 <% if (!r.files.license) { -%>
-- Brak pliku licencji w wygenerowanych plikach; właściciel dodaje go przed publikacją.
+- Brak pliku licencji: w manifeście nie ustawiono `project.license`.
+<% } -%>
+<% if (!r.files.deploy) { -%>
+- Zestaw wdrożeniowy na własny serwer: w manifeście `infra.deploy` nie jest `docker-caddy`.
 <% } -%>
 <% if (shopify) { -%>
 - Tryb live dla tego sklepu: sklep deweloperski Shopify, provisioning `backend` i import produktów (kroki w [backend/README.md](backend/README.md)).
@@ -151,15 +154,15 @@ W tym repo `pnpm verify` sprawdza każdy plik generowany względem hashy z `ecom
 Co wolno edytować: `ecomm.manifest.yaml` (potem regeneracja), `storefront/app/overrides/` i `docs/notes/` (własność zespołu, generator ich nie nadpisuje). Pozostałe pliki z `ecomm.lock.json` (`owner: generated`) zmieniaj tylko przez manifest albo w fabryce.
 
 <% if (r.files.license) { -%>
-Licencja: patrz [LICENSE](LICENSE) (dodany przez właściciela repo).
+Licencja: <%= r.licenseName %>, patrz [LICENSE](LICENSE) (z manifestu `project.license`; plik użytkownika tworzony raz).
 <% } else { -%>
-Licencja: brak pliku licencji w wygenerowanych plikach; właściciel dodaje go przed publikacją.
+Licencja: jeszcze brak (w manifeście nie ustawiono `project.license`).
 <% } -%>
 
 <% if (r.files.deploy) { -%>
-Self-hosting: patrz [docs/deploy.md](docs/deploy.md).
+Self-hosting: obraz Docker + Caddy z automatycznym HTTPS, patrz [docs/deploy.md](docs/deploy.md) (manifest `infra.deploy: docker-caddy`; `Dockerfile`, `.dockerignore`, `deploy/` i `docs/deploy.md` to pliki użytkownika tworzone raz).
 <% } else { -%>
-Self-hosting: patrz `docs/deploy.md`, jeśli istnieje (nie ma go w wygenerowanych plikach); szablon nie zawiera plików Dockera.
+Self-hosting: brak zestawu wdrożeniowego (w manifeście `infra.deploy` nie jest `docker-caddy`).
 <% } -%>
 
 ## Zgodność z przepisami

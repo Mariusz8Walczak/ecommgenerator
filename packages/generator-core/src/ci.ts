@@ -21,7 +21,7 @@ export const CI_PINS = {
   lhci: "0.16.1",
 } as const;
 
-/** Port of `react-router-serve` (PORT unset) - the server `pnpm start` runs in CI. */
+/** Default port of storefront/server.mjs (PORT unset) - the server `pnpm start` runs in CI. */
 export const LIGHTHOUSE_ORIGIN = "http://localhost:3000";
 
 /**

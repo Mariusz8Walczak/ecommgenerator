@@ -9,6 +9,7 @@ project:
   owner: unknown
   budgetTier: m
   goal: Showcase store for audio and remote-work accessories, US and EU markets side by side with market-aware compliance.
+  license: { spdx: MIT, holder: Mariusz Walczak, year: 2026 }
 
 catalog:
   niche: consumer-electronics
@@ -59,6 +60,7 @@ integrations:
 
 infra:
   domain: unknown
+  deploy: docker-caddy
   environments: [production, local]
 
 platform:

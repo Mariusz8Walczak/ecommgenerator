@@ -20,6 +20,7 @@ Zasada: jeśli czegoś nie wiesz, wybierz `unknown` — generator wpisze to do s
 | `startDate`, `targetLaunchDate` | Z | jedyne daty, jakich używa generator |
 | `budgetTier` | Z | `s` / `m` / `l` / `enterprise` — wpływa na rekomendację platformy |
 | `goal` | W | 1–3 zdania: po co ten sklep (nowy kanał, zastąpienie starego, B2B…) |
+| `license.spdx`, `license.holder`, `license.year` | O | `MIT` / `proprietary`; rok podany jawnie (generator nie czyta zegara). Wszystkie trzy znane → plik `LICENSE` (plik użytkownika, tworzony raz) |
 
 ## B. Co sprzedajemy (`catalog`)
 
@@ -124,6 +125,7 @@ Zaznaczasz moduły z listy (`registry/modules`). Każdy moduł ma implementację
 | `domain` | W | domena produkcyjna + kto zarządza DNS |
 | `hosting` | Z | dla Woo/Medusa: obecny hosting / VPS / zarządzany; dla Shopify: nie dotyczy |
 | `environments` | Z | `local`, `staging`, `production` |
+| `deploy` | Z | `docker-caddy` → `Dockerfile`, `.dockerignore`, `deploy/docker-compose.yml`, `deploy/Caddyfile` (HTTPS, nagłówki bezpieczeństwa, CSP), `docs/deploy.md` — pliki użytkownika, tworzone raz; `none` → brak |
 | `accounts` | W dla SaaS | Shopify: dostęp do sklepu/Partner org; GitHub: na razie nie dotyczy (repo lokalne) |
 | `secrets` | — | **nigdy wartości** — tylko nazwy (`secretRef: P24_CRC_KEY`) |
 

@@ -186,6 +186,8 @@ export interface ReadmeFacts {
   pending: ReadmeModule[];
   demoUrl: string | null;
   manifestExcerpt: string;
+  /** From manifest project.license (only meaningful when files.license). */
+  licenseName: string;
 }
 
 const FLOW = (v: readonly unknown[]) => `[${v.map((x) => String(x)).join(", ")}]`;
@@ -232,5 +234,6 @@ export function readmeFacts(ctx: DocsContext): ReadmeFacts {
     pending: rows.filter((r) => !ready.has(r.support)),
     demoUrl: typeof domain === "string" && domain !== "unknown" && domain !== "" ? `https://${domain}` : null,
     manifestExcerpt: excerpt,
+    licenseName: m.project.license?.spdx === "MIT" ? "MIT" : "proprietary",
   };
 }

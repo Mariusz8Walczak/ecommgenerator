@@ -7,6 +7,7 @@ import { compareStrings, listFiles, readNormalized, sha256, text } from "./fsuti
 import { brandTokensCss, hashHeader, presetStylesTs, shopConfigTs, viteConfigTs } from "./storefront.js";
 import { adapterFor, GENERATOR_VERSION, MANIFEST_FILE } from "./version.js";
 import { backendComplianceConfig, complianceConfigTs } from "./compliance.js";
+import { caddyfile, composeFile, DEPLOY_FILES, deployDoc, dockerfile, dockerignore, licenseText, wantsDeployKit, wantsLicense } from "./deploy.js";
 import { ciWorkflow, gitleaksToml, lighthouseRc, preCommitConfig, runsInMockMode } from "./ci.js";
 import { SHOPIFY_COPIED, SHOPIFY_STARTER, SHOPIFY_USER_COPIED, shopifyReadme, shopifyShippingSeed, shopifyStoreConfig } from "./adapters/shopify.js";
 import { WOO_COPIED, WOO_STARTER, WOO_USER_COPIED, wooModuleFiles, wooPlugins, wooReadme, wooShippingSeed, wooStoreConfig } from "./adapters/woocommerce.js";
@@ -88,6 +89,9 @@ export function plan(ctx: ShopContext): PlanEntry[] {
     { path: "scripts/verify-lock.mjs", owner: "generated", source: "copy:starters/shop-workspace/scripts/verify-lock.mjs" },
   );
   if (runsInMockMode(ctx)) out.push({ path: "lighthouserc.json", owner: "generated", source: "gen:lighthouserc" });
+  // Seeds written once (owner: user): license and own-server deploy kit, declared in the manifest (ECOMMGEN-182).
+  if (wantsLicense(ctx.manifest)) out.push({ path: "LICENSE", owner: "user", source: "gen:license" });
+  if (wantsDeployKit(ctx.manifest)) for (const p of DEPLOY_FILES) out.push({ path: p, owner: "user", source: `gen:deploy:${p}` });
   if (ctx.platform.id === "woocommerce") {
     for (const rel of WOO_COPIED) out.push({ path: `backend/${rel}`, owner: "generated", source: `copy:${WOO_STARTER}/${rel}` });
     for (const rel of wooModuleFiles(ctx)) out.push({ path: `backend/${rel}`, owner: "generated", source: `copy:${WOO_STARTER}/${rel}` });
@@ -230,6 +234,18 @@ function renderEntry(ctx: ShopContext, e: PlanEntry, docs: Map<string, string>):
       return text(json(lighthouseRc(ctx)));
     case "gen:gitignore":
       return text(["node_modules/", "build/", "dist/", ".react-router/", "coverage/", ".env", ".env.*", "!.env.example", "*.log", ".lighthouseci/"].join("\n"));
+    case "gen:license":
+      return text(licenseText(ctx.manifest));
+    case "gen:deploy:.dockerignore":
+      return text(dockerignore());
+    case "gen:deploy:Dockerfile":
+      return text(dockerfile(ctx));
+    case "gen:deploy:deploy/Caddyfile":
+      return text(caddyfile(ctx));
+    case "gen:deploy:deploy/docker-compose.yml":
+      return text(composeFile(ctx));
+    case "gen:deploy:docs/deploy.md":
+      return text(deployDoc(ctx));
     case "gen:notes-readme":
       return text("# Notatki zespołu\n\nTen katalog należy do zespołu sklepu (`owner: user`) — generator go nie nadpisuje. Uzupełnienia do briefu i PRD piszcie tutaj.");
     case "gen:root-package-json": {

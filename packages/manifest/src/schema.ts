@@ -104,6 +104,17 @@ const project = z.strictObject({
   targetLaunchDate: f(unk(isoDate), "A", "Planowana data uruchomienia", "Z").optional(),
   budgetTier: f(unk(z.enum(["s", "m", "l", "enterprise"])), "A", "Budżet", "Z", "s / m / l / enterprise — wpływa na rekomendację platformy.").default(UNKNOWN),
   goal: f(text, "A", "Cel sklepu", "W", "1–3 zdania: po co ten sklep."),
+  license: f(
+    z.strictObject({
+      spdx: f(unk(z.enum(["MIT", "proprietary"])), "A", "Licencja kodu sklepu", "O", "MIT dla repozytoriów publicznych, proprietary dla klientów."),
+      holder: f(unk(text), "A", "Właściciel praw autorskich", "O"),
+      year: f(unk(z.number().int().min(2000).max(2100)), "A", "Rok praw autorskich", "O", "Podawany jawnie — generator nie czyta zegara."),
+    }),
+    "A",
+    "Licencja repozytorium",
+    "O",
+    "Generator tworzy plik LICENSE (plik użytkownika) tylko gdy wszystkie trzy pola są znane.",
+  ).optional(),
 });
 
 // B. catalog ------------------------------------------------------------------
@@ -308,6 +319,7 @@ const infra = z.strictObject({
   domain: f(unk(f(hostname, "J", "Domena", "W", undefined, { "x-case": "lower" })), "J", "Domena produkcyjna", "W"),
   dnsManagedBy: f(unk(text), "J", "Kto zarządza DNS", "Z").optional(),
   hosting: f(unk(text), "J", "Hosting", "Z").optional(),
+  deploy: f(unk(z.enum(["docker-caddy", "none"])), "J", "Wdrożenie na własny serwer", "Z", "docker-caddy = Dockerfile + docker compose z Caddy (automatyczny HTTPS); pliki użytkownika, tworzone raz.").optional(),
   environments: setOf(z.enum(["local", "production", "staging"]), "J", "Środowiska", "Z").default(["local", "production", "staging"]),
   accounts: f(z.record(z.string().regex(/^[a-zA-Z][a-zA-Z0-9]*$/), unk(text)), "J", "Konta (bez haseł)", "O").optional(),
   secrets: setOf(secretName, "J", "Nazwy sekretów", "O", "Nigdy wartości — tylko nazwy.").optional(),

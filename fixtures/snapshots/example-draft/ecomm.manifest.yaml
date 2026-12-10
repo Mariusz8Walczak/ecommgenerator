@@ -1,4 +1,4 @@
-# Kanoniczny manifest sklepu — źródło prawdy dla ecommgenerator v0.6.1. Edytuj, potem: ecomm generate … --force
+# Kanoniczny manifest sklepu — źródło prawdy dla ecommgenerator v0.7.0. Edytuj, potem: ecomm generate … --force
 schemaVersion: 1
 project:
   slug: przyklad-meble

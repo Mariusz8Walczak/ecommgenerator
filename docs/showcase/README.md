@@ -9,7 +9,8 @@ Trzy publiczne sklepy pokazowe na Shopify, wygenerowane przez fabrykę, przygoto
 | [PRD-014](../prd/PRD-014-compliance-us-eu.md) | zgodność z przepisami US/UE jako dane |
 | [PRD-015](../prd/PRD-015-accessibility.md) | dostępność WCAG 2.2 AA, ADA, EAA |
 | [ADR-009](../adr/009-public-showcase-repos.md) – [ADR-012](../adr/012-accessibility-baseline.md) | decyzje: publiczne repa, compliance, rekomendacje, dostępność |
-| [ADR-013](../adr/013-live-store-medusa-stripe-aws.md), [PRD-016](../prd/PRD-016-live-store-medusa-aws.md) | **sklep na żywo:** Voltaic Supply na Medusa + Stripe + AWS, usługa sporów w Pythonie |
+| [ADR-014](../adr/014-saleor-live-store-own-server.md) | **sklep na żywo:** Voltaic Supply na Saleor + Stripe, aplikacja płatności w Pythonie, własny serwer (Docker Compose + Caddy). Repo: `voltaic-live`, `saleor-stripe-payments` |
+| [ADR-013](../adr/013-live-store-medusa-stripe-aws.md), [PRD-016](../prd/PRD-016-live-store-medusa-aws.md) | *zastąpione przez ADR-014* — wcześniejszy wariant Medusa + AWS |
 | [shop-briefs.md](shop-briefs.md) | trzy sklepy: pozycjonowanie, persony, funkcje, momenty „wow” |
 | [presentation.md](presentation.md) | **deck** (Markdown, zgodny z Marp → PDF/PPTX), 15 slajdów, notatki prelegenta |
 | [presentation-storyline.md](presentation-storyline.md) | 14 slajdów, demo na żywo, pytania i odpowiedzi |

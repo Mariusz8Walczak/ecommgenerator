@@ -141,7 +141,9 @@ storefront ─► Saleor ──sync webhooks──► saleor-stripe-payments (Fa
 - Statement descriptor with order number → fewer "I don't recognize this charge" disputes
 - Deployed with Docker Compose + Caddy on my own server
 
-`[MEASURE: live URL · test counts · dispute on order screenshot]`
+229 tests, 93 % coverage (domain 100 %); `make demo` replays dispute → chargeback and fraud warning → auto-refund against local Saleor with a Stripe simulator.
+
+`[MEASURE: live URL · real Stripe test mode · dispute on order screenshot]`
 
 <!-- ADR-014. Repo: saleor-stripe-payments, voltaic-live. Mówić tylko o tym, co agent potwierdził w raporcie. -->
 
@@ -154,6 +156,6 @@ storefront ─► Saleor ──sync webhooks──► saleor-stripe-payments (Fa
 - **Make trade-offs explicit:** every ADR lists the options I rejected and the cost of the one I chose
 - **Leave the system better documented than I found it**
 
-**Links:** `[GitHub repo 1]` · `[GitHub repo 2]` · `[GitHub repo 3]`
+**Links:** `github.com/Mariusz8Walczak/shop-voltaic-supply` · `github.com/Mariusz8Walczak/saleor-stripe-payments` · `github.com/Mariusz8Walczak/voltaic-live`
 
 **Questions?**

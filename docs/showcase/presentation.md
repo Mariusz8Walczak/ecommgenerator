@@ -162,24 +162,28 @@ The label comes from the **data source**, never from marketing.
 
 ---
 
-## Payments that defend the merchant — live on AWS
+## Payments that defend the merchant — Saleor + my Python payment app
 
-Voltaic Supply also runs **live on Medusa v2 + Stripe (test mode) on AWS** — same `atelier` storefront, different backend.
+Voltaic Supply also runs on **Saleor (Python/Django, GraphQL) + Stripe (test mode)** — same `atelier` storefront, different backend — through **my own Saleor payment app** in Python.
 
 ```
-Stripe ──webhook──► API Gateway ──► SQS (+DLQ) ──► Lambda (Python): dispute-sentinel
-                                                      ├─► Medusa order: dispute status, evidence deadline
-                                                      ├─► auto-refund on early fraud warning (unshipped only)
-                                                      └─► alert + reminder 72 h before evidence is due
+storefront ─► Saleor ──sync webhooks──► saleor-stripe-payments (FastAPI) ──► Stripe
+                 ▲                              │  ▲
+                 └──── transactionEventReport ──┘  └── Stripe webhooks: payments, refunds,
+                                                       disputes, early fraud warnings
 ```
 
-- Signature-verified, **idempotent** by `event.id`, out-of-order safe (state machine), DLQ + replay
-- Clear post-purchase details: statement descriptor with order number → fewer "I don't recognize this charge" disputes
-- AWS CDK (Python), GitHub Actions with OIDC, CloudWatch dashboards and alarms, `cdk destroy` in one command
+- Signature verification on both sides (Saleor JWS, Stripe-Signature), **idempotent** by event id + Stripe idempotency keys
+- Explicit payment state machine, out-of-order safe, retries + dead letters with replay
+- Disputes and early fraud warnings land on the order; auto-refund only for unshipped orders; evidence submitted only by a human
+- 229 tests, 93 % coverage (domain logic 100 %), mypy strict; `make demo` replays a partial refund → dispute → chargeback and a fraud warning → auto-refund against a local Saleor (Stripe simulator)
+- Docker Compose + Caddy (automatic HTTPS), health checks, nightly Postgres backups — on my own server, no cloud lock-in
 
-`[MEASURE: live URL · dispute timeline screenshot · p95 webhook latency]`
+Repos: `github.com/Mariusz8Walczak/saleor-stripe-payments` · `github.com/Mariusz8Walczak/voltaic-live`
 
-<!-- ADR-013, PRD-016. DEMO: karta testowa wywołująca spór → widżet w adminie w < 10 s. -->
+`[MEASURE: live URL · run against real Stripe test mode · p95 webhook ack]`
+
+<!-- ADR-014 (zastępuje ADR-013: Medusa + AWS odrzucone, decyzja użytkownika 2026-12-09). Demo dziś działa na symulatorze Stripe — mówić to wprost. Live URL i Stripe test mode po wdrożeniu na serwer. -->
 
 ---
 
@@ -253,9 +257,11 @@ Fallback: recorded video `[MEASURE: link]`
 
 | | Repository | Demo |
 |---|---|---|
-| Voltaic Supply | `[MEASURE]` | `[MEASURE]` |
-| Maison Aurel | `[MEASURE]` | `[MEASURE]` |
-| Greenfold Market | `[MEASURE]` | `[MEASURE]` |
+| Voltaic Supply — Shopify (factory-generated) | `github.com/Mariusz8Walczak/shop-voltaic-supply` | `[MEASURE]` |
+| Voltaic Supply — Saleor live store | `github.com/Mariusz8Walczak/voltaic-live` | `[MEASURE]` |
+| Saleor Stripe payment app (Python) | `github.com/Mariusz8Walczak/saleor-stripe-payments` | `make demo` (local) |
+| Maison Aurel | not published yet | `[MEASURE]` |
+| Greenfold Market | not published yet | `[MEASURE]` |
 
 **Questions?**
 
